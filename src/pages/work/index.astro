@@ -3,16 +3,44 @@ import { getCollection } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import CardGrid from '../../components/CardGrid.astro'
 import { byEditorialOrder, isFeaturedIndex, site } from '../../lib/content'
+import { workCategories, workCategoryIds } from '../../lib/work'
 
 const posts = byEditorialOrder((await getCollection('work')).filter(isFeaturedIndex))
+const sections = workCategoryIds.map((id) => ({
+  id,
+  ...workCategories[id],
+  entries: posts.filter((post) => post.data.category === id),
+})).filter((section) => section.entries.length > 0)
 ---
 
-<BaseLayout title={`Work - summaries of various projects | ${site.title}`} description="Summaries of various projects" path="/work/">
+<BaseLayout title={`Work | ${site.title}`} description="Selected product design case studies, design systems, and experiments in building with code." path="/work/">
   <section class="section">
     <header class="page-banner">
       <h1>Work</h1>
-      <p>Summaries of various projects</p>
+      <p>Designing for complex problems. Exploring through research, systems, and code.</p>
+      {sections.length > 1 && (
+        <nav class="work-nav" aria-label="Work categories">
+          {sections.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}
+        </nav>
+      )}
     </header>
-    <CardGrid entries={posts} />
+    {sections.map((section) => (
+      <section class="work-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+        <header class="work-section__header">
+          <h2 id={`${section.id}-title`}>{section.title}</h2>
+          <p>{section.description}</p>
+        </header>
+        <CardGrid entries={section.entries} />
+      </section>
+    ))}
   </section>
 </BaseLayout>
+
+<style>
+  .work-nav { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
+  .work-nav a { border-bottom: 1px solid currentColor; padding-block: 4px; }
+  .work-section { border-top: 1px solid var(--color-border); padding-top: 32px; margin-top: 48px; scroll-margin-top: 96px; }
+  .work-section__header { margin-bottom: 32px; }
+  .work-section__header h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .work-section__header p { color: var(--color-muted); font-size: 1rem; max-width: 65ch; }
+</style>

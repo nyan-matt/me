@@ -21,7 +21,7 @@ type EditorialEntry = {
     date?: Date
     featuredHome?: boolean
     featuredIndex?: boolean
-    featuredOrder?: number
+    featuredOrder?: number | null
     featuredpost?: boolean
     title: string
   }

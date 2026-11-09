@@ -1,0 +1,158 @@
+---
+templateKey: work-post
+title: Adapting an Enterprise Design System for Scientific Software
+description: Extending a company-wide system for dense scientific applications while reconciling legacy patterns, competing priorities, and different technology stacks.
+category: design-systems
+projectType: case-study
+featuredHome: false
+featuredIndex: true
+featuredOrder: 10
+featuredimage: /img/work-ds-2.png
+featuredimageAlt: Light and dark versions of a qPCR plate editor component in the design-system library.
+cardimage: /img/card-work-ds-1.png
+cardcolor: '#62A0A5'
+# Working title and filename; change these as the story develops.
+workdate: 2022 - 2026
+overview:
+  problem: Scientific applications needed a shared design foundation that reconciled an eCommerce-focused corporate system with established product patterns and different technology stacks.
+  role: Led the hands-on work of building and maintaining the division's Figma UI library, creating components, mapping tokens, and reconciling patterns across applications.
+  outcome: A shared Figma library used across six major product families, combining corporate tokens with division-owned components, recommended patterns, and room for product-specific needs.
+summary: >
+  The move from Sketch to Figma gave our Genetic Sciences Division an opportunity to consolidate fragmented UI libraries.
+  What began as a migration for one application's upcoming release grew into a shared design library for scientific software, built around existing product needs and the company's visual foundations.
+relatedPosts: []
+tags:
+  - design systems
+  - figma
+  - enterprise software
+  - scientific applications
+---
+
+
+import MofloEmbed from "../../components/MofloEmbed.astro";
+import VideoEmbed from "../../components/VideoEmbed.astro";
+import ImageFigure from "../../components/ImageFigure.astro";
+
+{/*
+Place either component anywhere in this narrative once your clip is ready:
+<MofloEmbed src="/assets/moflo/ds2.moflo.json" title="Describe the animation" caption="Explain what it demonstrates." />
+<VideoEmbed src="/video/your-clip.mp4" poster="/img/your-poster.jpg" title="Describe the video" caption="Explain what it demonstrates." />
+*/}
+
+## The starting point: one company, different product needs
+Our corporate design system was maturing around eCommerce use cases, with some autonomy for division teams to extend it. Scientific applications needed more compact interfaces, specialized components, and ways to display large volumes of data. They also had established workflows and large user bases to support.
+
+Individual designers maintained application-specific Sketch files and libraries, mixing variations of common components with specialized ones. Different technology stacks added another layer of inconsistency. Around 2022, the company's move to Figma gave us an opportunity to bring these designs onto a shared foundation.
+
+## My role and the scope of the work
+As one of six designers in the division, I led the hands-on work of creating and maintaining our Figma UI library. Early experiments migrating Sketch files had made me a go-to person for Figma within the group as adoption accelerated across the company.
+
+The work began with an immediate product need: migrating one application to Figma for an upcoming release. I built a local component library alongside the application designs, using real requirements to test how it should work.
+
+That smaller scope gave us room to experiment and change direction before committing to a division-wide structure. The local library eventually grew into a standalone library supporting multiple applications and business units.
+
+<MofloEmbed
+  src="/assets/moflo/ds2.moflo.json"
+  darkSrc="/assets/moflo/ds2-drk.moflo.json"
+  autoplay
+  aspectRatio="4/3"
+  title="Design system component sticker sheet"
+  caption="Sticker sheet sample - division design system."
+/>
+
+
+
+## Decide what to inherit, adapt, or extend
+One of my early decisions was how much of the corporate design system to reuse directly. We needed to retain shared foundations while giving division designers components suited to scientific applications. We explored three approaches, weighing corporate alignment, the experience of using the library, and the work required to maintain it.
+
+### Wrap corporate components
+Wrapping corporate components with division-specific overrides offered a direct connection to the corporate system and the prospect of less maintenance. In practice, the extra nesting introduced two layers of properties and overrides, making configuration and update behavior harder to understand. The underlying components also lacked states we needed, including focus and pressed. Other variants, such as an open dropdown, changed the component's dimensions in ways that conflicted with our auto-layout approach.
+
+<ImageFigure
+  src="/img/wrapped-components-lt.png"
+  darkSrc="/img/wrapped-components-dk.png"
+  title="Wrap corporate components"
+  alt="Corporate components are imported into division-owned wrappers, which are then used in product design files. Corporate instances remain nested inside the wrappers."
+  width={1024}
+  height={598}
+  caption="Figure 1. Wrappers retained the corporate component dependency but added another layer of configuration."
+/>
+
+### Use two libraries
+Using the corporate library alongside a division-specific library avoided the extra nesting and let us reuse corporate components directly. But it left designers navigating two component sources with potential overlap and different state conventions. This was particularly challenging for designers new to Figma. We were also concerned that those differences would grow as the libraries evolved, making a consistent authoring experience harder to maintain.
+
+<ImageFigure
+  src="/img/two-libraries-lt.png"
+  darkSrc="/img/two-libraries-dk.png"
+  title="Use two libraries"
+  alt="Corporate and division component libraries independently supply instances to the same product design files. Neither library wraps or supplies the other."
+  width={1024}
+  height={598}
+  caption="Figure 2. Two independent libraries avoided wrappers but left designers working across different component conventions."
+/>
+
+### Share tokens, own components
+We chose to share corporate tokens—initially Figma styles, later variables—while building and maintaining division-owned components. This retained the company's visual foundations while giving us control over the states, variants, and properties needed for our applications. Designers could work from one consolidated library with consistent naming and configuration. The tradeoff was taking responsibility for component maintenance and keeping the library aligned with the corporate foundations as they evolved.
+
+<ImageFigure
+  src="/img/share-tokens-own-components-lt.png"
+  darkSrc="/img/share-tokens-own-components-dk.png"
+  title="Share tokens, own components"
+  alt="Corporate tokens supply shared color, typography, and spacing to division-owned components. Product design files use instances of those division components."
+  width={1024}
+  height={598}
+  caption="Figure 3. Our chosen approach shared corporate tokens while giving the division ownership of its components and their maintenance."
+/>
+
+## Reconcile patterns from existing applications
+Many application patterns predated the corporate system or had developed alongside it. We began by inventorying components across products, comparing their appearance, behavior, and states to decide what to retain, adapt, or phase out.
+
+We met a couple of times a week to review a prioritized list, but discussions repeatedly stalled around three issues:
+
+- **Conflicting product conventions.** Similar components had different names, behaviors, or appearances across applications and the corporate system.
+- **Competing design preferences.** We had different views on data presentation, interactions, and iconography.
+- **Library structure.** We needed agreement on how to organize components, variants, and properties while working toward a first release.
+
+### Build a baseline the team could react to
+After several weeks with little progress, **I shifted the discussion from reviewing an inventory to testing a working baseline.** I built a small first version covering form elements, tables, buttons, and navigation. These components gave us enough variety to test our approach without building the entire library upfront.
+
+The corporate system served as the default. I recorded intentional deviations and their rationale, then layered in division and application needs. The team could review a concrete proposal and agree on exceptions, with evidence and reasoning for changes. This helped us move through decisions faster and reduced the role of individual preference.
+
+<ImageFigure
+  src="/img/shared-baseline-lt.png"
+  darkSrc="/img/shared-baseline-dk.png"
+  title="Shared baseline for text inputs"
+  alt="Comparison of an existing product input, the corporate library input, and the selected division baseline. The baseline retains corporate colors and square corners, uses more compact spacing, and adds required states and configuration options."
+  width={1024}
+  height={653}
+  caption="Figure 4. We inherited corporate styling, tightened spacing, and added the states and configuration options our applications needed."
+/>
+
+Once the baseline was stable, we applied those decisions across component families and began using the library in product designs. We established a cycle for updates and publishing, added documentation and change logs, and expanded into composite components and recommended patterns.
+
+
+## Establish shared behavior across technology stacks
+Engineering teams worked with independently evolved codebases: some used custom Vue components, while others customized off-the-shelf UI libraries. A one-to-one mapping between Figma components and a single code library was impractical.
+
+**We made Figma the shared design reference across stacks.** It defined the intended appearance and behavior while leaving implementation to each engineering team. We also provide shared assets, including token files and CSS variables, to support that work.
+
+Adoption followed each application's release cycle. Product, engineering, and design leads agreed on changes per project, balancing consistency with schedules and existing constraints. Designers worked with engineering leads on implementation details and documented product-specific deviations in the application design files.
+
+{/* Visual idea: DS component -> VueJS, Primev19, Primev20, React implementations. */}
+
+
+## Outcomes and evidence
+
+- **One shared library across six major product families.** Designs previously managed in separate Sketch and Figma files now draw from a common Figma library, with shared tokens and variables connecting them to the corporate system.
+- **Product flexibility within a shared system.** Recommended patterns and documentation support product-specific variants. Teams can still maintain local components and promote emerging patterns into the division library when they become useful across applications.
+- **Common authoring conventions.** Library components and recommended patterns encourage consistent naming and use of auto layout in product design files, giving designers a common starting point.
+- **Reuse beyond Figma.** The library's components, tokens, and patterns later formed the basis of a Codex prototyping kit, extending the value of the system into AI-assisted workflows.
+
+
+## Reflection
+The most useful boundary was sharing corporate foundations while owning the components our products needed. That let us stay aligned with the company and respond to division needs without waiting for another team to change a component, provided we took responsibility for maintaining our own library.
+
+The library defined the intended design; differences in production still needed to be managed. Keeping those differences visible and documenting them in product design files remained part of the work.
+
+## What's next?
+As AI-assisted workflows become part of design and engineering, the library continues to provide a shared foundation. Figma remains useful for exploring directions, understanding layouts, and discussing decisions together. The next opportunity is to carry those shared components and conventions into new workflows while preserving that space for team understanding.

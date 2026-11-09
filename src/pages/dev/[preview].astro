@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import MofloEmbed from '../../components/MofloEmbed.astro'
+import VideoEmbed from '../../components/VideoEmbed.astro'
+
+// An authoring sandbox, excluded from production builds and content collections.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { preview: 'media' } }] : []
+}
+---
+
+<BaseLayout title="Media preview" description="Local authoring preview for case-study media.">
+  <article class="media-preview content">
+    <h1>Media preview</h1>
+    <p>Try these players here, then place them beside the relevant part of your case study.</p>
+    <p>Run <code>npm run dev:moflo</code> in another terminal to start the local viewer.</p>
+    <div class="media-preview__players">
+    <section>
+      <h2>Moflo project</h2>
+      <MofloEmbed
+        src="/assets/moflo/example.moflo.json"
+        title="Moflo local playback example"
+        caption="A local project rendered by the local Moflo viewer. No deployment required."
+        autoplay
+        loop
+        loading="eager"
+      />
+    </section>
+    <section>
+      <h2>MP4 video</h2>
+      <VideoEmbed
+        src="/img/page-auto-layout-0.mp4"
+        poster="/img/blog-step-3-output.png"
+        title="Figma page auto-layout demonstration"
+        caption="An existing portfolio video, using native playback controls."
+        aspectRatio="16 / 9"
+      />
+    </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .media-preview { max-width: 1120px; margin: auto; padding: 48px 16px; }
+  h1 { font-size: 2rem; }
+  .media-preview__players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
+  @media (max-width: 760px) {
+    .media-preview__players { grid-template-columns: 1fr; }
+  }
+</style>

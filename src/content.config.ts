@@ -1,6 +1,7 @@
-import { defineCollection } from 'astro:content'
+import { defineCollection, reference } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
+import { workCategoryIds } from './lib/work'
 
 const imagePath = z.string().optional()
 const tags = z.array(z.string()).optional().default([])
@@ -40,8 +41,17 @@ const work = defineCollection({
     featuredpost: z.boolean().optional().default(false),
     featuredimage: imagePath,
     cardimage: imagePath,
+    featuredimageAlt: z.string().optional(),
     cardcolor: z.string().optional(),
     ...editorialFields,
+    category: z.enum(workCategoryIds),
+    projectType: z.enum(['case-study', 'concept', 'experiment']).default('case-study'),
+    overview: z.object({
+      problem: z.string().min(1),
+      role: z.string().min(1),
+      outcome: z.string().min(1),
+    }).optional(),
+    relatedPosts: z.array(reference('blog')).default([]),
     summary: z.string().optional().default(''),
     roles: z.string().optional().default(''),
     learning: z.string().optional().default(''),

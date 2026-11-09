@@ -1,0 +1,37 @@
+---
+interface Props {
+  caption?: string
+}
+
+const { caption } = Astro.props
+---
+
+<figure class="media-figure">
+  <slot />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .media-figure {
+    margin: 32px 0;
+  }
+
+  .media-figure > :global(video),
+  .media-figure > :global(iframe) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-radius: 4px;
+    background: var(--color-surface, #111);
+  }
+
+  figcaption {
+    max-width: 80ch;
+    margin: 12px auto 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+</style>

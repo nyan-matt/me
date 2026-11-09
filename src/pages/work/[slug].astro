@@ -1,32 +1,75 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content'
-import BaseLayout from '../../layouts/BaseLayout.astro'
-import CardGrid from '../../components/CardGrid.astro'
-import TagLinks from '../../components/TagLinks.astro'
-import arrowLeft from '../../icons/arrow-left.svg?raw'
-import { byDateDesc, isFeatured, renderMarkdown, site } from '../../lib/content'
+import { getCollection, getEntry, render } from "astro:content";
+import { imageMetadata } from "astro/assets/utils";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CardGrid from "../../components/CardGrid.astro";
+import TagLinks from "../../components/TagLinks.astro";
+import arrowLeft from "../../icons/arrow-left.svg?raw";
+import {
+  isFeaturedIndex,
+  kebabTag,
+  renderMarkdown,
+  site,
+} from "../../lib/content";
+import { projectTypes, workCategories } from "../../lib/work";
 
 export async function getStaticPaths() {
-  const posts = await getCollection('work')
-  return posts.map((post) => ({
+  return (await getCollection("work")).map((post) => ({
     params: { slug: post.id },
-  }))
+  }));
 }
 
-const { slug } = Astro.params
-const post = slug ? await getEntry('work', slug) : undefined
+const { slug } = Astro.params;
+const post = slug ? await getEntry("work", slug) : undefined;
+if (!post) throw new Error(`Missing work post for slug: ${slug}`);
 
-if (!post) {
-  throw new Error(`Missing work post for slug: ${slug}`)
-}
-
-const { Content } = await render(post)
-const image = post.data.featuredimage || '/img/og-image.jpg'
-const latest = byDateDesc((await getCollection('blog')).filter(isFeatured)).slice(0, 6)
-
-function showcaseImage(showcase: any) {
-  return showcase?.backgroundimage || ''
-}
+const { Content } = await render(post);
+const image = post.data.featuredimage || "/img/og-image.jpg";
+// Reserve the natural image proportions before local public assets finish loading.
+const localImage = image.startsWith("/") && !image.startsWith("//");
+const imageDimensions = localImage
+  ? await imageMetadata(
+      await readFile(
+        resolve("static", decodeURIComponent(new URL(image, "https://local.invalid").pathname).slice(1)),
+      ),
+      image,
+    )
+  : undefined;
+const category = workCategories[post.data.category];
+const indexedEntries = [
+  ...(await getCollection("blog")),
+  ...(await getCollection("work")),
+].filter(isFeaturedIndex);
+const indexedTagPaths = new Set(
+  indexedEntries.flatMap((entry) => entry.data.tags.map(kebabTag)),
+);
+const tags = post.data.tags.filter((tag) => indexedTagPaths.has(kebabTag(tag)));
+const related = (
+  await Promise.all(
+    post.data.relatedPosts.map(async (reference) => {
+      const entry = await getEntry(reference);
+      if (!entry)
+        throw new Error(
+          `Missing related blog post "${reference.id}" in work/${post.id}`,
+        );
+      return entry;
+    }),
+  )
+).filter(isFeaturedIndex);
+const overview = post.data.overview;
+const facts = overview
+  ? [
+      {
+        label:
+          post.data.projectType === "experiment" ? "Exploration" : "Problem",
+        text: overview.problem,
+      },
+      { label: "My role", text: overview.role },
+      { label: "Outcome", text: overview.outcome },
+    ]
+  : [];
 ---
 
 <BaseLayout
@@ -35,78 +78,272 @@ function showcaseImage(showcase: any) {
   image={image}
   path={`/work/${post.id}/`}
 >
-  <article>
+  <article class="case-study">
     <header class="article-header">
-      <a class="back-link" href="/work/">
-        <span class="back-link__icon" aria-hidden="true" set:html={arrowLeft}></span>
-        Back
+      <a class="back-link" href={`/work/#${post.data.category}`}>
+        <span class="back-link__icon" aria-hidden="true" set:html={arrowLeft} />
+        All work
       </a>
-      
-        <div
-        class="featured-image"
-        style={{
-          backgroundImage: `url(${image})`,
-          backgroundColor: post.data.cardcolor || undefined,
-        }}
-      ></div>
+      <p class="case-study__category">{category.title}</p>
       <h1 class="article-title">{post.data.title}</h1>
-      {post.data.description && <p class="article-description">{post.data.description}</p>}
-      {post.data.workdate && <span class="meta-pill">{post.data.workdate}</span>}
+      {
+        post.data.description && (
+          <p class="article-description">{post.data.description}</p>
+        )
+      }
+      <p class="case-study__meta">
+        <span>{projectTypes[post.data.projectType]}</span>
+        {
+          post.data.workdate && (
+            <span class="meta-pill">{post.data.workdate}</span>
+          )
+        }
+      </p>
+      {
+        facts.length > 0 && (
+          <dl class="case-overview" aria-label="Project at a glance">
+            {facts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.text}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
     </header>
     <div class="article-body">
-      <section class="summary-grid">
-        <div class="content">
-          <h2>Summary</h2>
-          <div set:html={renderMarkdown(post.data.summary)} />
-        </div>
-        <div class="content">
-          <h2>Role &amp; Contribution</h2>
-          <div set:html={renderMarkdown(post.data.roles)} />
-        </div>
-      </section>
+      <img
+        class="case-study__featured-image"
+        src={image}
+        alt={post.data.featuredimageAlt || ""}
+        width={imageDimensions?.width}
+        height={imageDimensions?.height}
+        decoding="async"
+        style={{ backgroundColor: post.data.cardcolor || undefined }}
+      />
       {
-        post.data.showcase1 && showcaseImage(post.data.showcase1) && (
+        post.data.summary && (
+          <section
+            class="content case-study__context"
+            aria-label="Project context"
+            set:html={renderMarkdown(post.data.summary)}
+          />
+        )
+      }
+      {
+        post.data.roles && (
+          <section class="content">
+            <h2>My contribution</h2>
+            <div set:html={renderMarkdown(post.data.roles)} />
+          </section>
+        )
+      }
+      {
+        post.data.showcase1?.backgroundimage && (
           <div
-            class="work-banner-image"
+            class:list={[
+              "case-study__showcase",
+              {
+                "case-study__showcase--wide": post.data.showcase1.fullWidth,
+                "case-study__showcase--fixed": post.data.showcase1.fixed,
+              },
+            ]}
+            aria-hidden="true"
             style={{
-              backgroundImage: `url(${showcaseImage(post.data.showcase1)})`,
-              minHeight: `${post.data.showcase1.height || 0}px`,
-              backgroundAttachment: `${post.data.showcase1.fixed ? 'fixed' : 'scroll'}`,
+              backgroundImage: `url(${post.data.showcase1.backgroundimage})`,
+              "--showcase-height": `${post.data.showcase1.height || 400}px`,
             }}
           />
         )
       }
-      <div class="content">
-        <Content />
-      </div>
+      <div class="content case-study__narrative"><Content /></div>
       {
-        post.data.showcase2 && showcaseImage(post.data.showcase2) && (
+        post.data.showcase2?.backgroundimage && (
           <div
-            class="work-banner-image"
+            class:list={[
+              "case-study__showcase",
+              {
+                "case-study__showcase--wide": post.data.showcase2.fullWidth,
+                "case-study__showcase--fixed": post.data.showcase2.fixed,
+              },
+            ]}
+            aria-hidden="true"
             style={{
-              backgroundImage: `url(${showcaseImage(post.data.showcase2)})`,
-              minHeight: `${post.data.showcase2.height || 0}px`,
-              backgroundAttachment: `${post.data.showcase2.fixed ? 'fixed' : 'scroll'}`,
+              backgroundImage: `url(${post.data.showcase2.backgroundimage})`,
+              "--showcase-height": `${post.data.showcase2.height || 400}px`,
             }}
           />
         )
       }
       {
         post.data.learning && (
-          <section class="content" set:html={renderMarkdown(post.data.learning)} />
+          <section
+            class="content case-study__reflection"
+            set:html={renderMarkdown(post.data.learning)}
+          />
         )
       }
-      <TagLinks tags={post.data.tags} />
-      <section class="related-posts">
-        <h2>Latest Stories</h2>
-        <CardGrid entries={latest} />
-      </section>
+      <TagLinks tags={tags} />
+      {
+        related.length > 0 && (
+          <section
+            class="related-posts"
+            aria-labelledby="related-writing-title"
+          >
+            <h2 id="related-writing-title">Related writing</h2>
+            <CardGrid entries={related} />
+          </section>
+        )
+      }
     </div>
   </article>
 </BaseLayout>
 
 <style>
+  .case-study {
+    container-type: inline-size;
+  }
+  .case-study :is(.article-header, .article-body) {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  .case-study__category {
+    color: var(--color-link);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 8px 0;
+  }
+  .case-study .article-title {
+    margin: 0px;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  .case-study__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--color-muted);
+  }
+  .case-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0px 0 0;
+    padding-block: 24px;
+    border-block: 1px solid var(--color-border);
+    gap: 24px;
+  }
+  .case-overview dt {
+    color: var(--color-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+  .case-overview dd {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .case-overview > div:last-child {
+    /* border-left: 3px solid var(--color-accent); */
+    padding-left: 24px;
+  }
+  .case-study__featured-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .case-study__context {
+    margin-top: 32px;
+  }
+  .case-study__showcase {
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: clamp(220px, 40vw, var(--showcase-height, 400px));
+    margin-block: 48px;
+    border-radius: 4px;
+  }
+  /* The article's container width excludes the scrollbar, unlike 100vw. */
+  .case-study__showcase--wide {
+    width: 100cqw;
+    margin-inline: calc((100% - 100cqw) / 2);
+    border-radius: 0;
+  }
+  @media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .case-study__showcase--fixed {
+      background-attachment: fixed;
+    }
+  }
+  .case-study
+    :global(.content > :is(p, h2, h3, h4, ul, ol, blockquote, details)) {
+    max-width: 736px;
+    margin-inline: auto;
+  }
+  .case-study :global(.content p),
+  .case-study :global(.content li) {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .case-study :global(.content h2) {
+    margin-top: 48px;
+    font-size: 1.65rem;
+  }
+  .case-study :global(.content h3) {
+    font-size: 1.2rem;
+  }
+  .case-study :global(.content figure) {
+    margin: 32px 0;
+  }
+  .case-study :global(.content figure :is(img, video)) {
+    display: block;
+    margin-inline: auto;
+    border-radius: 4px;
+  }
+  .case-study :global(.content figcaption) {
+    max-width: 80ch;
+    margin: 12px auto 0;
+  }
+  .case-study :global(.content .figure-pair) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-block: 32px;
+    align-items: start;
+  }
+  .case-study :global(.content .figure-pair figure) {
+    margin: 0;
+  }
+  .case-study :global(.content blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+  .case-study :global(.content summary) {
+    color: var(--color-link);
+    cursor: pointer;
+    padding-block: 16px;
+  }
+  .case-study__reflection {
+    padding-block: 4px 16px;
+    margin-top: 32px;
+    border-top: 1px solid var(--color-border);
+  }
   .related-posts {
-    margin-top: 3rem;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-border);
+  }
+  .related-posts h2 {
+    margin-bottom: 24px;
+  }
+  @media (max-width: 760px) {
+    .case-overview {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .case-study :global(.content .figure-pair) {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

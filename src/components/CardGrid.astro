@@ -1,6 +1,7 @@
 ---
 import type { ContentEntry } from '../lib/content'
 import { cardImage, entryPath } from '../lib/content'
+import { projectTypes } from '../lib/work'
 
 interface Props {
   entries: ContentEntry[]
@@ -22,11 +23,23 @@ const { entries } = Astro.props
             }}
           />
         </a>
-        <a class="entry-card__title" href={entryPath(entry)}>
-          {entry.data.title}
-        </a>
+        {entry.collection === 'work' && (
+          <p class="entry-card__meta">
+            {projectTypes[entry.data.projectType]}
+            {entry.data.workdate && <> · {entry.data.workdate}</>}
+          </p>
+        )}
+        <h3 class="entry-card__heading">
+          <a class="entry-card__title" href={entryPath(entry)}>{entry.data.title}</a>
+        </h3>
         {entry.data.description && <p>{entry.data.description}</p>}
       </article>
     ))
   }
 </div>
+
+<style>
+  .entry-card__heading { margin: 0; }
+  .entry-card .entry-card__meta { font-size: 0.8rem; margin: 16px 0 8px; }
+  .entry-card__meta + .entry-card__heading .entry-card__title { margin-top: 0; }
+</style>

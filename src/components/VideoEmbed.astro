@@ -1,0 +1,103 @@
+---
+import MediaFigure from './MediaFigure.astro'
+
+interface Props {
+  src: string
+  darkSrc?: string
+  title: string
+  poster?: string
+  darkPoster?: string
+  caption?: string
+  aspectRatio?: string
+  autoplay?: boolean
+  loop?: boolean
+  muted?: boolean
+  preload?: 'none' | 'metadata' | 'auto'
+}
+
+const {
+  src,
+  darkSrc,
+  title,
+  poster,
+  darkPoster,
+  caption,
+  aspectRatio,
+  autoplay = false,
+  loop = false,
+  muted = false,
+  preload = 'metadata',
+} = Astro.props
+---
+
+<MediaFigure caption={caption}>
+  <video
+    src={darkSrc ? undefined : src}
+    aria-label={title}
+    poster={darkPoster ? undefined : poster}
+    controls
+    playsinline
+    preload={preload}
+    muted={autoplay || muted}
+    loop={loop}
+    data-video-embed
+    data-src={src}
+    data-dark-src={darkSrc}
+    data-poster={poster}
+    data-dark-poster={darkPoster}
+    data-video-autoplay={autoplay ? '' : undefined}
+    style={{ aspectRatio, objectFit: 'contain' }}
+  >
+    <slot />
+    <p><a data-video-download href={src}>Download {title}</a></p>
+  </video>
+  {darkSrc && <noscript><p><a href={src}>Watch {title}</a></p></noscript>}
+</MediaFigure>
+
+<script>
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const videos = document.querySelectorAll<HTMLVideoElement>('[data-video-embed]')
+
+  function updateVideo(video: HTMLVideoElement, initial = false) {
+    const dark = document.documentElement.dataset.theme === 'dark'
+    const source = (dark && video.dataset.darkSrc) || video.dataset.src!
+    const nextSource = new URL(source, document.baseURI).href
+    const nextPoster = (dark && video.dataset.darkPoster) || video.dataset.poster
+    const sourceChanged = video.src !== nextSource
+    const shouldPlay = initial
+      ? video.hasAttribute('data-video-autoplay') && !preference.matches
+      : !video.paused
+
+    if (nextPoster) {
+      if (video.getAttribute('poster') !== nextPoster) video.setAttribute('poster', nextPoster)
+    } else {
+      video.removeAttribute('poster')
+    }
+
+    // Themed videos have no initial src, avoiding a download of the wrong variant.
+    // Poster-only changes and shared sources leave the current playback untouched.
+    if (sourceChanged) {
+      video.src = nextSource
+      video.load()
+    }
+    const download = video.querySelector<HTMLAnchorElement>('[data-video-download]')
+    if (download) download.href = nextSource
+
+    if ((initial || sourceChanged) && shouldPlay) void video.play().catch(() => {})
+  }
+
+  videos.forEach((video) => {
+    if (video.hasAttribute('data-video-autoplay')) video.muted = true
+    updateVideo(video, true)
+  })
+  new MutationObserver(() => videos.forEach((video) => updateVideo(video))).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
+  preference.addEventListener('change', () => {
+    if (!preference.matches) return
+    videos.forEach((video) => {
+      if (video.hasAttribute('data-video-autoplay')) video.pause()
+    })
+  })
+</script>

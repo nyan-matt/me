@@ -58,6 +58,7 @@ const structuredData = {
   <section class="section">
     <h2>Featured Work</h2>
     <CardGrid entries={work} />
+    <p class="work-link"><a href="/work/">Explore all work &rarr;</a></p>
   </section>
 
  
@@ -83,6 +84,8 @@ const structuredData = {
 </BaseLayout>
 
 <style>
+  .work-link { margin-top: 32px; }
+  .work-link a { border-bottom: 1px solid currentColor; padding-bottom: 4px; }
   .expertise-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     /* grid-template-columns: repeat(5, minmax(0, 1fr)); */

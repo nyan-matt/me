@@ -2,74 +2,60 @@
 templateKey: work-post
 title: Seven Habits PWA
 date: 2013-04-01T00:00:00.000Z
-description: PWA using Gatsby, Netlify, and Netlify CMS
+description: A personal reference app exploring offline access and a lightweight publishing workflow.
 workdate: '2019'
-featuredpost: false
+category: design-engineering
+projectType: experiment
+featuredHome: false
+featuredIndex: false
+featuredOrder: 80
 featuredimage: /img/work-banner-7-habits.png
 cardimage: /img/card-work-7habits.png
 cardcolor: '#5BB75B'
+overview:
+  problem: Create a quick way to recall the Seven Habits while exploring static site generation and offline access.
+  role: I designed and built the application during 1904labs innovation hours, focusing on Gatsby and Netlify.
+  outcome: A personal reference app with offline support and a CMS workflow for adding examples. The experience informed a later rebuild of my portfolio.
 summary: >
-  This personal project was created to help quickly recall Steven Covey's *7 Habits of Highly Effective People*. In addition to the book's content which provides a nice framework for getting things done, it happened to be a good source of ready-made content I could use to explore static site generation and progressive web apps.  
-roles: >
-  For this side project created during 1904labs innovation hours, I created a very simple design, and spent most of my time learning about [Gatsby](https://www.gatsbyjs.org/) and [Netlify](https://www.netlify.com/).
+  The Seven Habits of Highly Effective People served as the company handbook at 1904labs. I wanted a quick reference that connected each habit number to its central idea and doubled as a small progressive web app experiment.
+relatedPosts:
+  - site-redesign-moving-to-jamstack-using-gatsby-netlify-and-netlify-cms
+learning: |
+  ## What I learned
 
-
-learning: | 
-  #### Retro
-  I still use this app at least once a week, and although I don't think the Blog posting features are being utilized, I learned quite a lot about "JAMstack" tools, and really like the features offered by Netlify. The ease of setup inspired me to refactor my personal site into a static site using Netlify's CMS tools. 
+  At the time of the original write-up, I used the app regularly. The contribution features saw less use, but building them taught me how a static site could support a publishing workflow. The experience with Gatsby and Netlify subsequently informed my portfolio rebuild.
 tags:
-  - JAMstack
-  - 7 Habits
-  - Netlify
   - Gatsby
+  - Netlify
   - React
   - PWA
+  - JAMstack
+  - 7 Habits
 ---
-### About
-The *7 Habits of Highly Effective People* serves as the company handbook at 1904labs. While I have read the book, sometimes I would hear people reference a habit number in conversation, and I had a difficult time putting those habit numbers to the idea. To help me recall the habits, I wanted to create a quick reference "cheat sheet". This aligned well with a desire to learn more about static site generators and progressive web apps.   
+## Design for quick recall
 
-For this simple proof-of-concept, I wanted a PWA (with offline support) that could present each habit with short description & reminder of the core idea. The user can quickly jump to any of the 7 habits or use them as flashcards for memorization. 
+The interface let me jump to a habit or move through the set like flashcards. I kept the presentation simple and used the company's colors and visual elements in case colleagues also found it useful.
 
-### Design
-Because content is at the center of this application, I wanted a clean distraction-free experience that would be easy to navigate. The primary user of this application would be me, however, I thought it could also provide value to others within the company. For this reason, I used a 1904labs color palette and design elements in case it was to be adopted by others beyond myself.
+The app supported offline use through a service worker. Gatsby generated the pages, with Netlify handling builds and deployment.
 
-### Technology Stack
-This project embraces the "JAMstack" which is an umbrella term that references using Javascript, APIs, & Markup to create highly performant, secure, cacheable sites that typically use static generation to create the site, its routes, assets, and HTML during a build step rather than making those calls dynamically at run time. Coupled with a good CI/CD process, it fills a niche for smaller-scale projects such as marketing sites, blogs, documentation, etc.ites, blogs, documentation, etc.
+<figure>
+  <img src="/img/card-work-7habits-lighthouse.png" alt="Historical Lighthouse audit for the Seven Habits application" loading="lazy" />
+  <figcaption>An audit captured during development, using simulated slow 4G and CPU slowdown.</figcaption>
+</figure>
 
-For more information, see https://jamstack.org/
+## Make room for examples from everyday work
 
-While there are various technologies and tools available, this project is using:
+I initially expected the content to stay small and static. During development, I added a way for nontechnical contributors to publish examples tagged with a habit, so those posts could appear alongside the core idea.
 
-- React
-- Gatsby
-- GraphQL
-- Netlify (Build / Deploy + CMS)
-- PWA (offline support, service worker, installable)
-- Github repo: https://github.com/nyan-matt/seven-habits-gatsby-netlify
+Netlify CMS provided an editing interface backed by content in the repository. Collection definitions mapped the content fields to forms for contributors.
 
-One of the advantages to "JAMstack" sites is the performance. Because this site is sparse in terms of data and assets, I would expect it to perform reasonably well regardless of the technology used, but given the content management capabilities (see below) the Lighthouse score below would be difficult to acheive using traditional CMS implementations such as Wordpress, Drupal, etc.
-
-
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <h6 class="">Lighthouse Audit <small>(Simulated Slow 4G, 4x CPU Slowdown)</small></h6>
-    <img class="img" srcset="/img/card-work-7habits-lighthouse.png" alt="Google Lighthouse Edit" />
-  </div>
+<div class="figure-pair">
+  <figure>
+    <img src="/img/card-work-7habits-cms-1.jpg" alt="Content collections in the Netlify CMS interface" loading="lazy" />
+  </figure>
+  <figure>
+    <img src="/img/card-work-7habits-cms-2.jpg" alt="Editing a page through Netlify CMS" loading="lazy" />
+  </figure>
 </div>
 
-### Managing Content
-Gatsby and other static site generators don't require a content management system. Because content is usually co-located with source code in a git repository, it could be a challenge to get content authors onboard with understanding git workflows and commands, however, there are tools like Netlify CMS that can be integrated  into your repository and expose content for editing/creation through a simple web interface. Each collection type can be configured through a <a href="https://github.com/nyan-matt/seven-habits-gatsby-netlify/blob/master/static/admin/config.yml">YAML file</a> to generate a schema used to map data to the editor.
-
-Initially, I didn't expect to use any sort of CMS for this project since there was so little content. However, once in development, I wanted to include a way for non-technical contributors to add blog posts that are tagged with a habit. This would allow for anyone to provide examples of habits in action (i.e., an applied example of a habit). These tagged blog posts would appear below the habit's main idea with supporting examples of the habit from everyday life.
-
-For more information, see https://www.netlifycms.org/ 
-
-
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-6 has-text-centered">
-    <img class="img" srcset="/img/card-work-7habits-cms-1.jpg" alt="Netlify CMS Collection" />
-  </div>
-  <div class="column is-6 has-text-centered">
-    <img class="img" srcset="/img/card-work-7habits-cms-2.jpg" alt="Netlify CMS Page Editing" />
-  </div>
-</div>
+[Source code](https://github.com/nyan-matt/seven-habits-gatsby-netlify)

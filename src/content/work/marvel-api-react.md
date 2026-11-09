@@ -2,52 +2,54 @@
 templateKey: work-post
 title: Marvel API React
 date: 2016-05-01T23:39:48.643Z
-description: Personal project 
+description: An early React experiment connecting characters, comics, and series through a public API.
 workdate: '2017'
-featuredpost: true
+category: design-engineering
+projectType: experiment
+featuredHome: false
+featuredIndex: true
+featuredOrder: 90
 featuredimage: /img/work-banner-marvel.png
 cardimage: /img/card-work-marvel.png
 cardcolor: '#62A0A5'
+overview:
+  problem: Learn the React patterns our development team had adopted by building a browse-and-search interface over a public API.
+  role: I built the personal project, using Bootstrap as the visual foundation with limited customization.
+  outcome: A working exploration of client-side fetching, local state, and navigation between related resources. It remained an untested learning prototype.
 summary: >
-  This [personal project](https://journalist-machinery-28864.netlify.app/) was created to help teach myself the basics of working with React and client-side data fetching using a public API.  
-roles: >
-  For this side project, I spent the majority of my time learning about React and exploring Marvel's public API. The basic design is based on bootstrap with minimal customization.
+  Marvel's public API provided connected resources and imagery for a hands-on React exercise. The project focused on understanding the implementation patterns behind an interactive interface.
+relatedPosts:
+  - what-should-ux-designers-know-about-development
+learning: |
+  ## What I learned
 
-
-learning: | 
-  #### Retro
-  All data is fetched client-side via react lifecycle methods, stored in local state, and passed down to rendering components. No tests exist, and there are probably too many bugs to count, but I did become (at least a little) familiar with React and had a little fun along the way.
+  Building with the same framework as our development team gave me practical experience with data fetching, state, and component boundaries. The result was intentionally limited: it used a mostly standard visual foundation and had no automated tests.
 tags:
   - React
   - API
+  - prototyping
   - Netlify
 ---
-### About
-I created this personal project based on the desire to teach myself how to use React with an external API datasource. At the time, I needed some hands-on time with React which had been adopted by our development team, and Marvel provided a robust public API to use for content. As a bonus, the API also provided imagery which helps make a proof-of-concept project like this more interesting.
+## Make the relationships browsable
 
+The API exposed characters, comics, and series, along with relationships between them. I used two main layouts: a search-and-results page and a detail page.
 
-### Characters, Comics, & Series
-The functionality was largely driven by what the [API provided](https://developer.marvel.com/docs) including resources for Characters, Comics, & Series. For each of these resource types, I wanted to provide a browse/search capability, render the results, and link to resource's details.   
+From a character, someone could explore related comics and series. From a comic, they could follow its characters or series. This made the data relationships a useful interface problem to work through.
 
-The Marvel API supports relationship lookups among characters, the comics they appear in, and the series to which the comic belongs. Similarly, one could also lookup characters appearing in a comic, or comics appearing in a series. The UI provides the mechanism for browsing the relationships with two basic layouts; a search & result page along with a detail page.
+<figure>
+  <img src="/img/card-work-marvel-desktop.gif" alt="Animated demonstration of search and browsing on desktop" loading="lazy" />
+  <figcaption>Searching and exploring the connected Marvel resources.</figcaption>
+</figure>
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/card-work-marvel-desktop.gif" alt="animated gif desktop search" />
-  </div>
-</div>
+## Work through the React patterns of the time
 
-### Technology
-This project was started with [`create-react-app`](https://github.com/facebook/create-react-app)
-and extended via [`custom-react-scripts`](https://github.com/kitze/custom-react-scripts). I used base Boostrap styles (mostly for the Grid layout) with a few custom styles. 
+The project used Create React App, custom-react-scripts, and Bootstrap. Class-based container components fetched data and passed it to presentation components, with local state holding the results.
 
-The [project directory structure](https://github.com/nyan-matt/marvel-api-react) is probably overly complex for such a small project, but I think it was fairly typical of React projects that followed the "Smart Container" & "Dumb Component" pattern popular at the time.  This pattern essentially used class components for data fetching and logic which passed props to "dumb" child components which were usually stateless.   
+The structure was more elaborate than this small application needed, but it gave me experience with a pattern used by our team. The app was deployed on Netlify.
 
-The app is built and deployed on a netlify CDN.
+<figure>
+  <img src="/img/card-work-marvel-mobile-2.gif" alt="Animated demonstration of the Marvel interface on mobile" loading="lazy" />
+  <figcaption>The browse-and-detail pattern on a smaller screen.</figcaption>
+</figure>
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/card-work-marvel-mobile-2.gif" alt="animated gif mobile" />
-  </div>
-</div>
-
+[Original demo](https://journalist-machinery-28864.netlify.app/) · [Source code](https://github.com/nyan-matt/marvel-api-react)

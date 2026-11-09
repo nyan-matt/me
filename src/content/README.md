@@ -30,3 +30,270 @@ post is materially refreshed.
 
 For work, `workdate` is the audience-facing project timeframe. Use
 `featuredOrder` for manual ordering instead of adjusting `date`.
+
+## Work categories and presentation
+
+Every work entry must have one primary `category`:
+
+- `product-design` — Product Design
+- `design-systems` — Design Systems & Tooling
+- `design-engineering` — Design Engineering & Experiments
+
+The work index renders these sections in that order, with entries sorted by
+`featuredOrder` within each section. Empty sections are omitted, including their
+navigation links. One case study is enough to introduce a section.
+
+`projectType` describes the nature of the work independently of its category:
+`case-study` (the default), `concept`, or `experiment`. The label and `workdate`
+appear on work cards and the project page. Concept work can belong to Product
+Design; a coded tool can belong to Design Systems & Tooling.
+
+Use explicit `featuredHome` and `featuredIndex` values for work. Homepage
+selection is independent of category, and `featuredOrder` also determines its
+order. Keep existing project filenames to preserve URLs. Hidden and archived
+entries are still public at their URLs; these settings are not access controls.
+
+## Case-study opening
+
+Add an optional `overview` with three short, plain-text fields. If supplied, all
+three are required. They render as a scannable opening above the lead image.
+Keep each to one or two sentences; describe only claims supported by the work.
+The problem label becomes “Exploration” for personal experiments.
+
+```yaml
+category: design-systems
+projectType: case-study
+featuredHome: false
+featuredIndex: true
+featuredOrder: 10
+workdate: '2024–2026'
+overview:
+  problem: Describe the user or team problem and the relevant constraint.
+  role: State what you personally owned and who you worked with.
+  outcome: Describe what changed and the evidence available to support it.
+summary: >
+  A short context paragraph connecting the opening to the case-study narrative.
+relatedPosts:
+  - design-token-automation-from-figma-to-storybook
+```
+
+The dates and prose above are examples, not a new case study. Do not add an
+unfinished example to the work collection: every file in it builds a public page.
+
+`summary` supports Markdown and appears below the lead image. Optional `roles`
+adds a longer “My contribution” section when it is needed. `learning` supports
+Markdown and appears after the main narrative; include a level-two heading such
+as `## Reflection` in that field. Existing `showcase1` and `showcase2` background
+images remain supported; use figures in the body when an image needs a caption
+or meaningful alternative text.
+
+Use level-two headings (`##`) for main narrative sections, short paragraphs, and
+figures beside the decisions they explain. Avoid repeating the overview in each
+section. Describe concept outputs, research deliverables, and released outcomes
+accurately; distinguish targets from measurements.
+
+```html
+<figure>
+  <img src="/img/example.jpg" alt="Describe the relevant interface or artifact" loading="lazy" />
+  <figcaption>Explain the decision or evidence this image illustrates.</figcaption>
+</figure>
+```
+
+Wrap two figures in `<div class="figure-pair">` for a pair that stacks on mobile.
+
+### Images with an enlarged view
+
+In MDX, use `ImageFigure` for a captioned image that opens a larger view:
+
+```mdx
+import ImageFigure from '../../components/ImageFigure.astro';
+
+<ImageFigure
+  src="/img/wrapped-components-lt.png"
+  darkSrc="/img/wrapped-components-dk.png"
+  title="Wrap corporate components"
+  alt="Corporate components are nested inside division-owned wrappers used in product files."
+  width={1024}
+  height={598}
+  caption="Wrappers retained the corporate dependency but added a layer of configuration."
+/>
+```
+
+Set `width` and `height` to the original image dimensions to reserve its space.
+The inline image keeps its proportions and fits the text column (maximum 736px);
+override this with `maxWidth={960}` when an image needs more room. `darkSrc` is
+optional: omitting it uses `src` in both themes. Both the inline and enlarged
+views follow the site's theme toggle. Without JavaScript, the image link still
+opens the original file and the image follows the browser's color preference.
+
+The enlarged view fits the image within the viewport without scaling it beyond
+its natural size. There is no additional zoom control.
+Close the viewer with its Close button, Escape, or a click outside it; focus
+returns to the original image link. Keep the key takeaway in the caption so it
+remains readable even when the diagram's labels are small.
+
+### Featured image
+
+The work detail page displays `featuredimage` at the article width, with its
+height following the original image proportions. The full image stays visible
+at every viewport width; it is not cropped or stretched to fill a banner.
+Local image dimensions are read at build time to reserve space before loading.
+
+Use `featuredimageAlt` to describe a meaningful image:
+
+```yaml
+featuredimage: /img/work-ds-2.png
+featuredimageAlt: Light and dark versions of a qPCR plate editor component in the design-system library.
+```
+
+Omit the alt field or leave it empty for a decorative image. For a shorter lead
+image, compose and export a wider image, such as 16:9. `cardimage` continues to
+control the cropped thumbnail on listing pages independently.
+
+### Decorative image breaks
+
+Use `showcase1` (after the introduction) or `showcase2` (after the narrative)
+sparingly for atmospheric images that do not need a caption or alternative text.
+Keep interface details and research evidence in regular figures.
+
+```yaml
+showcase1:
+  backgroundimage: /img/featured-work-workshop-1.jpg
+  height: 400
+  fullWidth: true
+  fixed: true
+```
+
+`fullWidth: true` extends the image to the page edges; omission keeps it within
+the article. `height` is the maximum height in pixels, with a smaller treatment
+on narrow screens. `fixed: true` enables a fixed background on larger screens
+with a fine pointer and hover support. Mobile and reduced-motion preferences
+use a normally scrolling background. Both options default to off.
+
+## Related writing
+
+`relatedPosts` is an optional ordered list of blog IDs (filenames without `.md`).
+References are resolved during the build; a missing entry produces an error.
+Only blog entries visible on the blog index are displayed. The section is omitted
+when there is no visible related writing. These links replace the generic latest
+stories section on work pages; blog and tag pages retain their existing behavior.
+
+## Moflo and video embeds
+
+Use `.mdx` for entries that include components. Renaming `example.md` to
+`example.mdx` preserves its `/work/example/` URL and frontmatter. Convert any HTML
+comments (`<!-- ... -->`) to MDX comments (`{/* ... */}`). The design-system draft
+is already MDX and includes the imports below.
+
+Place these imports after the frontmatter, then use either component wherever
+the clip belongs in the narrative:
+
+```mdx
+import MofloEmbed from '../../components/MofloEmbed.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+
+<MofloEmbed
+  src="/assets/moflo/component-library.moflo.json"
+  title="Exploring the component library"
+  caption="Variants support different information densities."
+  aspectRatio="16 / 9"
+/>
+
+<VideoEmbed
+  src="/video/component-library.mp4"
+  poster="/img/component-library-poster.jpg"
+  title="Exploring the component library"
+  caption="Variants support different information densities."
+/>
+```
+
+Both players share responsive figure styling and optional plain-text captions.
+The `title` is required as the player's accessible name. Both start paused and
+play once by default. Add `autoplay` and/or `loop` for a motion demonstration.
+For example, `<MofloEmbed src="..." title="..." autoplay loop />`.
+
+- **Moflo:** save exports in `static/assets/moflo/`. Set `aspectRatio` to match
+  the project (`16 / 9`, `9 / 16`, `1 / 1`, or `4 / 3`). Loading is lazy by
+  default; use `loading="eager"` for an above-the-fold clip. `controls={false}`
+  selects Moflo's minimal Play/Pause control. The viewer honors reduced motion
+  and pauses offscreen. Published JSON includes the project's embedded media;
+  use MP4 when publishing only the rendered result is preferable.
+- **MP4:** save videos in `static/video/` and posters in `static/img/`. The player
+  keeps the video's natural proportions unless you supply `aspectRatio`; it
+  contains the image without cropping. Native controls remain available, and
+  `preload` defaults to `metadata` (`none` and `auto` are also supported).
+  Autoplay forces muted playback and is suppressed for reduced motion. You can
+  also request `muted` independently. For spoken content, add a `<track>` child
+  with `kind="captions"`, `src`, `srclang`, and `label`.
+
+### Light and dark media
+
+Both components accept an optional `darkSrc`. `src` is the light-mode source
+and the fallback for both themes when `darkSrc` is omitted. The components read
+the site's `data-theme` on first load and follow the theme toggle. Only the
+selected media source is assigned and loaded; a dark initial theme does not
+first download the light variant.
+
+```mdx
+<MofloEmbed
+  src="/assets/moflo/demo-light.moflo.json"
+  darkSrc="/assets/moflo/demo-dark.moflo.json"
+  title="Component library demonstration"
+/>
+
+<VideoEmbed
+  src="/video/demo-light.mp4"
+  darkSrc="/video/demo-dark.mp4"
+  poster="/img/demo-light.jpg"
+  darkPoster="/img/demo-dark.jpg"
+  title="Component library demonstration"
+/>
+```
+
+`darkPoster` is optional and independent of `darkSrc`; without it, MP4s use
+`poster` in both themes. Changing only the poster does not restart the video.
+If the selected source stays the same, a theme change does not reload either
+player. Switching to a different source starts it from the beginning. MP4s
+preserve whether they were playing or paused; Moflo reopens using its configured
+`autoplay` option. Autoplay still honors reduced-motion preferences.
+
+With JavaScript disabled, single-source videos keep native playback; themed
+videos provide a link to the default source.
+
+### Preview Moflo locally without deploying
+
+Keep the normal portfolio dev server running, then in a second terminal run:
+
+```sh
+npm run dev:moflo
+```
+
+This starts the viewer from the sibling `../ui-studio-shots` checkout on
+`http://localhost:5187`. Its dependencies must already be installed. For a
+different source location, run:
+
+```sh
+npm run dev:moflo -- /absolute/path/to/ui-studio-shots
+```
+
+If that checkout is already serving port 5187, use the existing process. For a
+viewer on another port, set `PUBLIC_MOFLO_DEV_VIEWER_URL` in `.env.local` and
+restart the portfolio dev server; see `.env.example`.
+
+Visit `/dev/media/` on the portfolio server (currently
+`http://localhost:4322/dev/media/`) to check both players. This sandbox is omitted
+from production builds. It uses a small text-only Moflo example and an existing
+MP4. The local viewer fetches project files directly from the portfolio dev
+server, whose existing CORS policy permits localhost origins.
+
+Export your own `.moflo.json` into `static/assets/moflo/`, reference it from an MDX
+case study, and refresh the page after replacing the export. This reads the saved
+export, not unsaved changes in the Moflo editor. If an iframe cannot connect,
+check that the local viewer process is still running.
+
+Production builds, including `astro preview`, always use
+`https://moflo.design/viewer/`; the local viewer override is development-only.
+The project URL resolves against the page's actual host, including Netlify deploy
+previews. The Netlify rule for `/assets/moflo/*` permits the hosted viewer to fetch
+those files. Local authoring should use `astro dev`, since an HTTPS viewer cannot
+load project JSON over HTTP.

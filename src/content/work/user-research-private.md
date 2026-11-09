@@ -1,99 +1,92 @@
 ---
 templateKey: work-post
-title: User Research (Private)
+title: User Research for Care Management
 date: 2019-08-17T00:00:00.000Z
-description: User research discovery project for a managed healthcare provider
-featuredpost: true
+description: Understanding care teams' workflows and aligning stakeholders on a future platform experience.
 workdate: '2019'
-featuredimage: /img/featured-work-empathymap-1.jpg
+category: product-design
+projectType: case-study
+featuredHome: true
+featuredIndex: true
+featuredOrder: 20
+featuredimage: /img/featured-work-empathymap-2.jpg
 cardimage: /img/card-work-empathy-map.jpg
 cardcolor: '#333E48'
+overview:
+  problem: A managed care provider needed a clearer picture of how staff worked across its care management tools and where the experience broke down.
+  role: As Human-Centered Design Lead, I worked with fellow designers and an Agile Engineering Lead on field research, synthesis, co-design, and future-state concepts.
+  outcome: The team delivered four validated personas, journey maps, and future-state storyboards, along with recommendations and research practices the client could continue using.
 summary: >
-  As part of a user research discovery project, our team worked with a large
-  managed care provider to learn how its enterprise care management software is
-  being used by internal staff as they interact with members, identify areas for
-  improvement and help align stakeholders on a vision for the next generation
-  of its care management platform.  
-
-
-  Our team conducted stakeholder interviews, numerous contextual inquiry
-  sessions, and several phone interviews with end-users spanning various states
-  and care plans. We developed validated personas, journey maps, delivered
-  storyboards, and designed prototypes to help visualize future state
-  experiences.
-roles: >
-  Human-Centered Design Lead - worked with a group of other Human-Centered
-  Designers and Agile Engineering Lead 
-
-    - Contextual inquiry sessions
-    - User & stakeholder interviews
-    - Persona development & journey mapping
-    - Co-design workshops
-    - Storyboarding
-    - Prototype design
+  We worked with a large managed care provider to understand how internal staff used enterprise software while supporting members. The engagement covered multiple states and care plans. Client-identifying details are omitted here.
 showcase1:
   backgroundimage: /img/featured-work-workshop-1.jpg
+  height: 400
+  fullWidth: true
   fixed: true
-  height: 400
-showcase2:
-  backgroundimage: /img/featured-work-storyboards-1.jpg
-  fixed: false
-  height: 400
-learning: >
-  #### Retro
+relatedPosts:
+  - identifying-gaps-in-ux-from-organizational-misalignment
+learning: |
+  ## A shared understanding to build on
 
-  Overall this was a great project to work on, and it was a nice change of pace
-  coming from a previous role with limited time dedicated to user research
-  activities. This was my first time working in the healthcare space, and
-  getting up to speed with industry and client-specific terminology while
-  onboarding to a new company and culture was quite challenging.   
-  
-  
-  This engagement achieved several outcomes - first, it provided stakeholders with a more holistic view of key personas, their user flows, and pain points. These insights were sourced from real user feedback gained through numerous interviews and contextual inquiry sessions across multiple states and care plans. By formalizing the journey maps and identifying the users' areas of friction, we were able to provide the client with an objective assessment of the current state of their platform with recommendations and opportunities for improvement.  In addition to the research deliverables and artifacts, we also left behind a roadmap of sorts - by involving a wide range of stakeholders in our process, including a 2-day co-design workshop, we were able to expose the value of human-centered design practices and techniques to various internal teams. Leaving behind the tools and processes to draw from, we also helped mature the client's in-house team as we transitioned the project back to the client.
+  The engagement gave stakeholders a view of staff needs, workflows, and friction grounded in direct research. Recommendations and future-state storyboards provided a basis for discussing the next generation of the platform.
+
+  We also left the client with tools and practices to continue the work. Involving internal teams in research and co-design made the engagement useful beyond the final deliverables.
 tags:
   - user research
   - healthcare
   - journey mapping
   - personas
+  - co-design
   - storyboarding
 ---
-### Stakeholder Interviews
-The team interviewed multiple project stakeholders to get a sense of what leaders saw as their biggest challenges. We were able to learn how different organizations view current barriers and their unique concerns as we identified goals and expectations for the project. At a high level, this allowed us to understand the contours of the problems we needed to tackle, identify core roles and personas to explore, and connect with key resources for research activities. 
+## Start with the people doing the work
 
-### Contextual Inquiry
-After some initial way-finding, the team set out for contextual inquiry sessions in various states with those core personas. As researchers, our goal with these on-site visits is to understand how end-users typically work in their own environment; their workflows, tools they use to accomplish their tasks, and how they interact with others. Participants generally conduct their daily routine while providing some narration and context to the researcher. Along with researcher notes, video and audio recordings of the sessions were captured to provide access to other team members and as a tool for follow-up analysis and affinitization. 
+Stakeholder interviews helped us understand organizational concerns, project expectations, and the roles to investigate. We then observed staff working in their own environments across multiple states and care plans.
 
-<div class="columns">
-  <div class="column is-6">
-    <img class="image img" srcset="/img/card-work-ci-1.jpg" alt="contextual inquiry photo" />
-  </div>
-  <div class="column is-6">
-    <img class="image img" srcset="/img/card-work-ci-2.jpg" alt="contextual inquiry photo" />
-  </div>
+Contextual inquiry revealed how people moved between tools, handled daily tasks, and collaborated with others. We captured notes and recordings for analysis and followed up with additional interviews.
+
+<div class="figure-pair">
+  <figure>
+    <img src="/img/card-work-ci-1.jpg" alt="Research session observing a participant's work environment" loading="lazy" />
+    <figcaption>Observing work in context helped us understand the tasks surrounding the software.</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/card-work-ci-2.jpg" alt="A contextual inquiry session with a care management participant" loading="lazy" />
+    <figcaption>Interviews and observation connected individual experiences to broader workflow questions.</figcaption>
+  </figure>
 </div>
 
-### Affinitizing & Analysis
-With dozens of contextual inquiry sessions and interviews to analyze, the team began affinitizing results to find patterns and themes common across personas and care plans. In this phase, we began to see outlines of workflows emerging, areas of friction, and items that required follow-up conversation and/or additional user feedback. These findings were directly incorporated into the journey maps and personas under development.
+## Build a picture across roles and systems
 
-### Persona Development
-We iteratively developed four key personas based on the information collected in earlier research phases. The personas started with a rough outline based on a composite of those users we interviewed and observed. Here we summarized the users' needs, goals, frustrations, tasks, and context in which they work. Several rounds of internal drafts and discussions were shared with real users to ensure we accurately represented their roles.     
+We grouped findings from dozens of sessions to identify recurring themes, friction, and questions needing follow-up. This synthesis fed two connected deliverables:
 
-### Journey Mapping
-In parallel with persona development, we created journey maps focused on capturing important phases of a persona's workflow. Because the journey maps are user-centric (as opposed to system-centric), we are able to follow the end-user as they worked through multiple system interfaces, identify friction points, and opportunities for improvement. Taking a user-centric view of a task or goal can help uncover interactions and connections that are simply too hard to find if we look at systems alone. As we did with persona development, we iteratively worked with end-users to validate the phases, systems, and friction points they encounter.   
+- **Four personas** describing staff goals, responsibilities, frustrations, and working contexts.
+- **Journey maps** following tasks across system boundaries and highlighting opportunities for improvement.
 
-### Co-Design Workshop
-We conducted a two day co-design workshop attended by ~20 end users and several client stakeholders. In the workshop, we introduced the participants to human-centered design basics, formed small groups, and faciliated various exercises including empathy mapping, design prototyping, and user testing. While this was a valuable tool to help get real feedback from end-users, it also helped our client cultivate human-centered design processes and thinking in their internal organization that they could extend after our engagement was over.
+We reviewed and refined both with users. Following the person's workflow helped expose handoffs and obstacles that were difficult to see when considering each application separately.
 
-<div class="columns">
-  <div class="column is-6">
-    <img srcset="/img/card-work-co-design-1.jpg" alt="co-design workshop photo" />
-  </div>
-  <div class="column is-6">
-    <img srcset="/img/card-work-co-design-2.jpg" alt="co-design workshop photo" />
-  </div>
+## Bring users and stakeholders into the design process
+
+A two-day co-design workshop brought together approximately 20 end users and several client stakeholders. Small groups explored empathy mapping, prototyping, and testing after an introduction to human-centered design.
+
+The workshop gave us feedback on possible directions and let internal teams practice methods they could use after the engagement.
+
+<div class="figure-pair">
+  <figure>
+    <img src="/img/card-work-co-design-1.jpg" alt="Participants collaborating during a co-design workshop" loading="lazy" />
+  </figure>
+  <figure>
+    <img src="/img/card-work-co-design-2.jpg" alt="Workshop participants sharing and developing ideas" loading="lazy" />
+  </figure>
 </div>
 
-### Storyboards
-Personas and journey maps are common artifacts from a user research project, often used to align teams on the end-users for whom they are designing & developing. We usually follow-up personas and journey maps by conducting a story mapping exercise in order to generate items for a backlog. In this case, there was a desire to avoid any implicit "solutioning" that may be inherent to story mapping, and instead make sure all stakeholders were first aligned on the vision of the next generation software. 
+## Align on the future experience before specifying it
 
-We worked with the client to create a "to-be" storyboard that was free of specific implementation solutions and focused on the end-user experience instead. The storyboard depicted how various personas would experience their workflow in the future, free of the existing friction points identified in personas and journey maps. This would be used as a narrative to align various stakeholders on the experience end-goals, and teams would work backward to a solution to make it possible.
+The client wanted a shared vision before committing to implementation. We developed future-state storyboards that showed how staff could work without the friction identified in research, keeping specific technical solutions open.
+
+These narratives let stakeholders discuss the experience they wanted to create and gave delivery teams a direction to work toward. Prototypes helped visualize possible future experiences alongside the research artifacts.
+
+<figure>
+  <img src="/img/featured-work-storyboards-1.jpg" alt="Future-state storyboards developed during the care management research engagement" loading="lazy" />
+  <figcaption>Storyboards connected research findings to a shared vision of the future experience.</figcaption>
+</figure>
