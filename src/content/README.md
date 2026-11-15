@@ -132,6 +132,62 @@ Close the viewer with its Close button, Escape, or a click outside it; focus
 returns to the original image link. Keep the key takeaway in the caption so it
 remains readable even when the diagram's labels are small.
 
+### Image sequences
+
+Use `ImageSequence` in MDX for labeled steps that swap the image, caption,
+heading, and description in one place. Images and tabs use the available article
+width (1088px inside the 1120px case-study container); captions and descriptions
+are capped at 736px. Images fit inside one shared aspect ratio without cropping.
+
+```mdx
+import ImageSequence from '../../components/ImageSequence.astro';
+
+<ImageSequence
+  id="product-example"
+  label="Explore the product example"
+  aspectRatio="3 / 2"
+  steps={[
+    {
+      label: 'Shared foundations',
+      title: 'Start from a common baseline',
+      image: {
+        src: '/img/shared-baseline-lt.png',
+        darkSrc: '/img/shared-baseline-dk.png',
+        alt: 'Existing, corporate, and division text inputs compared.',
+        width: 1024,
+        height: 653,
+      },
+      caption: 'The selected baseline retains corporate visual foundations.',
+      description: 'Explain the decision and why it matters to this example.',
+    },
+    {
+      label: 'In practice',
+      title: 'Show the pattern in context',
+      placeholder: 'Add a product image showing where the pattern is used.',
+      description: 'Explain how the shared pattern supports the product.',
+    },
+  ]}
+/>
+```
+
+Add, remove, or reorder objects in `steps` to change the tabs. Each step requires
+`label` and `title`; `caption` and `description` are optional plain text. Omit
+`image` to show a placeholder, with optional `placeholder` guidance. When the
+image is ready, add `image.src` and descriptive `image.alt`; `darkSrc`, `width`,
+and `height` are optional. Image paths are relative to `static/`, as with other
+figures. Dark images follow the site theme toggle.
+
+Give each instance a unique `id` and a descriptive `label` for its tab group.
+Set `numbered={false}` for unordered topics. The default aspect ratio is `3 / 2`;
+choose one ratio for the whole sequence to keep the image area stable. The
+component also reserves the tallest step's copy height to avoid page movement.
+
+Arrow keys move between tabs; Home and End select the first and last. Tab moves
+from the selected tab into its panel. Inactive panels cannot receive focus.
+With JavaScript disabled, every step appears in reading order with no inactive
+controls. The local `/dev/media/` page includes image, theme, and placeholder
+examples and is excluded from production builds.
+
 ### Featured image
 
 The work detail page displays `featuredimage` at the article width, with its

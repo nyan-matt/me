@@ -12,7 +12,7 @@ featuredimageAlt: Light and dark versions of a qPCR plate editor component in th
 cardimage: /img/card-work-ds-1.png
 cardcolor: '#62A0A5'
 # Working title and filename; change these as the story develops.
-workdate: 2022 - 2026
+workdate: 2022 - 2023
 overview:
   problem: Scientific applications needed a shared design foundation that reconciled an eCommerce-focused corporate system with established product patterns and different technology stacks.
   role: Led the hands-on work of building and maintaining the division's Figma UI library, creating components, mapping tokens, and reconciling patterns across applications.
@@ -32,6 +32,7 @@ tags:
 import MofloEmbed from "../../components/MofloEmbed.astro";
 import VideoEmbed from "../../components/VideoEmbed.astro";
 import ImageFigure from "../../components/ImageFigure.astro";
+import ImageSequence from "../../components/ImageSequence.astro";
 
 {/*
 Place either component anywhere in this narrative once your clip is ready:
@@ -141,18 +142,52 @@ Adoption followed each application's release cycle. Product, engineering, and de
 {/* Visual idea: DS component -> VueJS, Primev19, Primev20, React implementations. */}
 
 
-## Outcomes and evidence
+## A shared starting point across six product families
 
-- **One shared library across six major product families.** Designs previously managed in separate Sketch and Figma files now draw from a common Figma library, with shared tokens and variables connecting them to the corporate system.
+What began as a Figma migration for one application grew into a shared library used across six major product families. Designs previously managed in separate Sketch and Figma files now draw from common components, with shared tokens and variables connecting them to the corporate system.
+
+{/*
+Representative example scaffold: add, remove, or reorder objects in steps.
+The three labels below are starting points. Choose the example and final copy together.
+For each step, replace placeholder with image: { src: "/img/your-image.png", alt: "Describe the image." }.
+Optional image fields: darkSrc, width, height. Keep one aspectRatio for the whole sequence.
+*/}
+<ImageSequence
+  id="design-system-in-practice"
+  label="Explore the design system in practice"
+  aspectRatio="3 / 2"
+  steps={[
+    {
+      label: "Shared foundations",
+      title: "Carry shared foundations into product design",
+      image: { src: "/img/filtered-table-lt.png", darkSrc: "/img/filtered-table-dk.png", alt: "Figma pattern using filtered table showing corporate foundation variables" },
+      caption: "Shared visual foundations in a representative product example.",
+      description: "Corporate tokens connected the division's components to the company's visual foundations. Designers could begin with a common set of colors, typography, and spacing conventions.",
+    },
+    {
+      label: "Scientific requirements",
+      title: "Support the work scientific applications require",
+      image: { src: "/img/ds-2-results-plate-plot-table-lt.png", darkSrc: "/img/ds-2-results-plate-plot-table-dk.png", alt: "Figma pattern using division plot and plate components" },
+      caption: "A division-owned pattern addressing a scientific application need.",
+      description: "Division-owned components gave us control over the density, states, and specialized patterns our applications needed. Those requirements could be addressed while retaining shared visual foundations.",
+    },
+    {
+      label: "Product flexibility",
+      title: "Give product teams room to adapt",
+      image: { src: "/img/ds2-page-flex-lt.png", darkSrc: "/img/ds2-page-flex-dk.png", alt: "Figma pattern using division plot and plate components" },
+      caption: "A product-specific configuration within the shared system.",
+      description: "Teams could use recommended patterns, maintain local components, and document intentional differences. Useful patterns could then be considered for inclusion in the division library.",
+    },
+  ]}
+/>
+<hr />
 - **Product flexibility within a shared system.** Recommended patterns and documentation support product-specific variants. Teams can still maintain local components and promote emerging patterns into the division library when they become useful across applications.
 - **Common authoring conventions.** Library components and recommended patterns encourage consistent naming and use of auto layout in product design files, giving designers a common starting point.
 - **Reuse beyond Figma.** The library's components, tokens, and patterns later formed the basis of a Codex prototyping kit, extending the value of the system into AI-assisted workflows.
 
 
-## Reflection
 The most useful boundary was sharing corporate foundations while owning the components our products needed. That let us stay aligned with the company and respond to division needs without waiting for another team to change a component, provided we took responsibility for maintaining our own library.
 
 The library defined the intended design; differences in production still needed to be managed. Keeping those differences visible and documenting them in product design files remained part of the work.
 
-## What's next?
-As AI-assisted workflows become part of design and engineering, the library continues to provide a shared foundation. Figma remains useful for exploring directions, understanding layouts, and discussing decisions together. The next opportunity is to carry those shared components and conventions into new workflows while preserving that space for team understanding.
+The lasting change was a shared basis for decisions. Teams had a place to start, a way to explain exceptions, and a process for bringing useful patterns back into the library.

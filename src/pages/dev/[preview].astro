@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import MofloEmbed from '../../components/MofloEmbed.astro'
 import VideoEmbed from '../../components/VideoEmbed.astro'
+import ImageSequence from '../../components/ImageSequence.astro'
 
 // An authoring sandbox, excluded from production builds and content collections.
 export function getStaticPaths() {
@@ -37,6 +38,41 @@ export function getStaticPaths() {
       />
     </section>
     </div>
+    <section>
+      <h2>Image sequence</h2>
+      <ImageSequence
+        id="media-sequence-example"
+        label="Image sequence examples"
+        steps={[
+          {
+            label: 'Themed image', title: 'A shared baseline',
+            image: { src: '/img/shared-baseline-lt.png', darkSrc: '/img/shared-baseline-dk.png', alt: 'Comparison of existing, corporate, and division text input patterns.', width: 1024, height: 653 },
+            caption: 'The image follows the site theme.',
+            description: 'Switch themes to check both versions. The image stays fully visible inside the shared frame.',
+          },
+          {
+            label: 'Single image', title: 'A specialized component',
+            image: { src: '/img/work-ds-2.png', alt: 'Light and dark plate editor examples.', width: 1922, height: 1282 },
+            description: 'This step uses the same image in both themes. A longer description also checks that changing tabs preserves the height of the sequence, rather than moving the following content up or down.',
+          },
+          {
+            label: 'Placeholder', title: 'An image still to come',
+            placeholder: 'Replace this placeholder when the next image is ready.',
+          },
+        ]}
+      />
+      <h2>Independent, unnumbered sequence</h2>
+      <ImageSequence
+        id="media-sequence-topics"
+        label="Independent sequence topics"
+        numbered={false}
+        aspectRatio="16 / 9"
+        steps={[
+          { label: 'Overview', title: 'Overview placeholder', placeholder: 'This sequence has its own selection.' },
+          { label: 'Detail', title: 'Detail placeholder', placeholder: 'Switching here does not change the sequence above.' },
+        ]}
+      />
+    </section>
   </article>
 </BaseLayout>
 
