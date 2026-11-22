@@ -79,9 +79,11 @@ if (!id || steps.length === 0) throw new Error('ImageSequence needs an id and at
           </div>
           {step.caption && <figcaption class="image-sequence__caption">{step.caption}</figcaption>}
         </figure>
-        <div class="image-sequence__copy">
-          {numbered && <span class="image-sequence__counter">{index + 1} / {steps.length}</span>}
-          <h3 id={`${id}-title-${index + 1}`} class="image-sequence__title">{step.title}</h3>
+        <div class:list={['image-sequence__copy', { 'image-sequence__copy--with-description': step.description }]}>
+          <div class="image-sequence__heading">
+            {numbered && <span class="image-sequence__counter">Step {index + 1} / {steps.length}</span>}
+            <h3 id={`${id}-title-${index + 1}`} class="image-sequence__title">{step.title}</h3>
+          </div>
           {step.description && <p class="image-sequence__description">{step.description}</p>}
         </div>
       </section>
@@ -164,7 +166,7 @@ if (!id || steps.length === 0) throw new Error('ImageSequence needs an id and at
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 24px;
+    margin-bottom: 12px;
   }
   .image-sequence__tabs[hidden] { display: none; }
   .image-sequence__tab {
@@ -199,7 +201,15 @@ if (!id || steps.length === 0) throw new Error('ImageSequence needs an id and at
     border-radius: 50%;
     font-size: 0.8rem;
   }
-  .image-sequence__panel { min-width: 0; margin-bottom: 32px; }
+  .image-sequence__panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-bottom: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg);
+  }
   /* Overlaid panels reserve the largest step's height, including its copy. */
   .image-sequence[data-enhanced] .image-sequence__panels { display: grid; }
   .image-sequence[data-enhanced] .image-sequence__panel { grid-area: 1 / 1; margin: 0; }
@@ -210,8 +220,7 @@ if (!id || steps.length === 0) throw new Error('ImageSequence needs an id and at
     width: 100%;
     aspect-ratio: var(--sequence-ratio);
     overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
+    border-radius: 5px 5px 0 0;
     background: var(--color-surface);
   }
   .image-sequence__media picture,
@@ -231,16 +240,47 @@ if (!id || steps.length === 0) throw new Error('ImageSequence needs an id and at
   .image-sequence__placeholder strong { color: var(--color-heading); }
   .image-sequence .image-sequence__placeholder p { max-width: 46ch; margin: 0; color: var(--color-muted); }
   .image-sequence .image-sequence__caption {
-    max-width: 736px;
-    margin: 12px auto 0;
+    max-width: none;
+    margin: 0;
+    padding: 12px 24px;
     color: var(--color-muted);
-    font-size: 0.9rem;
+    font-size: 0.8125rem;
     line-height: 1.5;
+    text-align: center;
   }
-  .image-sequence__copy { max-width: 736px; margin: 24px auto 0; }
-  .image-sequence__counter { display: block; margin-bottom: 8px; color: var(--color-link); font-size: 0.85rem; }
-  .image-sequence .image-sequence__title { margin: 0 0 12px; font-size: 1.2rem; }
-  .image-sequence .image-sequence__description { margin: 0; }
+  .image-sequence__copy {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: 16px 32px;
+    padding: 24px;
+    border-top: 1px solid var(--color-border);
+    border-radius: 0 0 5px 5px;
+    background: var(--color-surface);
+  }
+  .image-sequence__copy--with-description { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .image-sequence__counter {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .image-sequence .image-sequence__title {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .image-sequence .image-sequence__description {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
   .image-sequence :is(button, [role='tabpanel']):focus-visible {
     outline: 2px solid var(--color-link);
     outline-offset: 4px;
@@ -248,5 +288,9 @@ if (!id || steps.length === 0) throw new Error('ImageSequence needs an id and at
   @media (max-width: 600px) {
     .image-sequence__placeholder { gap: 8px; padding: 12px; }
     .image-sequence .image-sequence__placeholder p { font-size: 0.875rem; line-height: 1.4; }
+  }
+  @media (max-width: 760px) {
+    .image-sequence__copy { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px; }
+    .image-sequence .image-sequence__caption { padding-inline: 20px; }
   }
 </style>
