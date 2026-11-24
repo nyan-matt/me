@@ -188,7 +188,48 @@ With JavaScript disabled, every step appears in reading order with no inactive
 controls. The local `/dev/media/` page includes image, theme, and placeholder
 examples and is excluded from production builds.
 
-### Featured image
+### Hero media
+
+The hero appears after the project overview and before the context paragraph.
+Omit `hero` to keep the existing `featuredimage` presentation. To use a Moflo
+animation instead, add a `hero` block to the frontmatter of a `.md` or `.mdx`
+case study; no component import is needed:
+
+```yaml
+featuredimage: /img/work-ds-2.png
+featuredimageAlt: Light and dark plate editor components.
+cardimage: /img/card-work-ds-1.png
+hero:
+  type: moflo
+  src: /assets/moflo/ds2.moflo.json
+  darkSrc: /assets/moflo/ds2-drk.moflo.json
+  title: Design system component sticker sheet
+  caption: A selection of components from the division design system.
+  aspectRatio: '4 / 3'
+  autoplay: false
+  loop: false
+  controls: true
+```
+
+`type`, `src`, and a nonempty `title` are required. The other fields map to the
+existing `MofloEmbed` props: `darkSrc` follows the site theme, `caption` is centered,
+and `aspectRatio` uses a positive `width / height`. Without `darkSrc`, the same
+project is used in both themes. Defaults are `16 / 9`, `autoplay: false`,
+`loop: false`, and `controls: true`. Use YAML booleans, not quoted strings.
+`controls: false` selects the viewer's minimal Play/Pause control.
+
+Hero embeds load eagerly; `loading` is handled by the template rather than
+configured in YAML. Playback, theme changes, and reduced-motion behavior use the
+same Moflo viewer as narrative embeds. Local development still requires the
+Moflo viewer (`npm run dev:moflo`); production uses the hosted viewer.
+
+Keep `featuredimage` for social previews and as the image used when `hero` is
+removed. `cardimage` remains the independent work-card thumbnail, falling back
+to `featuredimage`. Neither is an automatic fallback for an unavailable viewer.
+Unknown hero fields and unsupported types fail content validation. Moflo is the
+first supported hero type; ImageSequence remains available in the narrative.
+
+#### Static featured image
 
 The work detail page displays `featuredimage` at the article width, with its
 height following the original image proportions. The full image stays visible

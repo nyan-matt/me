@@ -1,10 +1,8 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
-import { imageMetadata } from "astro/assets/utils";
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CardGrid from "../../components/CardGrid.astro";
+import CaseStudyHero from "../../components/CaseStudyHero.astro";
 import TagLinks from "../../components/TagLinks.astro";
 import arrowLeft from "../../icons/arrow-left.svg?raw";
 import {
@@ -26,17 +24,8 @@ const post = slug ? await getEntry("work", slug) : undefined;
 if (!post) throw new Error(`Missing work post for slug: ${slug}`);
 
 const { Content } = await render(post);
+// Keep a static image for social previews even when the hero is interactive.
 const image = post.data.featuredimage || "/img/og-image.jpg";
-// Reserve the natural image proportions before local public assets finish loading.
-const localImage = image.startsWith("/") && !image.startsWith("//");
-const imageDimensions = localImage
-  ? await imageMetadata(
-      await readFile(
-        resolve("static", decodeURIComponent(new URL(image, "https://local.invalid").pathname).slice(1)),
-      ),
-      image,
-    )
-  : undefined;
 const category = workCategories[post.data.category];
 const indexedEntries = [
   ...(await getCollection("blog")),
@@ -113,14 +102,11 @@ const facts = overview
       }
     </header>
     <div class="article-body">
-      <img
-        class="case-study__featured-image"
-        src={image}
+      <CaseStudyHero
+        hero={post.data.hero}
+        image={image}
         alt={post.data.featuredimageAlt || ""}
-        width={imageDimensions?.width}
-        height={imageDimensions?.height}
-        decoding="async"
-        style={{ backgroundColor: post.data.cardcolor || undefined }}
+        backgroundColor={post.data.cardcolor}
       />
       {
         post.data.summary && (
@@ -248,12 +234,6 @@ const facts = overview
   .case-overview > div:last-child {
     /* border-left: 3px solid var(--color-accent); */
     padding-left: 24px;
-  }
-  .case-study__featured-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 4px;
   }
   .case-study__context {
     margin-top: 32px;

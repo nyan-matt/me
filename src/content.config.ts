@@ -2,6 +2,7 @@ import { defineCollection, reference } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { workCategoryIds } from './lib/work'
+import { workHeroSchema } from './lib/work-hero'
 
 const imagePath = z.string().optional()
 const tags = z.array(z.string()).optional().default([])
@@ -42,6 +43,7 @@ const work = defineCollection({
     featuredimage: imagePath,
     cardimage: imagePath,
     featuredimageAlt: z.string().optional(),
+    hero: workHeroSchema.optional(),
     cardcolor: z.string().optional(),
     ...editorialFields,
     category: z.enum(workCategoryIds),
