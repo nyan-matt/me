@@ -5,7 +5,7 @@
   "name": "New project",
   "scenes": [
     {
-      "id": "03928d79-042e-4ad8-b435-7b604e2fec42",
+      "id": "54fe6885-e3c5-49ac-9db3-3ad8901fd273",
       "name": "tokenlink-opener-dk",
       "type": "image",
       "src": "asset:sha256-b869169ab54af0f8903998fc83c15f2cb21104e2e5e4129ce07dcd636ca1bd85",
@@ -31,7 +31,7 @@
       },
       "frames": [
         {
-          "id": "5ed32c8f-65c8-44c5-96df-ef98d31be277",
+          "id": "423406d0-fc0b-474c-901a-effb60d09d2f",
           "time": 0,
           "camera": {
             "x": 0,
@@ -47,7 +47,7 @@
           }
         },
         {
-          "id": "a57d2c43-911f-4367-a721-3beaf475b8dd",
+          "id": "7645f144-feb4-4a03-99f6-865217c62cf2",
           "time": 2.02313232421875,
           "camera": {
             "x": 0,
@@ -74,7 +74,7 @@
       }
     },
     {
-      "id": "371ba599-42c0-4ee5-b9e7-76fddedbe9d6",
+      "id": "70e9a728-073d-4390-a8d7-4da5bb8aee2a",
       "name": "home-dk",
       "type": "image",
       "src": "asset:sha256-f5bbbb92d51140c736630ec3e387be088644107229c9861422ec47ca4c15e912",
@@ -100,7 +100,7 @@
       },
       "frames": [
         {
-          "id": "29bd6beb-16ca-450b-94c7-7f899e50356d",
+          "id": "07398293-550d-4446-a641-d535ec0c2089",
           "time": 0,
           "camera": {
             "x": 0,
@@ -116,7 +116,7 @@
           }
         },
         {
-          "id": "fbce5421-2dd9-46ee-9bc9-e4f7a4a7c934",
+          "id": "7a92ebe4-00e7-49fd-81a5-a9e21b66c408",
           "time": 2.20928955078125,
           "camera": {
             "x": 0,
@@ -143,7 +143,7 @@
       }
     },
     {
-      "id": "279fe978-6429-48ce-be8b-925eb0046ab4",
+      "id": "78975302-d18d-4ccc-a7be-044c9b1efea4",
       "name": "Your first scene copy",
       "type": "text",
       "src": "",
@@ -169,7 +169,7 @@
       },
       "frames": [
         {
-          "id": "97f9e539-10ae-4bb9-9b62-79f02772ad72",
+          "id": "fb112484-982d-47fe-bf8b-23bbe86f330f",
           "time": 0,
           "camera": {
             "x": 0,
@@ -185,7 +185,7 @@
           }
         },
         {
-          "id": "3d1c36a0-286f-4e7d-9cd1-7aedb6a99a23",
+          "id": "bb267fb5-2922-4c54-aea1-aa6e8725927c",
           "time": 1.11944580078125,
           "camera": {
             "x": 0,
@@ -212,7 +212,7 @@
       }
     },
     {
-      "id": "77ea06e8-d6a7-429a-9885-187f03cc4a61",
+      "id": "003ad43c-2a2f-46d5-87a4-52439c86e13b",
       "name": "presets-dk",
       "type": "image",
       "src": "asset:sha256-675902751e7e9077bffc2aebbdaa1f04db8e67146172ad378bffd2a44992fec7",
@@ -238,7 +238,7 @@
       },
       "frames": [
         {
-          "id": "3b66badc-ff9f-4679-8660-5e2ecc602a67",
+          "id": "f4162748-86b8-43cc-ba3a-3314fc0db346",
           "time": 0,
           "camera": {
             "x": 0,
@@ -254,7 +254,7 @@
           }
         },
         {
-          "id": "dcd59527-3340-47cc-8e2c-2ee511915b6a",
+          "id": "af262700-18eb-4599-82d0-480c274ee30a",
           "time": 1.3212276827754283,
           "camera": {
             "x": 0,
@@ -270,7 +270,7 @@
           }
         },
         {
-          "id": "995779fd-867a-4749-9c01-29339c7da082",
+          "id": "e172311c-ae5a-4a1d-9ae4-8f92845de183",
           "time": 1.9626853647194216,
           "camera": {
             "x": 0,
@@ -286,7 +286,7 @@
           }
         },
         {
-          "id": "deb726c7-a680-4fab-a350-46db1527568f",
+          "id": "db3559d6-e479-478c-8782-0712383beee7",
           "time": 2.39141845703125,
           "camera": {
             "x": 0,
@@ -313,7 +313,7 @@
       }
     },
     {
-      "id": "ea351bb3-baf5-43d7-b15e-4f1aebfa6a14",
+      "id": "412e701c-c9f7-4db3-99df-d8be22ac1b1b",
       "name": "Your first scene copy copy",
       "type": "text",
       "src": "",
@@ -339,7 +339,7 @@
       },
       "frames": [
         {
-          "id": "dae42c9b-fa89-47b7-bdd3-600253dcf570",
+          "id": "3d4c97c9-dbe5-44e0-8840-e09f74a3199b",
           "time": 0,
           "camera": {
             "x": 0,
@@ -355,7 +355,7 @@
           }
         },
         {
-          "id": "bb08156e-99d6-4e45-a005-2688b4479ed7",
+          "id": "78ae8870-b112-4e9a-b905-f036105db4f3",
           "time": 1.9857177734375,
           "camera": {
             "x": 0,
@@ -382,7 +382,7 @@
       }
     },
     {
-      "id": "82385743-f9f6-46c3-b100-a6d0d20a8312",
+      "id": "96f5d2df-170f-4b9a-869e-cdcaf3e28ffc",
       "name": "filter-1-dk",
       "type": "image",
       "src": "asset:sha256-3ed3ec3d1d3da33cbf9b9e92d7416f33336862fd6bae926143d1e46f80d1aee0",
@@ -408,7 +408,7 @@
       },
       "frames": [
         {
-          "id": "6d2a2172-3a76-4efe-9431-403309507ae5",
+          "id": "6ec74164-b0fd-4dcd-aca3-8d7613e3414e",
           "time": 0,
           "camera": {
             "x": 0,
@@ -424,7 +424,7 @@
           }
         },
         {
-          "id": "6c71ae63-6c2f-4bbb-a08b-e47eeccf5dc8",
+          "id": "3ab52683-0397-42f0-a3be-7d548024b125",
           "time": 1.79791259765625,
           "camera": {
             "x": 0,
@@ -451,7 +451,7 @@
       }
     },
     {
-      "id": "b176c15a-4787-4183-a0ac-cffeef91a584",
+      "id": "9212eb5b-e126-4cfc-9f39-ec5bae97f64d",
       "name": "tl-token-editor-1-dk",
       "type": "image",
       "src": "asset:sha256-c9d5eb3378a68a8bec4391fe23f020d81fbeb36eb602728672ab49f9f37bf2a9",
@@ -477,7 +477,7 @@
       },
       "frames": [
         {
-          "id": "d1d8ad43-044f-46d6-b8c7-31829c51cf89",
+          "id": "2438a7a5-d3fa-4ec8-bebf-05d4e78a4679",
           "time": 0,
           "camera": {
             "x": 0,
@@ -493,7 +493,7 @@
           }
         },
         {
-          "id": "7abc96c8-a5d5-4c19-a8b8-2e92d1669e6f",
+          "id": "a74bc439-5408-4b30-a660-2dbf6bccb3e3",
           "time": 0.4949599616316192,
           "camera": {
             "x": 0,
@@ -509,7 +509,7 @@
           }
         },
         {
-          "id": "3ec7ce7f-546a-4cef-a851-923552e766fe",
+          "id": "383ddd4e-13de-4918-9f21-797f7367e377",
           "time": 1.5598489728019214,
           "camera": {
             "x": 0,
@@ -525,7 +525,7 @@
           }
         },
         {
-          "id": "98ddbbb8-f322-4dbd-8bf7-f12b78e5e2b0",
+          "id": "5e12dd49-e836-4c6b-9a97-29c3f260b88b",
           "time": 2.567394386250559,
           "camera": {
             "x": 0,
@@ -541,7 +541,7 @@
           }
         },
         {
-          "id": "2ee408f1-fe6c-41dc-a3d6-bed2b5bdff5a",
+          "id": "f36aaf85-d764-4cdf-8f6c-05314ee63cf7",
           "time": 3.62646484375,
           "camera": {
             "x": 0,
@@ -568,7 +568,7 @@
       }
     },
     {
-      "id": "4d133f88-27cf-44a0-a17d-de8c12e4ce59",
+      "id": "b0cd7bb5-6d30-4b38-a19c-f997b90a03b0",
       "name": "Your first scene copy copy copy",
       "type": "text",
       "src": "",
@@ -594,7 +594,7 @@
       },
       "frames": [
         {
-          "id": "ab441e3b-f4fc-4e95-a292-f74edccc22e6",
+          "id": "7b238345-c02e-4c3a-8580-a11034f7b435",
           "time": 0,
           "camera": {
             "x": 0,
@@ -610,7 +610,7 @@
           }
         },
         {
-          "id": "e94f8d8b-9a03-466b-91d4-a682423b2091",
+          "id": "eb6ecaaf-72c1-4a74-bf72-fb8c33772708",
           "time": 1.685791015625,
           "camera": {
             "x": 0,
@@ -637,7 +637,7 @@
       }
     },
     {
-      "id": "eb79c798-1d34-45b5-b369-4f1d552379cd",
+      "id": "f40ae9ac-2b35-4a82-bbfc-5627b4c2bc5f",
       "name": "expression-lookahead-dk",
       "type": "image",
       "src": "asset:sha256-0d6c4506e8e2791c5276dd21c553fd58555ebd96731f6ec0ace2f8635b06c8d1",
@@ -663,7 +663,7 @@
       },
       "frames": [
         {
-          "id": "6f25d24d-dddf-4289-9595-508b0b13a431",
+          "id": "20c70930-e1ae-4fc2-8dd4-1255cbff00a9",
           "time": 0,
           "camera": {
             "x": 0,
@@ -679,7 +679,7 @@
           }
         },
         {
-          "id": "3853c761-ff03-4dca-85d2-ec90bb65b1c1",
+          "id": "0bc911fa-003c-4857-b1a3-5801d35fe234",
           "time": 2.118408203125,
           "camera": {
             "x": 0,
@@ -706,7 +706,7 @@
       }
     },
     {
-      "id": "6aa208c5-de41-4e47-b797-54f0ea4f8e7f",
+      "id": "ea4f687c-bd9e-4d0e-8373-62fce0d32766",
       "name": "composite-shorthand-dk",
       "type": "image",
       "src": "asset:sha256-945b97d1eba10260a1891d6a78bf72bd326956514df0f45ed63ddb7634c91925",
@@ -732,7 +732,7 @@
       },
       "frames": [
         {
-          "id": "bdbbfae9-9398-4d98-81c3-d520126bc0f3",
+          "id": "0b77b658-8555-435b-97a3-4dec2bfc5b43",
           "time": 0,
           "camera": {
             "x": 0,
@@ -748,7 +748,7 @@
           }
         },
         {
-          "id": "fef8ebe2-882c-43bd-8965-e56979caa722",
+          "id": "0f951ec7-a09d-4773-b4d5-86d802782b54",
           "time": 2.118408203125,
           "camera": {
             "x": 0,
@@ -775,7 +775,7 @@
       }
     },
     {
-      "id": "4b09f9a3-db7a-4282-8df1-c4b28ff277fe",
+      "id": "b0d893e3-37e2-47f5-8b69-fed0f1cc4f6d",
       "name": "Your first scene copy copy copy copy",
       "type": "text",
       "src": "",
@@ -801,7 +801,7 @@
       },
       "frames": [
         {
-          "id": "0bcce156-30cb-4b81-985c-4a677a363e7c",
+          "id": "0988da6b-6f8e-443d-8ecd-fb8d6b1f66f2",
           "time": 0,
           "camera": {
             "x": 0,
@@ -817,7 +817,7 @@
           }
         },
         {
-          "id": "22b01c74-6167-40e0-bcd5-7ebf478b31fe",
+          "id": "4aa51dc2-d46a-4bcd-b779-5245ab4762c9",
           "time": 1.79266357421875,
           "camera": {
             "x": 0,
@@ -844,7 +844,7 @@
       }
     },
     {
-      "id": "fe33ecb0-88dc-4013-999a-39454b89b3e1",
+      "id": "edb7b42b-56c5-45f6-8acf-1a406aac46ef",
       "name": "export-options-dk",
       "type": "image",
       "src": "asset:sha256-f9f1f4c649f78e86a20688182714a1d8c69b113bbda4725c933917340b6d706f",
@@ -870,7 +870,7 @@
       },
       "frames": [
         {
-          "id": "cc7fe402-f41c-4962-9573-94471f08b8b7",
+          "id": "4e8be69c-cf1b-43d7-ae38-e057e9525895",
           "time": 0,
           "camera": {
             "x": 0,
@@ -894,7 +894,7 @@
           }
         },
         {
-          "id": "7f5699a0-3efb-4432-9d00-e0709fc0327b",
+          "id": "d6478148-6f82-4785-a04f-09918ea95f86",
           "time": 2.36737060546875,
           "camera": {
             "x": 0,
@@ -924,7 +924,7 @@
       }
     },
     {
-      "id": "c515980e-2162-45b2-b760-af2ecda39413",
+      "id": "d669c7bd-bad5-43f8-9bf3-705c7d7aed65",
       "name": "export-css",
       "type": "image",
       "src": "asset:sha256-a7bdf403f1dd2fcfec2998d7b542a4de4b164b3c7fd264de7176bf047ca7923d",
@@ -950,7 +950,7 @@
       },
       "frames": [
         {
-          "id": "cf2246a4-79ff-406d-a819-b14e4610a51d",
+          "id": "eb69c522-20c2-4074-8a82-bd4d1cf31c83",
           "time": 0,
           "camera": {
             "x": 0,
@@ -966,7 +966,7 @@
           }
         },
         {
-          "id": "db72f690-8803-4d80-9970-2960d6afd854",
+          "id": "3064b3f4-7db6-4be4-b40c-e0f1f81c3707",
           "time": 3.41705322265625,
           "camera": {
             "x": 0,
@@ -993,13 +993,13 @@
       }
     },
     {
-      "id": "79359944-040b-44e1-9192-f32fb6931bf5",
+      "id": "321936be-0fda-4278-b912-2ebe7c6c3775",
       "name": "Device scene",
       "type": "device",
       "device": {
         "model": "laptop",
         "revision": 2,
-        "finish": "#bfc3ca",
+        "finish": "#75777a",
         "screen": {
           "type": "image",
           "src": "asset:sha256-f5bbbb92d51140c736630ec3e387be088644107229c9861422ec47ca4c15e912",
@@ -1032,7 +1032,7 @@
         "weight": 600,
         "autoFit": true
       },
-      "duration": 1.5196533203125,
+      "duration": 1.013427734375,
       "easing": "ease-in-out",
       "transition": "fade",
       "entrance": {
@@ -1046,7 +1046,7 @@
       },
       "frames": [
         {
-          "id": "f5564d00-1a42-48e4-9020-bef64e830e0b",
+          "id": "d95080aa-1cc6-41d1-a4f3-898dc8416245",
           "time": 0,
           "camera": {
             "x": 0,
@@ -1078,8 +1078,8 @@
           }
         },
         {
-          "id": "f1afaa12-3094-479b-967c-6a331fb14c7b",
-          "time": 0.6883998653753017,
+          "id": "d6ebc0a8-6547-47e7-b760-7e397748c58b",
+          "time": 0.6258200633248907,
           "camera": {
             "x": 0,
             "y": 0,
@@ -1110,8 +1110,8 @@
           }
         },
         {
-          "id": "79267e84-8afd-4305-a313-b37dfe2b8691",
-          "time": 1.5196533203125,
+          "id": "83bcb4fa-585d-4678-a59b-cc2c6df41566",
+          "time": 1.013427734375,
           "camera": {
             "x": 0,
             "y": 0,
@@ -1129,15 +1129,15 @@
             "screenFocusX": 0.5,
             "screenFocusY": 0.5,
             "screenFocusSize": 0.35,
-            "positionX": 0.1038820582877959,
-            "positionY": 0.099673450789837,
+            "positionX": 0,
+            "positionY": -6,
             "orbit": 693,
             "elevation": 18,
             "distance": 20,
             "rotateX": 0,
             "rotateY": 0,
             "rotateZ": 0,
-            "scale": 0,
+            "scale": 1.5,
             "lid": 0
           }
         }
@@ -1153,7 +1153,7 @@
       }
     },
     {
-      "id": "cf7ab679-9093-4a56-a2ba-b949491a8a2a",
+      "id": "3cff3008-6159-4c5f-9c6a-40ad0e2ed445",
       "name": "Your first scene copy copy copy",
       "type": "text",
       "src": "",
@@ -1179,7 +1179,7 @@
       },
       "frames": [
         {
-          "id": "78da6e13-95ec-4d7f-8f48-0189f54ae545",
+          "id": "2746f70f-0faf-4a79-8fec-79e5295c3a73",
           "time": 0,
           "camera": {
             "x": 0,
@@ -1195,7 +1195,7 @@
           }
         },
         {
-          "id": "9a7a2af9-16c0-4148-b28d-708b6f2036dc",
+          "id": "fa1d7152-9816-49c1-b6f9-25d2af507e9d",
           "time": 0.93548583984375,
           "camera": {
             "x": 0,

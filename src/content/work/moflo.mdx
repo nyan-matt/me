@@ -5,18 +5,29 @@ description: A personal motion studio for composing product animations and highl
 category: design-engineering
 projectType: case-study
 featuredHome: false
-featuredIndex: false
+featuredIndex: true
+workdate: '2026' 
 featuredOrder: 5
 featuredimage: /img/moflo/studio.png
 featuredimageAlt: Moflo's editor with a color-swatch scene, camera keyframes on a timeline, and contextual controls beneath the preview.
-cardimage: /img/moflo/studio.png
+hero:
+  type: moflo
+  src: /assets/moflo/demo-lt.moflo.json
+  darkSrc: /assets/moflo/demo-dk.moflo.json
+  title: Moflo demo reel
+  caption: Moflo example using text and device scenes.
+  aspectRatio: '16 / 9'
+  autoplay: true
+  loop: true
+  controls: true
+cardimage: /img/card-moflo.png
 cardcolor: '#F5F6F7'
 overview:
-  problem: After building TokenLink's alpha, I needed an engaging way to show the application on its marketing site and struggled to find a tool that let me create the pieces I wanted.
+  problem: After building TokenLink's alpha, I needed an engaging way to showcase the application and struggled to find a tool that let me create the pieces I wanted.
   role: I designed and built Moflo as a side project, working across the editing interface, animation behavior, rendering, and playback.
-  outcome: A working browser-based studio that I use for product animations and highlight reels, including the embedded design-system animation on this site.
+  outcome: A free-to-use, browser-based web app that I use for product animations, highlight reels, and other motion-based content creation.
 summary: >
-  Moflo grew out of another side project. After an alpha build of [TokenLink](/work/tokenlink/), I struggled to find a tool for creating the motion pieces I wanted for its marketing site. That need became a project of its own: a tool for turning existing design assets into engaging product presentations.
+  Moflo grew out of another side project. After an alpha build of [TokenLink](/work/tokenlink/), I struggled to find a suitable tool for creating the motion pieces which could highlight its features. That need became a project of its own: a tool for turning existing design assets like screenshots and videos into engaging product presentations.
 tags:
   - interaction design
   - prototyping
@@ -25,55 +36,75 @@ tags:
 ---
 
 import MofloEmbed from '../../components/MofloEmbed.astro';
+import ImageSequence from '../../components/ImageSequence.astro';
 
-{/* First editorial draft. See docs/case-study-draft-notes.md for sources and open questions. */}
 
-## Build around scenes and camera positions
+## Motivation and needs
+There are multiple Moflo-like apps on the market - apps that allow you to place images and videos on a timeline and animate with camera movements like zooming, panning, or 3D transforms. I tried several of them, but none quite fit my specific needs. I found them to be missing key features, hard to use, or locked behind a monthly subscription. Because I wanted something free and tailored to my workflow, I decided to build my own tool - at first to output basic motion sequences with animated text, images, and simple camera movements. Later, I introduced more advanced features such as 3D device models like phones and laptops, more sophisticated camera controls, focus tracking, blurs, and enhanced export options.
 
-A screenshot holds a lot of information at once. A short motion sequence can introduce the whole interface, move toward a relevant detail, and give the viewer time to understand it. I built the workflow around material I already had: images, screen recordings, and text.
+Showcasing design work through static screens or video screencasts can be effective, but sometimes a short motion sequence can convey the story in a more dynamic way. Using text, images, and videos along with camera movements can guide the viewer's attention and highlight key aspects of the design. This is what I aimed to achieve with Moflo - a tool that makes it easy to create engaging motion sequences from existing design assets.
 
-I organized the studio around scenes and camera positions. Each scene holds a piece of content and its duration. Keyframes describe how the view changes over time. This gives the editing experience a concrete starting point: choose what to show, frame the important part, and decide how to move between views.
+## Keeping it simple
+The goal was to keep the workflow intuitive and accessible, allowing users to quickly create and iterate on motion sequences without a steep learning curve. Moflo has 3 types of scenes that can be added to the timeline:
+- Text scenes - Displays editable text 
+- Image & video scenes - Displays an image or video  
+- Device scenes - Displays 3D models of devices like phones and laptops
 
-The scope stays focused on short product presentations. It includes text entrances, backdrops, and phone and laptop scenes, while leaving audio tracks and more elaborate video production outside the current workflow.
+ All scene types can be reordered, duplicated, or deleted. Each scene can be customized with camera movements, sizing, positioning, and entrance effects via keyframes. Adding keyframes with different properties will automatically generate smooth transitions which can be further refined through the timeline interface and optional easing controls. Scrubbing the timeline allows users to preview the motion sequence in real-time, making it easier to adjust and perfect the animation. 
 
-## Connect the timeline to the image being edited
+ Animations are stored in project files which are saved locally in JSON format. Assets like images and videos are stored as base64 encoded strings within the project files making the project self-contained and easily shareable and also support versioning and backup.
 
-The preview, timeline, and property controls work together. Selecting a camera keyframe shows its framing and exposes the values that belong to that position. Dragging the preview changes placement directly; sliders and numeric fields provide finer control over zoom, rotation, and focus.
-
-Scrubbing to a new moment and changing a camera value creates a keyframe there. Existing interior keyframes can be moved to adjust timing, while the first and last remain attached to the scene's edges. The interface keeps these actions close to the preview so the result of an edit stays visible.
-
-I kept entrance effects separate from camera movement. An entrance controls how a scene begins; the camera controls how attention moves through it afterward. Text reveals can happen alongside an entrance without requiring another scene. This separation makes it possible to adjust the opening without rebuilding the motion that follows.
-
-## Keep experiments easy to revise
-
-Motion takes iteration. Moflo supports undo and redo, scene duplication, and replacing source media while retaining the existing camera animation. A revised screenshot can take the place of an earlier one without rebuilding the sequence.
-
-Demo starters provide editable examples, with a preview before they replace the current project and an Undo action afterward. Backdrop changes follow a similar pattern: preview them across the project, then apply or cancel. These interactions make exploration reversible.
-
-Projects autosave in the browser and can also be downloaded as editable files. Uploaded media travels with the project, with each unique asset stored once. The downloaded file preserves both the presentation and the work needed to revise it later.
-
-## Make the exported result match the authored motion
-
-Export quality became an interaction concern as well as a rendering concern. A smoothly authored move loses its purpose if the downloaded video plays with uneven timing.
-
-For supported image and text projects, Moflo renders video at fixed points on the timeline. Export can take the time it needs while the finished video retains the intended frame timing. Preview and export use the same renderer for camera motion, entrances, text, and backdrops.
-
-A recorded local validation run checked complete frame counts and evenly spaced playback timestamps at 30 and 60 frames per second. A separate test deliberately stalled rendering and still produced the expected timing. These checks support the image/text export path; projects containing source video use a real-time recording path with different limits.
-
-The export interface chooses the supported method, provides a compatibility option, and lets the creator inspect the result before downloading it. Technical diagnostics stay in an expandable section.
-
-## Close the loop on the portfolio page
-
-The standalone viewer brings the authored project into a webpage without loading the editing interface. It retains playback controls, respects reduced-motion preferences, and pauses when the animation is offscreen or the tab is hidden.
-
-I use this capability on my own portfolio. The example below is the component highlight used in the enterprise design-system case study: a dense sticker sheet becomes a sequence of focused views.
-
-<MofloEmbed
-  src="/assets/moflo/ds2.moflo.json"
-  darkSrc="/assets/moflo/ds2-drk.moflo.json"
-  title="A design-system component highlight created with Moflo"
-  caption="An authored Moflo project playing directly in the page—the same example used in the enterprise design-system case study."
-  aspectRatio="4 / 3"
+<ImageSequence
+  id="moflo-image-caps"
+  label="Explore Moflo's editing and export workflow"
+  aspectRatio="16 / 9"
+  numbered={false}
+  steps={[
+    {
+      label: 'Arrange scenes',
+      title: 'Connect the preview to the timeline',
+      image: { src: '/img/moflo/moflo.design-1.png', alt: 'Moflo timeline with a phone scene selected, diamond-shaped keyframes, a playhead, and controls for the selected keyframe beneath the preview.' },
+      caption: 'A selected device scene with camera keyframes, a playhead, and contextual controls.',
+      description: 'Scenes establish the sequence; keyframes define how the view changes within each scene. Selecting a keyframe connects its point in time to the preview and the controls beneath it.',
+    },
+    {
+      label: 'Adjust the camera',
+      title: 'Make camera positions explicit',
+      image: { src: '/img/moflo/moflo.design-2.png', alt: 'Camera view controls for a device keyframe, with orbit, elevation, and distance inputs, front, side, and back views, and motion presets.' },
+      caption: 'Camera controls for the selected keyframe, with view presets and scene-wide motion presets.',
+      description: 'Sliders and numeric inputs provide direct control over the viewpoint. View presets offer starting positions, while motion presets apply a move across the scene. Users can then refine individual keyframes.',
+    },
+    {
+      label: 'Preview backdrops',
+      title: 'Try changes before applying them',
+      image: { src: '/img/moflo/moflo.design-3.png', alt: 'Project backdrop dialog previewing the outro scene against an Aurora gradient, with color and motion settings, a scene selector, and Cancel and Apply backdrop actions.' },
+      caption: 'A draft backdrop preview with appearance, motion, and scene-selection controls.',
+      description: 'Backdrop edits stay in a preview until applied. A scene selector and playback controls let users inspect the draft across the sequence before changing the backdrop for all scenes.',
+    },
+    {
+      label: 'Choose export settings',
+      title: 'Match the output to its destination',
+      image: { src: '/img/moflo/moflo.design-4.png', alt: 'Export dialog offering video or PNG output, with controls for resolution, frame rate, quality, and compatibility export.' },
+      caption: 'Video export configured at 1280px wide, 60 fps, and high quality.',
+      description: 'Video and still-image exports share a dialog, with resolution, frame rate, and quality choices for video. Compatibility settings sit in a separate troubleshooting section, keeping them available when needed.',
+    },
+  ]}
 />
 
-Moflo now supports the complete path from a design asset to a motion piece I can use in my work. The most useful connection is between authoring and presentation: the same editable project can supply a video, a still image, or an embedded animation, while remaining available for the next revision.
+### Additional features
+After core editing features and scene types were established, I introduced more advanced capabilities and convenience features. These include the ability to configure background colors, images, patterns, and motion effects. Device scenes can also be configured with custom lighting, materials, and device-specific settings such as laptop lid opening and closing animations. Other optional effects include focus tracking per keyframe as well as scene-level blur effects. Because motion sequences could be displayed in various contexts, each project also allows for preset formats such as square, landscape (16:9, 4:3), and portrait (9:16) orientations. These, along with grid and guide options, undo/redo capabilities, and autosave make Moflo a solid offering on par with many SaaS-based motion design tools - available for free and without the need for a subscription. 
+
+## Keep animations easy to revise
+One key aspect of Moflo is supporting iteration and refinement. Because scene assets and the camera positions / animation settings are stored separately, users can easily swap out images or videos without losing the existing camera animation. This is particularly useful for things like updating screenshots or replacing placeholder content while maintaining the overall motion sequence. This separation and file-based storage make it relatively easy to revise and update projects for things like light and dark mode variations.
+
+While frontier models like Claude Opus can generate stunning motion sequences from text descriptions, Moflo provides a more hands-on, user-controlled approach with an editable artifact as the output. So rather than prompting for changes, users can directly manipulate scenes, camera movements, and keyframes, allowing for precise control over the final output. While LLM-powered tools can generate impressive results, Moflo offers a good alterntive for users who want full control without the need for external AI assistance. 
+
+## Sharing and embedding
+Moflo supports two ways to present a finished animation: export a video or embed the project directly in a webpage. Video provides a portable file for presentations and platforms that accept uploaded media.
+
+For websites, I built a standalone viewer that plays the saved project using the same rendering engine as the editor. This avoids a separate video-encoding step and the additional compression applied to the finished animation. When I revise a screenshot or adjust a sequence, I can publish the updated project without rendering another video.
+
+The viewer includes playback controls, respects reduced-motion preferences, and pauses when the animation is offscreen. The tradeoff is that the visitor’s browser must load the project’s assets and render the motion in real time. Supporting both formats lets me choose the delivery method that fits the project.
+
+## Summary
+[Moflo](https://moflo.design) was created to fill a real need that I identified for showcasing design work. While building something for myself, I realized that others could benefit from a similar tool. Although there are still quite a few backlog items to address, the tool is working well and has already proven to be valuable - both for my own projects (see embedded examples in my [TokenLink](/work/tokenlink/) and [Design System](/work/enterprise-design-system/) case studies).

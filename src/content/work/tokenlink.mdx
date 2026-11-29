@@ -27,7 +27,7 @@ overview:
   role: I defined the product, designed and built the application, and developed its tests, marketing site, and documentation.
   outcome: An open-beta application I use to inspect, edit, and export token systems, with support for single files and modular compositions.
 summary: >
-  TokenLink began as a side project to improve my own workflow. As it grew, the central challenge became helping people understand and change a complex token system while preserving the meaning and structure of their files.
+  TokenLink began as a side project to improve my own workflow and provide a better way to manage and interact with token systems. As it grew, I needed to expand beyond my own personal use cases and add support for more general editing and common token workflows. The result is a more robust and flexible tool now available in an open-beta.
 tags:
   - design systems
   - design tokens
@@ -40,9 +40,9 @@ import ImageSequence from '../../components/ImageSequence.astro';
 ## Token management pain points
 I kept a subset of color tokens in Figma, while the broader system—including composite values, units, and expressions—depended on token files and tools such as Tokens Studio and Style Dictionary. Keeping those representations in sync became part of the work itself.
 
-Managing hundreds or thousands of tokens inside a plugin dialog made it difficult to inspect the system. Some updates took minutes and still failed. I found myself returning to hand-edited JSON to get work done.
+Managing hundreds or thousands of tokens inside a plugin dialog made it difficult to inspect the system. Some updates took minutes and still failed. I found myself opening and hand-edited JSON just to get work done.
 
-As more of my design-system work moved closer to code, I wanted a dedicated workspace where I could inspect relationships, edit values, and export CSS variables.
+As more of my design-system work moved closer to code, I wanted a dedicated workspace where I could inspect relationships, edit values, and directly export CSS variables.
 
 ## Foundations
 I started with a single JSON document using Design Tokens Community Group (DTCG) conventions, plus metadata for token sets and themes. One file gave me a manageable scope for establishing the editing behavior before introducing more complex project structures.
@@ -96,7 +96,7 @@ Structured controls support values such as typography, borders, and shadows; a r
 />
 
 ## Presets and getting started
-Requiring a file made it difficult to try the editor without an existing token system. Presets provided a way to explore the tool and learn the structure at the same time.
+Requiring a file made it difficult to try the editor without an existing token system. Presets provided a way to explore the tool and for new users to learn the structure at the same time.
 
 I added small examples of spacing, typography, and elevation alongside fuller systems with primitive, semantic, and component layers. Users can follow a reference, compare themes, and change a value within a working example.
 
@@ -116,8 +116,6 @@ A composition uses a manifest to list token modules and define how they combine.
 
 The two models interpret references differently. In a single file, an alias—a reference to another token—can bind to a token within its own set. In a composition, aliases resolve after sources have been merged. Moving the same tokens between models can therefore change their values.
 
-I kept both workflows and deferred automatic conversion. A migration needs to compare results and explain changes before rewriting a user's system; treating the models as interchangeable would hide a meaningful difference.
-
 <ImageSequence
   id="tokenlink-feature-list-2"
   label="Explore reference warnings, exports, and compositions"
@@ -129,7 +127,7 @@ I kept both workflows and deferred automatic conversion. A migration needs to co
       title: 'Make unresolved values visible',
       image: { src: '/img/tokenlink/broken-ref-lt.png', darkSrc: '/img/tokenlink/broken-ref-dk.png', alt: 'The brand.tertiary token highlighted with a broken-reference warning and a dependency graph showing the reference chain.' },
       caption: 'A broken reference flagged in the token table and details panel.',
-      description: 'I chose to expose broken references instead of substituting a plausible value. Showing the affected relationship helps users investigate before relying on the preview or export.',
+      description: 'I chose to expose broken references when detected. Showing the affected relationship helps users investigate before relying on the preview or export.',
     },
     {
       label: 'Choose export options',
@@ -163,39 +161,23 @@ A semantic token such as `surface.default` can point to different colors in ligh
 
 For single-file projects, I established an explicit policy: check the token's own set first, then eligible sets in the defined order, retaining the originating theme throughout the chain. A missing target stays unresolved instead of borrowing a plausible value from another theme.
 
-Editor previews and resolved exports share that policy. Reference suggestions account for compatible token types, and the dependency graph uses shared reference analysis. This keeps the interfaces tied to the same interpretation of the data.
-
-Exposing an unresolved value adds friction, but a convincing, incorrect preview would undermine the tool's purpose.
+Editor previews and resolved exports share that policy. Alias suggestions account for compatible token types, and the dependency graph uses shared reference analysis. This keeps the interfaces tied to the same interpretation of the token.
 
 ### File and type support
 Tools express similar concepts with different type names, key styles, and metadata. I had to decide how much TokenLink should reinterpret and how much it should preserve.
 
-I separated the editor's interpretation from the saved representation. Types such as `spacing`, `sizing`, and `fontSize` can share a dimension category for comparisons and suggestions while retaining their original labels in the file. Ordinary edits also preserve existing key styles, unrelated metadata, and extensions.
-
-This adds implementation work, but editing a file should not quietly migrate the whole system. Normalizing its format remains a separate action. Export support also has limits: structured borders and shadows have dedicated formatting, while unsupported shapes need warnings or a JSON export that preserves the data.
+I separated the editor's interpretation from the saved representation. Types such as `spacing`, `sizing`, and `fontSize` can share a dimension category for comparisons and suggestions while retaining their original labels in the file. Ordinary edits also retain existing token metadata and extensions.
 
 ### Figma variables
-A reliable Figma round trip would require collections, modes, variable identities, and aliases to survive changes on both sides. TokenLink also supports expressions and composite values that do not map directly into the variable files handled by its importer.
+A reliable Figma round trip would require collections, modes, variable identities, and aliases to survive changes on both sides. Rather than carry around all of the Figma metadata that related to variable id, collection ids, and other internal Figma pointers, I elected to support a one-way import from Figma instead. 
 
-I chose an experimental one-way import from exported Figma variable ZIP files. The importer creates a composition, shows the inferred structure, and offers either best-effort alias reconstruction or values-only import. Missing or ambiguous relationships appear in an import report for review.
+This approach gives up the convenience of syncing edits back to Figma, but it allows TokenLink support broader token-file workflows without promising a lossless translation. Import is a starting point for further work, with its limitations visible. This mirrored the way I had handled my earlier migrations from Figma as a source-of-truth for tokens to a standalong token files which could then be edited and managed independently without Figma's constraints on non-color token types. (e.g., I could use expressions, shorthands, and other advanced features that Figma's variable system does not directly support.)
 
-This gives up the convenience of syncing edits back to Figma. It lets TokenLink support broader token-file workflows without promising a lossless translation. Import is a starting point for further work, with its limitations visible.
-
-{/* ### Editing and state
-The same token name can appear in multiple sets, and edits can come from a table, a mode dialog, raw JSON, or Settings. I needed changes to reach the intended token and remain distinguishable from what had actually been saved.
-
-I separated working drafts, applied changes, and persisted files. Token identity includes both its set and name. Shared save handling tracks the revision being saved, so typing during a slow save leaves the newer edits unsaved. If another tab has changed the file, the stale save is rejected and the draft remains available to preserve as a copy.
-
-I also extracted shared token operations and reference analysis from the interface, with persistence behind a separate boundary. This made core behavior easier to test and reuse while retaining the distinct rules of single-file and composition editing. The browser library remains local; adding account access did not imply cloud synchronization. */}
 
 ### Testing and regression
 The early AI-assisted proof of concept let me explore the product quickly. As features accumulated, checking every workflow by hand became a bottleneck, especially when refactoring behavior shared across screens.
 
 I started with unit tests for resolution, expressions, and export formatting, then expanded into saving and full browser workflows. These follow a token through editing, saving, reopening, and export, alongside checks for theme changes, composition modules, and conflicting saves.
-
-One preservation test exposed a subtle bug: editing a token could add a second value field when a file mixed plain and dollar-prefixed keys. The fix retained each token's own key style. A regression test followed the document through import, editing, saving, reopening, and JSON export to check that the format survived.
-
-Rules such as “an edit preserves the source format” became behaviors to verify across the workflow. Automation reduced repeated manual checks and supported refactoring, while visual review and native desktop file interactions still need separate attention.
 
 <ImageSequence
   id="tokenlink-feature-list-3"
@@ -221,7 +203,7 @@ Rules such as “an edit preserves the source format” became behaviors to veri
 />
 
 ## TokenLink today
-TokenLink is now an open-beta web application that brings token management, visual editing, and implementation exports into one workspace. It connects the work that originally sent me between tools, from understanding how tokens relate to producing CSS variables.
+TokenLink is now an open-beta web application that brings token management, visual editing, and implementation exports into one workspace. It connects the work that originally sent me between tools; viewing token values across themes, dependencies and relationships, to a transformation pipeline to output CSS variables.
 
 Alongside the app, I built a product site and documentation to introduce the workflow and support people using it. I continue to use TokenLink in my own design-system work and refine the experience as the beta develops.
 
