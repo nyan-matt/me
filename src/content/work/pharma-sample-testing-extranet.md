@@ -9,7 +9,7 @@ categories:
   - design-engineering
 indexOrder: 40
 projectType: case-study
-featuredHome: true
+featuredHome: false
 featuredIndex: true
 featuredOrder: 10
 featuredimage: /img/work-banner-inet-2.png

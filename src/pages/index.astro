@@ -6,7 +6,7 @@ import ExpertiseIcon from '../components/ExpertiseIcon.astro'
 import { byEditorialOrder, isFeaturedHome, site } from '../lib/content'
 
 const home = await getEntry('pages', 'index')
-const work = byEditorialOrder((await getCollection('work')).filter(isFeaturedHome)).slice(0, 6)
+const work = byEditorialOrder((await getCollection('work')).filter(isFeaturedHome)).slice(0, 3)
 const blog = byEditorialOrder((await getCollection('blog')).filter(isFeaturedHome)).slice(0, 6)
 
 const structuredData = {
@@ -43,7 +43,7 @@ const structuredData = {
 ---
 
 <BaseLayout
-  title={home?.data.title || site.title}
+  title={home?.data.seoTitle || site.title}
   description={home?.data.subheading || site.description}
   path="/"
   structuredData={structuredData}
@@ -52,6 +52,12 @@ const structuredData = {
     <div>
       <h1>{home?.data.title}</h1>
       <p>{home?.data.subheading}</p>
+      {home?.data.currentRole && (
+        <p class="hero-current-role">
+          {home.data.currentRoleEmoji && <span class="hero-current-role__emoji" aria-hidden="true">{home.data.currentRoleEmoji}</span>}
+          {home.data.currentRole}
+        </p>
+      )}
     </div>
   </section>
 
@@ -84,6 +90,19 @@ const structuredData = {
 </BaseLayout>
 
 <style>
+  .hero-section .hero-current-role {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-top: 24px;
+    margin-bottom: 0;
+    text-wrap: balance;
+  }
+  .hero-current-role__emoji {
+    display: inline-block;
+    line-height: 1;
+    margin-inline-end: 0.3em;
+    vertical-align: 0.12em;
+  }
   .work-link { margin-top: 32px; }
   .work-link a { border-bottom: 1px solid currentColor; padding-bottom: 4px; }
   .expertise-grid {

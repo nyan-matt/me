@@ -69,8 +69,11 @@ const pages = defineCollection({
   schema: z.object({
     templateKey: z.string().optional(),
     title: z.string(),
+    seoTitle: z.string().trim().min(1).optional(),
     image: imagePath,
     subheading: z.string().optional().default(''),
+    currentRole: z.string().optional(),
+    currentRoleEmoji: z.string().optional(),
   }),
 })
 

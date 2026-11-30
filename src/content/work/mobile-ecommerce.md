@@ -9,7 +9,7 @@ categories:
   - design-engineering
 indexOrder: 60
 projectType: case-study
-featuredHome: true
+featuredHome: false
 featuredIndex: true
 featuredOrder: 30
 featuredimage: /img/work-banner-mobile-ecom-2.png
