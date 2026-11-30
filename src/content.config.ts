@@ -46,7 +46,8 @@ const work = defineCollection({
     hero: workHeroSchema.optional(),
     cardcolor: z.string().optional(),
     ...editorialFields,
-    category: z.enum(workCategoryIds),
+    categories: z.array(z.enum(workCategoryIds)).min(1),
+    indexOrder: z.number().int().nonnegative().optional(),
     projectType: z.enum(['case-study', 'concept', 'experiment']).default('case-study'),
     overview: z.object({
       problem: z.string().min(1),

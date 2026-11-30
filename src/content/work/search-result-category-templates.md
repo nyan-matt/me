@@ -4,7 +4,8 @@ title: Search Result Category Templates
 date: 2018-12-01T23:39:48.643Z
 description: Helping scientific buyers narrow results and compare the attributes that matter.
 workdate: '2018'
-category: product-design
+categories:
+  - product-design
 projectType: case-study
 featuredHome: false
 featuredIndex: false

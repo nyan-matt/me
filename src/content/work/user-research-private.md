@@ -4,7 +4,9 @@ title: User Research for Care Management
 date: 2019-08-17T00:00:00.000Z
 description: Discovering opportunities beyond a technical migration, from fragmented care-team workflows to a unified member view.
 workdate: '2019'
-category: product-design
+categories:
+  - product-design
+indexOrder: 20
 projectType: case-study
 featuredHome: true
 featuredIndex: true

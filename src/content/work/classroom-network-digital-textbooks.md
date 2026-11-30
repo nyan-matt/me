@@ -4,7 +4,9 @@ title: Classroom Networks & Digital Textbooks
 date: 2012-01-01T00:00:00.000Z
 description: Exploring connected lessons, assessment, and teacher tools for tablet-based classrooms.
 workdate: '2010–2012'
-category: product-design
+categories:
+  - product-design
+indexOrder: 70
 projectType: concept
 featuredHome: false
 featuredIndex: true

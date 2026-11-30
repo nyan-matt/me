@@ -4,7 +4,9 @@ title: Next Bookshelf Prototype
 date: 2020-07-08T00:00:00.000Z
 description: A personal prototype exploring book collections, theming, and a serverless application stack.
 workdate: '2020'
-category: design-engineering
+categories:
+  - design-engineering
+indexOrder: 90
 projectType: experiment
 featuredHome: false
 featuredIndex: true

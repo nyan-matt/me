@@ -4,7 +4,9 @@ title: Mobile Education Technology Concepts
 date: 2007-01-01T00:00:00.001Z
 description: Reimagining calculator-based math and science tools as focused touch applications.
 workdate: '2007–2012'
-category: product-design
+categories:
+  - product-design
+indexOrder: 100
 projectType: concept
 featuredHome: false
 featuredIndex: true

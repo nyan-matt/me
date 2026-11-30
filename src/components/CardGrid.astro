@@ -5,15 +5,16 @@ import { projectTypes } from '../lib/work'
 
 interface Props {
   entries: ContentEntry[]
+  headingLevel?: 'h2' | 'h3'
 }
 
-const { entries } = Astro.props
+const { entries, headingLevel: Heading = 'h3' } = Astro.props
 ---
 
 <div class="card-grid">
   {
     entries.map((entry) => (
-      <article class="entry-card">
+      <article class="entry-card" data-work-categories={entry.collection === 'work' ? entry.data.categories.join(' ') : undefined}>
         <a class="entry-card__image-link" href={entryPath(entry)} aria-label={entry.data.title}>
           <span
             class="entry-card__image"
@@ -29,9 +30,9 @@ const { entries } = Astro.props
             {entry.data.workdate && <> · {entry.data.workdate}</>}
           </p>
         )}
-        <h3 class="entry-card__heading">
+        <Heading class="entry-card__heading">
           <a class="entry-card__title" href={entryPath(entry)}>{entry.data.title}</a>
-        </h3>
+        </Heading>
         {entry.data.description && <p>{entry.data.description}</p>}
       </article>
     ))

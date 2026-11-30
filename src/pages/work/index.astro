@@ -6,41 +6,100 @@ import { byEditorialOrder, isFeaturedIndex, site } from '../../lib/content'
 import { workCategories, workCategoryIds } from '../../lib/work'
 
 const posts = byEditorialOrder((await getCollection('work')).filter(isFeaturedIndex))
-const sections = workCategoryIds.map((id) => ({
+  .sort((a, b) => (a.data.indexOrder ?? Infinity) - (b.data.indexOrder ?? Infinity))
+const filters = workCategoryIds.map((id) => ({
   id,
   ...workCategories[id],
-  entries: posts.filter((post) => post.data.category === id),
-})).filter((section) => section.entries.length > 0)
+})).filter((filter) => posts.some((post) => post.data.categories.includes(filter.id)))
 ---
 
 <BaseLayout title={`Work | ${site.title}`} description="Selected product design case studies, design systems, and experiments in building with code." path="/work/">
-  <section class="section">
+  <section class="section work-index" data-work-index>
     <header class="page-banner">
       <h1>Work</h1>
       <p>Designing for complex problems. Exploring through research, systems, and code.</p>
-      {sections.length > 1 && (
-        <nav class="work-nav" aria-label="Work categories">
-          {sections.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}
-        </nav>
-      )}
     </header>
-    {sections.map((section) => (
-      <section class="work-section" id={section.id} aria-labelledby={`${section.id}-title`}>
-        <header class="work-section__header">
-          <h2 id={`${section.id}-title`}>{section.title}</h2>
-          <p>{section.description}</p>
-        </header>
-        <CardGrid entries={section.entries} />
-      </section>
-    ))}
+    <div class="work-filters" role="group" aria-label="Filter work by discipline" data-work-filters hidden>
+      <button type="button" class="work-filter" data-work-filter="all" aria-pressed="true" aria-controls="work-results">All work</button>
+      {filters.map((filter) => (
+        <button type="button" class="work-filter" data-work-filter={filter.id} aria-pressed="false" aria-controls="work-results">{filter.title}</button>
+      ))}
+    </div>
+    <p class="work-filter-status" role="status" aria-live="polite" aria-atomic="true" data-work-status></p>
+    <div id="work-results">
+      <CardGrid entries={posts} headingLevel="h2" />
+    </div>
   </section>
 </BaseLayout>
 
+<script>
+  const index = document.querySelector<HTMLElement>('[data-work-index]')
+  if (index) {
+    const filters = index.querySelector<HTMLElement>('[data-work-filters]')!
+    const buttons = [...index.querySelectorAll<HTMLButtonElement>('[data-work-filter]')]
+    const cards = [...index.querySelectorAll<HTMLElement>('[data-work-categories]')]
+    const status = index.querySelector<HTMLElement>('[data-work-status]')!
+
+    function selectFilter(value: string) {
+      const selected = buttons.find((button) => button.dataset.workFilter === value) || buttons[0]
+      const filter = selected.dataset.workFilter!
+      let count = 0
+
+      cards.forEach((card) => {
+        const matches = filter === 'all' || card.dataset.workCategories!.split(' ').includes(filter)
+        card.hidden = !matches
+        if (matches) count += 1
+      })
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button === selected)))
+      status.textContent = `${count} ${count === 1 ? 'project' : 'projects'} shown. ${selected.textContent!.trim()}.`
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return
+        const filter = button.dataset.workFilter!
+        const url = new URL(window.location.href)
+        url.hash = filter === 'all' ? '' : filter
+        window.history.pushState(null, '', url)
+        selectFilter(filter)
+      })
+    })
+
+    // Preserve existing category links and restore filters after browser navigation.
+    const restoreFilter = () => selectFilter(window.location.hash.slice(1))
+    window.addEventListener('popstate', restoreFilter)
+    window.addEventListener('hashchange', restoreFilter)
+    restoreFilter()
+    filters.hidden = false
+  }
+</script>
+
 <style>
-  .work-nav { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
-  .work-nav a { border-bottom: 1px solid currentColor; padding-block: 4px; }
-  .work-section { border-top: 1px solid var(--color-border); padding-top: 32px; margin-top: 48px; scroll-margin-top: 96px; }
-  .work-section__header { margin-bottom: 32px; }
-  .work-section__header h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
-  .work-section__header p { color: var(--color-muted); font-size: 1rem; max-width: 65ch; }
+  .work-index .page-banner { margin-bottom: 24px; }
+  .work-index .page-banner p { margin-bottom: 0; }
+  .work-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .work-filters[hidden] { display: none; }
+  .work-filter {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 9px 18px;
+  }
+  .work-filter:hover { background: var(--color-surface-strong); border-color: var(--color-muted); }
+  .work-filter[aria-pressed='true'] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }
+  .work-filter:focus-visible { outline: 2px solid var(--color-link); outline-offset: 3px; }
+  .work-filter-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (min-width: 601px) and (max-width: 860px) {
+    .work-index :global(.card-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .work-index { padding-top: 32px; }
+    .work-index .page-banner p { font-size: 1rem; }
+    .work-filter { padding-inline: 12px; }
+  }
 </style>

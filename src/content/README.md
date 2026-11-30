@@ -8,17 +8,16 @@ appears without changing its URL.
 
 ```yaml
 archived: false
-category: design-systems
 featuredHome: true
 featuredIndex: true
 featuredOrder: 10
 ```
 
 - `archived`: builds the page, but removes it from normal listing surfaces.
-- `category`: primary editorial grouping.
 - `featuredHome`: controls homepage visibility.
 - `featuredIndex`: controls collection index and tag listing visibility.
-- `featuredOrder`: lower numbers appear first on curated surfaces.
+- `featuredOrder`: lower numbers appear first on curated surfaces; the Work index
+  uses its own `indexOrder` when supplied.
 
 If `featuredHome` or `featuredIndex` is omitted, the site falls back to the
 legacy `featuredpost` value.
@@ -29,24 +28,33 @@ For blog posts, `date` is the publish date. Use optional `updatedDate` when a
 post is materially refreshed.
 
 For work, `workdate` is the audience-facing project timeframe. Use
-`featuredOrder` for manual ordering instead of adjusting `date`.
+`indexOrder` for the Work index and `featuredOrder` for the homepage instead of
+adjusting `date`.
 
 ## Work categories and presentation
 
-Every work entry must have one primary `category`:
+Every work entry must have a `categories` list with one or more disciplines:
 
 - `product-design` — Product Design
-- `design-systems` — Design Systems & Tooling
-- `design-engineering` — Design Engineering & Experiments
+- `design-systems` — Design Systems
+- `design-engineering` — Design Engineering
 
-The work index renders these sections in that order, with entries sorted by
-`featuredOrder` within each section. Empty sections are omitted, including their
-navigation links. One case study is enough to introduce a section.
+The Work index is one curated grid. Lower `indexOrder` numbers appear first,
+regardless of category. Entries without `indexOrder` follow the ordered entries,
+using `featuredOrder` as their fallback order. Use increments of 10 to leave room
+for additions. This order is independent of the homepage.
 
-`projectType` describes the nature of the work independently of its category:
+The filter pills show one discipline at a time and preserve that order. A project
+can appear under several filters but appears only once in “All work.” For example,
+TokenLink belongs to all three disciplines. Categories also appear on the project
+page in the order listed. Category URLs such as `/work/#design-systems` open the
+matching filter; browser Back restores the previous filter. With JavaScript off,
+the full curated grid remains available and filter controls are hidden.
+
+`projectType` describes the nature of the work independently of its categories:
 `case-study` (the default), `concept`, or `experiment`. The label and `workdate`
 appear on work cards and the project page. Concept work can belong to Product
-Design; a coded tool can belong to Design Systems & Tooling.
+Design; a coded tool can belong to Design Systems and Design Engineering.
 
 Use explicit `featuredHome` and `featuredIndex` values for work. Homepage
 selection is independent of category, and `featuredOrder` also determines its
@@ -61,7 +69,10 @@ Keep each to one or two sentences; describe only claims supported by the work.
 The problem label becomes “Exploration” for personal experiments.
 
 ```yaml
-category: design-systems
+categories:
+  - design-systems
+  - design-engineering
+indexOrder: 10
 projectType: case-study
 featuredHome: false
 featuredIndex: true

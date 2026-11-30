@@ -4,7 +4,8 @@ title: Seven Habits PWA
 date: 2013-04-01T00:00:00.000Z
 description: A personal reference app exploring offline access and a lightweight publishing workflow.
 workdate: '2019'
-category: design-engineering
+categories:
+  - design-engineering
 projectType: experiment
 featuredHome: false
 featuredIndex: false

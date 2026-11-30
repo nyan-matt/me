@@ -4,7 +4,9 @@ title: Marvel API React
 date: 2016-05-01T23:39:48.643Z
 description: An early React experiment connecting characters, comics, and series through a public API.
 workdate: '2017'
-category: design-engineering
+categories:
+  - design-engineering
+indexOrder: 80
 projectType: experiment
 featuredHome: false
 featuredIndex: true

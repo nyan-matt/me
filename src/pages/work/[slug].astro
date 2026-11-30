@@ -26,7 +26,7 @@ if (!post) throw new Error(`Missing work post for slug: ${slug}`);
 const { Content } = await render(post);
 // Keep a static image for social previews even when the hero is interactive.
 const image = post.data.featuredimage || "/img/og-image.jpg";
-const category = workCategories[post.data.category];
+const categories = post.data.categories.map((id) => workCategories[id].title);
 const indexedEntries = [
   ...(await getCollection("blog")),
   ...(await getCollection("work")),
@@ -69,11 +69,11 @@ const facts = overview
 >
   <article class="case-study">
     <header class="article-header">
-      <a class="back-link" href={`/work/#${post.data.category}`}>
+      <a class="back-link" href="/work/">
         <span class="back-link__icon" aria-hidden="true" set:html={arrowLeft} />
         All work
       </a>
-      <p class="case-study__category">{category.title}</p>
+      <p class="case-study__category">{categories.join(" · ")}</p>
       <h1 class="article-title">{post.data.title}</h1>
       {
         post.data.description && (

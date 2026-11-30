@@ -4,7 +4,10 @@ title: Pharma Testing Service Portal
 date: 2019-02-01T23:39:48.643Z
 description: Redesigning complex sample submissions around the way customers work.
 workdate: '2015–2016'
-category: product-design
+categories:
+  - product-design
+  - design-engineering
+indexOrder: 40
 projectType: case-study
 featuredHome: true
 featuredIndex: true

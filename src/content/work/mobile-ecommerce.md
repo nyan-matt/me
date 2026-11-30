@@ -4,7 +4,10 @@ title: Mobile eCommerce Web Application
 date: 2016-12-31T15:04:10.000Z
 description: Delivering mobile commerce for APAC customers during a broader platform migration.
 workdate: '2016'
-category: product-design
+categories:
+  - product-design
+  - design-engineering
+indexOrder: 60
 projectType: case-study
 featuredHome: true
 featuredIndex: true

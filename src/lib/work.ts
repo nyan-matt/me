@@ -6,18 +6,15 @@ export const workCategoryIds = [
 
 export type WorkCategory = (typeof workCategoryIds)[number]
 
-export const workCategories: Record<WorkCategory, { title: string; description: string }> = {
+export const workCategories: Record<WorkCategory, { title: string }> = {
   'product-design': {
     title: 'Product Design',
-    description: 'Research, interaction design, and product decisions for complex workflows.',
   },
   'design-systems': {
-    title: 'Design Systems & Tooling',
-    description: 'Shared foundations, patterns, and tools that help teams design and build together.',
+    title: 'Design Systems',
   },
   'design-engineering': {
-    title: 'Design Engineering & Experiments',
-    description: 'Personal projects exploring interfaces, code, and the process of building a working product.',
+    title: 'Design Engineering',
   },
 }
 
