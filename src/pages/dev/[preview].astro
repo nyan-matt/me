@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import MofloEmbed from '../../components/MofloEmbed.astro'
+import VideoEmbed from '../../components/VideoEmbed.astro'
+import ImageSequence from '../../components/ImageSequence.astro'
+
+// An authoring sandbox, excluded from production builds and content collections.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { preview: 'media' } }] : []
+}
+---
+
+<BaseLayout title="Media preview" description="Local authoring preview for case-study media.">
+  <article class="media-preview content">
+    <h1>Media preview</h1>
+    <p>Try these players here, then place them beside the relevant part of your case study.</p>
+    <p>Run <code>npm run dev:moflo</code> in another terminal to start the local viewer.</p>
+    <div class="media-preview__players">
+    <section>
+      <h2>Moflo project</h2>
+      <MofloEmbed
+        src="/assets/moflo/example.moflo.json"
+        title="Moflo local playback example"
+        caption="A local project rendered by the local Moflo viewer. No deployment required."
+        autoplay
+        loop
+        loading="eager"
+      />
+    </section>
+    <section>
+      <h2>MP4 video</h2>
+      <VideoEmbed
+        src="/img/page-auto-layout-0.mp4"
+        poster="/img/blog-step-3-output.png"
+        title="Figma page auto-layout demonstration"
+        caption="An existing portfolio video, using native playback controls."
+        aspectRatio="16 / 9"
+      />
+    </section>
+    </div>
+    <section>
+      <h2>Image sequence</h2>
+      <ImageSequence
+        id="media-sequence-example"
+        label="Image sequence examples"
+        steps={[
+          {
+            label: 'Themed image', title: 'A shared baseline',
+            image: { src: '/img/shared-baseline-lt.png', darkSrc: '/img/shared-baseline-dk.png', alt: 'Comparison of existing, corporate, and division text input patterns.', width: 1024, height: 653 },
+            caption: 'The image follows the site theme.',
+            description: 'Switch themes to check both versions. The image stays fully visible inside the shared frame.',
+          },
+          {
+            label: 'Single image', title: 'A specialized component',
+            image: { src: '/img/work-ds-2.png', alt: 'Light and dark plate editor examples.', width: 1922, height: 1282 },
+            description: 'This step uses the same image in both themes. A longer description also checks that changing tabs preserves the height of the sequence, rather than moving the following content up or down.',
+          },
+          {
+            label: 'Placeholder', title: 'An image still to come',
+            placeholder: 'Replace this placeholder when the next image is ready.',
+          },
+        ]}
+      />
+      <h2>Independent, unnumbered sequence</h2>
+      <ImageSequence
+        id="media-sequence-topics"
+        label="Independent sequence topics"
+        numbered={false}
+        aspectRatio="16 / 9"
+        steps={[
+          { label: 'Overview', title: 'Overview placeholder', placeholder: 'This sequence has its own selection.' },
+          { label: 'Detail', title: 'Detail placeholder', placeholder: 'Switching here does not change the sequence above.' },
+        ]}
+      />
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .media-preview { max-width: 1120px; margin: auto; padding: 48px 16px; }
+  h1 { font-size: 2rem; }
+  .media-preview__players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
+  @media (max-width: 760px) {
+    .media-preview__players { grid-template-columns: 1fr; }
+  }
+</style>

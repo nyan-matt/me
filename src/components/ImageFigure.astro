@@ -1,0 +1,228 @@
+---
+interface Props {
+  src: string
+  darkSrc?: string
+  alt: string
+  title: string
+  caption?: string
+  width: number
+  height: number
+  maxWidth?: number
+}
+
+const { src, darkSrc, alt, title, caption, width, height, maxWidth = 736 } = Astro.props
+---
+
+<div class="image-figure" data-image-figure data-src={src} data-dark-src={darkSrc} style={{ maxWidth: `${maxWidth}px` }}>
+  <figure>
+    <a class="image-figure__open" href={src} data-image-open aria-label={`View larger: ${title}`}>
+      <picture>
+        {darkSrc && <source data-dark-image srcset={darkSrc} media="(prefers-color-scheme: dark)" />}
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      </picture>
+      <span class="image-figure__hint" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
+        </svg>
+        View larger
+      </span>
+    </a>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+
+  <dialog class="image-viewer" aria-label={title}>
+    <div class="image-viewer__toolbar">
+      <strong>{title}</strong>
+      <button type="button" data-image-close autofocus>Close</button>
+    </div>
+    <div class="image-viewer__viewport">
+      <picture>
+        {darkSrc && <source data-dark-image srcset={darkSrc} media="(prefers-color-scheme: dark)" />}
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      </picture>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  const figures = document.querySelectorAll<HTMLElement>('[data-image-figure]')
+
+  function updateImageThemes() {
+    const dark = document.documentElement.dataset.theme === 'dark'
+    figures.forEach((figure) => {
+      figure.querySelectorAll<HTMLSourceElement>('[data-dark-image]').forEach((source) => {
+        source.media = dark ? 'all' : 'not all'
+      })
+      figure.querySelector<HTMLAnchorElement>('[data-image-open]')!.href =
+        (dark && figure.dataset.darkSrc) || figure.dataset.src!
+    })
+  }
+
+  updateImageThemes()
+  new MutationObserver(updateImageThemes).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
+
+  figures.forEach((figure) => {
+    const trigger = figure.querySelector<HTMLAnchorElement>('[data-image-open]')!
+    const dialog = figure.querySelector<HTMLDialogElement>('dialog')!
+    const close = figure.querySelector<HTMLButtonElement>('[data-image-close]')!
+    let previousOverflow = ''
+
+    // Without dialog support or JavaScript, the link opens the image directly.
+    if (typeof dialog.showModal !== 'function') return
+    trigger.setAttribute('aria-haspopup', 'dialog')
+
+    trigger.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      previousOverflow = document.documentElement.style.overflow
+      dialog.showModal()
+      document.documentElement.style.overflow = 'hidden'
+    })
+
+    close.addEventListener('click', () => dialog.close())
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return
+      // Close is the viewer's only interactive control.
+      event.preventDefault()
+      close.focus()
+    })
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return
+      const bounds = dialog.getBoundingClientRect()
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        dialog.close()
+      }
+    })
+    // Native dialogs handle Escape and make the rest of the page inert.
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = previousOverflow
+      trigger.focus({ preventScroll: true })
+    })
+  })
+</script>
+
+<style>
+  .image-figure {
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  figure {
+    margin: 32px 0;
+  }
+
+  picture {
+    display: block;
+  }
+
+  .image-figure__open {
+    display: block;
+    border-bottom: 0;
+    border-radius: 4px;
+    cursor: zoom-in;
+  }
+
+  .image-figure__open img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+  }
+
+  .image-figure__hint {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.875rem;
+  }
+
+  figcaption {
+    margin: 12px 0 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .image-viewer {
+    width: min(1120px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    overflow: hidden;
+  }
+
+  .image-viewer[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .image-viewer::backdrop {
+    background: rgb(0 0 0 / 75%);
+  }
+
+  .image-viewer__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    padding: 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .image-viewer__toolbar strong {
+    color: var(--color-heading);
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+
+  .image-viewer button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .image-viewer button:hover {
+    background: var(--color-surface-strong);
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 4px;
+  }
+
+  .image-viewer__viewport {
+    min-height: 0;
+    padding: 16px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .image-viewer__viewport img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 192px);
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+</style>

@@ -1,0 +1,214 @@
+---
+templateKey: work-post
+title: 'TokenLink: A Workspace for Design Tokens'
+description: Designing and building a standalone workspace for complex token systems.
+categories:
+  - design-systems
+  - product-design
+  - design-engineering
+indexOrder: 30
+projectType: case-study
+featuredHome: true
+featuredIndex: true
+featuredOrder: 30
+workdate: '2025' 
+featuredimage: /img/tokenlink/tokenlink-featured.png
+featuredimageAlt: Overlapping light and dark TokenLink interfaces showing token sets, a searchable table, and the dependency graph for a selected color token.
+hero:
+  type: moflo
+  src: /assets/moflo/tokenlink-lt.moflo.json
+  darkSrc: /assets/moflo/tokenlink-dk.moflo.json
+  title: Tokenlink demo reel
+  caption: TokenLink overview demo reel.
+  aspectRatio: '4 / 3'
+  autoplay: true
+  loop: false
+  controls: true
+cardimage: /img/tokenlink/tokenlink-card.png
+cardcolor: '#62A0A5'
+overview:
+  problem: Managing large token systems inside Figma plugin dialogs was cumbersome. Producing CSS variables required a separate workflow through Style Dictionary and other tooling.
+  role: I defined the product, designed and built the application, and developed its tests, marketing site, and documentation.
+  outcome: An open-beta application I use to inspect, edit, and export token systems, with support for single files and modular compositions.
+summary: >
+  TokenLink began as a side project to improve my own workflow and provide a better way to manage and interact with token systems. As it grew, I needed to expand beyond my own personal use cases and add support for more general editing and common token workflows. The result is a more robust and flexible tool now available in an open-beta.
+tags:
+  - design systems
+  - design tokens
+  - interaction design
+  - React
+---
+
+import ImageSequence from '../../components/ImageSequence.astro';
+
+## Token management pain points
+I kept a subset of color tokens in Figma, while the broader system—including composite values, units, and expressions—depended on token files and tools such as Tokens Studio and Style Dictionary. Keeping those representations in sync became part of the work itself.
+
+Managing hundreds or thousands of tokens inside a plugin dialog made it difficult to inspect the system. Some updates took minutes and still failed. I found myself opening and hand-edited JSON just to get work done.
+
+As more of my design-system work moved closer to code, I wanted a dedicated workspace where I could inspect relationships, edit values, and directly export CSS variables.
+
+## Foundations
+I started with a single JSON document using Design Tokens Community Group (DTCG) conventions, plus metadata for token sets and themes. One file gave me a manageable scope for establishing the editing behavior before introducing more complex project structures.
+
+The interface pairs a searchable table with a details panel. Selecting a token shows its authored value—the value written in the file—alongside the result of resolving its references or calculations. A dependency graph shows where the value comes from and which tokens use it.
+
+Structured controls support values such as typography, borders, and shadows; a raw JSON editor supports bulk changes. Maintaining both adds complexity, but gives users focused controls and direct access to their files.
+
+<ImageSequence
+  id="tokenlink-feature-list"
+  label="Explore token editing and inspection"
+  aspectRatio="3 / 2"
+  numbered={false}
+  steps={[
+    {
+      label: 'Find tokens',
+      title: 'Keep relationships in view',
+      image: { src: '/img/tokenlink/filter-1-lt.png', darkSrc: '/img/tokenlink/filter-1-dk.png', alt: 'TokenLink filtered to brand tokens, with a hierarchy filter and a selected token’s upstream and downstream dependencies.' },
+      caption: 'A filtered token table with the selected token’s source and dependent button tokens shown below.',
+      description: 'Search and filtering narrow the list, while the details panel keeps the selected token’s relationships visible. This connects an individual value to the system it belongs to.',
+    },
+    {
+      label: 'Edit expressions',
+      title: 'Build expressions with context',
+      image: { src: '/img/tokenlink/expression-lookahead-lt.png', darkSrc: '/img/tokenlink/expression-lookahead-dk.png', alt: 'Editing spacing.lg with token-reference suggestions and an expression that resolves to 24 pixels.' },
+      caption: 'Reference suggestions on the left; {spacing.base} * 6 resolving to 24px on the right.',
+      description: 'Reference suggestions help users find existing tokens while composing a value. The resolved preview shows the calculation’s result while keeping its relationship to the underlying token visible.',
+    },
+    {
+      label: 'Edit composites',
+      title: 'Offer concise syntax and explicit controls',
+      image: { src: '/img/tokenlink/composite-shorthand-lt.png', darkSrc: '/img/tokenlink/composite-shorthand-dk.png', alt: 'Two editors for elevation.sm: one with a shorthand shadow value and another with separate controls for its layers and properties.' },
+      caption: 'The elevation.sm shadow shown as shorthand on the left and structured layers on the right.',
+      description: 'Shorthand provides a compact way to enter a shadow. Structured fields expose each layer’s offsets, blur, spread, and color. Supporting both lets users work directly with syntax or inspect individual parts.',
+    },
+    {
+      label: 'Edit JSON',
+      title: 'Keep direct access to the source',
+      image: { src: '/img/tokenlink/json-3-lt.png', darkSrc: '/img/tokenlink/json-3-dk.png', alt: 'The primitives token set in a JSON editor, with formatting, validation, and find-and-replace controls.' },
+      caption: 'The primitives token set open for direct JSON editing.',
+      description: 'I retained raw editing for changes that are easier to make in bulk. Users can copy, replace, or reorganize data without working through individual token dialogs.',
+    },
+    {
+      label: 'Compare themes',
+      title: 'Edit theme values in one place',
+      image: { src: '/img/tokenlink/mode-editing-4-lt.png', darkSrc: '/img/tokenlink/mode-editing-4-dk.png', alt: 'Editing the light and dark values of brand.primary together, with separate alias values and resolved color previews.' },
+      caption: 'Light and dark values for brand.primary in a shared editor.',
+      description: 'Showing both values together reduces the need to switch between theme sets. Each keeps its own reference and resolved preview, so their differences remain visible while editing.',
+    },
+  ]}
+/>
+
+## Presets and getting started
+Requiring a file made it difficult to try the editor without an existing token system. Presets provided a way to explore the tool and for new users to learn the structure at the same time.
+
+I added small examples of spacing, typography, and elevation alongside fuller systems with primitive, semantic, and component layers. Users can follow a reference, compare themes, and change a value within a working example.
+
+Single-file presets protect the original and use Save As for an editable copy. Multi-file presets create a working composition with its own modules. Both provide structures to learn from and adapt without imposing them on imported systems.
+
+## Exports
+Export needed to serve two purposes: preserve an editable system and generate output for implementation.
+
+Single-file JSON retains authored values, references, and metadata. CSS can preserve references and calculations or resolve them to values; SCSS provides another implementation target. Compositions can export resolved output or a bundle of editable source files.
+
+I made the options visible alongside an output example, with reports for problems that need attention. A successful download alone does not tell a user whether the result is usable. Style Guides offer a visual reference generated from a saved single-file project for review or sharing.
+
+## Single file vs multi-file compositions
+Larger systems can benefit from separating shared foundations from theme or density variations. I added a composition workflow informed by the [Design Tokens Community Group's resolver work](https://www.designtokens.org/tr/2025.10/resolver/).
+
+A composition uses a manifest to list token modules and define how they combine. Shared foundations can be reused across contexts, with later sources overriding earlier definitions. Setup, Preview, and Export let users organize the sources, inspect the combined result, and generate output.
+
+The two models interpret references differently. In a single file, an alias—a reference to another token—can bind to a token within its own set. In a composition, aliases resolve after sources have been merged. Moving the same tokens between models can therefore change their values.
+
+<ImageSequence
+  id="tokenlink-feature-list-2"
+  label="Explore reference warnings, exports, and compositions"
+  aspectRatio="3 / 2"
+  numbered={false}
+  steps={[
+    {
+      label: 'Inspect references',
+      title: 'Make unresolved values visible',
+      image: { src: '/img/tokenlink/broken-ref-lt.png', darkSrc: '/img/tokenlink/broken-ref-dk.png', alt: 'The brand.tertiary token highlighted with a broken-reference warning and a dependency graph showing the reference chain.' },
+      caption: 'A broken reference flagged in the token table and details panel.',
+      description: 'I chose to expose broken references when detected. Showing the affected relationship helps users investigate before relying on the preview or export.',
+    },
+    {
+      label: 'Choose export options',
+      title: 'Make output choices explicit',
+      image: { src: '/img/tokenlink/export-options-lt.png', darkSrc: '/img/tokenlink/export-options-dk.png', alt: 'CSS export dialog with options for references, calculations, units, variable prefixes, and selectors, plus an example of the output.' },
+      caption: 'CSS export options with a preview of the selected format.',
+      description: 'Different projects need linked variables or resolved values, original units or conversions. Exposing those choices makes the transformation visible before a file is generated.',
+    },
+    {
+      label: 'Inspect CSS',
+      title: 'Carry token relationships into code',
+      image: { src: '/img/tokenlink/css-export.png', alt: 'Generated CSS containing prefixed custom properties, var() references, and calc() expressions.' },
+      caption: 'Exported CSS with the ds1 prefix, linked variables, and calculations preserved.',
+      description: 'This export retains relationships through var() and calc() rather than flattening every token to a literal value. The generated file connects the system being edited to its implementation.',
+    },
+    {
+      label: 'Compose sources',
+      title: 'Show how modules form a system',
+      image: { src: '/img/tokenlink/composition-setup-lt.png', darkSrc: '/img/tokenlink/composition-setup-dk.png', alt: 'Composition setup with a list of source modules, a diagram of their order, and theme and density controls.' },
+      caption: 'Shared foundations combined with theme and density variations.',
+      description: 'The composition view makes source order and selected contexts visible. Users can inspect how modules combine and where later definitions can override earlier ones.',
+    },
+  ]}
+/>
+
+## Challenges and approaches
+As the application grew, the harder decisions concerned what users could trust: whether a preview matched an export, whether an edit preserved the source, and what an import could promise. Designing those behaviors required product choices, shared technical rules, and tests that followed the user's workflow.
+
+### Token resolution
+A semantic token such as `surface.default` can point to different colors in light and dark themes. The editor needs to track the relevant set and theme through each link in an alias chain.
+
+For single-file projects, I established an explicit policy: check the token's own set first, then eligible sets in the defined order, retaining the originating theme throughout the chain. A missing target stays unresolved instead of borrowing a plausible value from another theme.
+
+Editor previews and resolved exports share that policy. Alias suggestions account for compatible token types, and the dependency graph uses shared reference analysis. This keeps the interfaces tied to the same interpretation of the token.
+
+### File and type support
+Tools express similar concepts with different type names, key styles, and metadata. I had to decide how much TokenLink should reinterpret and how much it should preserve.
+
+I separated the editor's interpretation from the saved representation. Types such as `spacing`, `sizing`, and `fontSize` can share a dimension category for comparisons and suggestions while retaining their original labels in the file. Ordinary edits also retain existing token metadata and extensions.
+
+### Figma variables
+A reliable Figma round trip would require collections, modes, variable identities, and aliases to survive changes on both sides. Rather than carry around all of the Figma metadata that related to variable id, collection ids, and other internal Figma pointers, I elected to support a one-way import from Figma instead. 
+
+This approach gives up the convenience of syncing edits back to Figma, but it allows TokenLink support broader token-file workflows without promising a lossless translation. Import is a starting point for further work, with its limitations visible. This mirrored the way I had handled my earlier migrations from Figma as a source-of-truth for tokens to a standalong token files which could then be edited and managed independently without Figma's constraints on non-color token types. (e.g., I could use expressions, shorthands, and other advanced features that Figma's variable system does not directly support.)
+
+
+### Testing and regression
+The early AI-assisted proof of concept let me explore the product quickly. As features accumulated, checking every workflow by hand became a bottleneck, especially when refactoring behavior shared across screens.
+
+I started with unit tests for resolution, expressions, and export formatting, then expanded into saving and full browser workflows. These follow a token through editing, saving, reopening, and export, alongside checks for theme changes, composition modules, and conflicting saves.
+
+<ImageSequence
+  id="tokenlink-feature-list-3"
+  label="Explore automated testing and regression checks"
+  aspectRatio="3 / 2"
+  numbered={false}
+  steps={[
+    {
+      label: 'Unit tests',
+      title: 'Check the rules behind the interface',
+      image: { src: '/img/tokenlink/unit-test.png', alt: 'Terminal results showing passing tests for token resolution, editing, exports, and persistence.' },
+      caption: 'Automated test results for shared token logic and editing behavior.',
+      description: 'Focused checks cover reference resolution, expressions, and data preservation. They help detect regressions in logic used across multiple screens and export formats.',
+    },
+    {
+      label: 'Workflow tests',
+      title: 'Verify changes across the workflow',
+      image: { src: '/img/tokenlink/e2e-test.png', alt: 'Playwright test viewer with a composition workflow selected, showing its recorded actions and application state.' },
+      caption: 'A composition workflow inspected in the Playwright test viewer.',
+      description: 'Browser tests exercise editing, saving, reopening, and exporting through the interface. This checks how the pieces work together, including whether data survives beyond the current session.',
+    },
+  ]}
+/>
+
+## TokenLink today
+TokenLink is now an open-beta web application that brings token management, visual editing, and implementation exports into one workspace. It connects the work that originally sent me between tools; viewing token values across themes, dependencies and relationships, to a transformation pipeline to output CSS variables.
+
+Alongside the app, I built a product site and documentation to introduce the workflow and support people using it. I continue to use TokenLink in my own design-system work and refine the experience as the beta develops.
+
+[Try the TokenLink beta](https://app.tokenlink.app/) or [explore the product site](https://tokenlink.app/).

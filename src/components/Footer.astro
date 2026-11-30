@@ -1,14 +1,19 @@
 ---
 const year = new Date().getFullYear()
+const isAbout = Astro.url.pathname.replace(/\/$/, '') === '/about'
 ---
 
 <footer class="site-footer">
   <section class="footer-cta">
-    <h2>Still Reading?</h2>
-    <p>Read more about my background, explore selected work, or send me a note.</p>
+    <h2>{isAbout ? 'Let’s talk' : 'Still Reading?'}</h2>
+    <p>{isAbout
+      ? 'I’m interested in design leadership roles where product direction, design systems, and engineering meet.'
+      : 'Read more about my background, explore selected work, or send me a note.'}</p>
     <div class="button-row">
       <a class="button button--primary" href="/contact/">Contact</a>
-      <a class="button" href="/about/">About</a>
+      {isAbout
+        ? <a class="button" href="https://www.linkedin.com/in/mattrea/">LinkedIn</a>
+        : <a class="button" href="/about/">About</a>}
     </div>
   </section>
   <section class="footer-main">

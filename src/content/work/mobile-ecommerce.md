@@ -2,98 +2,89 @@
 templateKey: work-post
 title: Mobile eCommerce Web Application
 date: 2016-12-31T15:04:10.000Z
-description: Mobile ecommerce webapp for APAC regions (Sigma-Aldrich / MilliporeSigma)
+description: Delivering mobile commerce for APAC customers during a broader platform migration.
 workdate: '2016'
-featuredpost: true
-featuredimage: /img/work-banner-mobile-ecom.png
+categories:
+  - product-design
+  - design-engineering
+indexOrder: 60
+projectType: case-study
+featuredHome: false
+featuredIndex: true
+featuredOrder: 30
+featuredimage: /img/work-banner-mobile-ecom-2.png
 cardimage: /img/card-work-mobile-ecom.png
 cardcolor: '#F2C750'
+overview:
+  problem: The existing mobile experience offered limited search, while long-distance requests slowed the site for APAC customers.
+  role: I led UX designers and front-end developers through scope, design, development, and launch, coordinating with business, QA, and back-end teams.
+  outcome: The application launched in selected APAC markets in 2016. We met the one-second broadband load-time target in many circumstances and tested the new platform in a live setting.
 summary: >
-  This project was part of a larger effort to modernize a legacy ecommerce platform which included breaking down a large monolith into a service-oriented architecture with an emphasis on modularity, performance, and security. For this MVP, our goals were to deliver a fast, user-friendly mobile application for our APAC customers while exercising the new platform architecture in a lower risk environment.  
-
-  
-  The mobile site went live in 2016, and was available for mobile users in China, Singapore, S Korea, India, as well as a handful of other countries in the region. The progressive web app supports basic commerce and search functionality as well as profile and order management. 
-  
-roles: >
-  Manager User Experience Design & Front End Development  
-  
-  I led a team of UX Designers and Front End Developers during planning, development, and through launch activities
-
-    - Scoping & requirements 
-      - Worked with IT Business Partner, Functional Analysts, QA, and Backend development teams
-    - Managed backlog and agile ceremonies
-    - Front end advocate for restful API design
-    
-showcase1:
-  height: 400
-  backgroundimage: /img/featured-work-mobile-headers.png
-  fixed: false
-showcase2:
-  height: 400
-  backgroundimage: /img/featured-work-ecom-mobile-1.jpg
-  fixed: true
-  
+  Sigma-Aldrich / MilliporeSigma was moving from a monolithic ecommerce platform to a service-oriented architecture. A mobile release for selected Asia Pacific markets gave us a contained way to exercise the new platform while expanding the existing mobile experience.
+relatedPosts:
+  - performance-is-part-of-ux
+  - lighthouse-mobile-performance-scores
 learning: |
-  #### Retro
-  From a technical perspective, I think the project succeeded in terms of flushing out problem areas and it was beneficial to see how teams and processes could work more efficiently. As we looked forward to larger more complex projects, it was helpful to go through this "dry run" in a lower risk environment. I definitely leveled up my technical knowledge while working on this project, mostly due to the great people on my team. 
-  
-  From a customer perspective, we delivered a usable product – a definite improvement on the previous mobile solution, however, because the real audience for this project was internal, I'm not sure that end users would have asked for the solution that was built.  
+  ## What I took forward
 
+  The release exposed gaps in our architecture and ways of working before the organization took on larger migrations. It also delivered a more capable mobile experience.
 
+  The important limitation was how the project began: it was primarily an internal platform exercise, without dedicated research into APAC mobile users. Delivering the agreed scope did not establish that we had chosen the most valuable problems for those customers. That distinction matters when assessing the result.
 tags:
+  - product design
   - mobile
   - ecommerce
+  - performance
+  - React
   - PWA
   - API
   - app
   - react
 ---
-### Minimally Viable Product (MVP)
-This project was part of a larger effort to modernize an ecommerce platform - moving from a proprietary, monolithic architecture to an open-source, service-oriented architecture. Overhauling a [billion dollar ecommerce channel](https://www.digitalcommerce360.com/2017/11/13/e-commerce-comes-strong-mercks-milliporesigma/) comes with risks, and to help mitigate a big-bang release approach, this project was undertaken to work as a proof-of-concept for the new architecture, while providing a mobile presence for the fast growing Asia Pacific market. Historically, the vast majority of global transactions occur on a desktop browser through our B2B or B2C ecommerce channel, with many of our users in a lab environment. An existing mobile site offered a very basic product search capability, but was in need of an update. Because the new ecommerce platform was dependent on a parallel ERP upgrade (which typically released country-by-country) we decided to geo-target the new mobile site for countries in the APAC region that were using the new ERP system.     
+## Define a release the organization could support
 
-Over the years, our legacy system had added hundreds of features and capabilities; some specific to countries, organizations, user types, or some combination of thereof. While eventually support for these legacy features in the new platform may be needed, our immediate goal was to release a baseline version for mobile use cases that supported:
-  - Account management (register, login, profile management)
-  - Product search & filtering  (product name, CAS number, product attributes)
-  - Access to product data including supporting documentation (certificates of origin/analysis & safety data sheets)
-  - Purchasing (cart management, purchase order payments)
-  - Order management/tracking
-  - Product recommendations / cross selling   
+The legacy platform had accumulated hundreds of features, including country- and organization-specific behavior. Reproducing everything would have made a focused mobile release impractical.
 
-In addition to offering the above functionality through a mobile web experience, we also wrapped the web application in a Cordova application with a barcode scanning functionality. (See screencast below)
+We scoped a baseline experience around accounts, product search and filtering, product documentation, purchasing, order tracking, and recommendations. A Cordova wrapper also added barcode scanning.
 
-### Design
-As with many projects on a tight schedule, user research was not included in this effort which was largely driven by IT as an exercise to test teams, processes, and architecture with a release into a live environment. Although our team had conducted numerous research studies and usability tests on the desktop version of the site, we did not have any specific research on mobile users in the APAC region at the time we started this project.   
+The rollout depended on a parallel ERP upgrade. We targeted APAC countries already using the new ERP, including China, Singapore, South Korea, and India.
 
-In lieu of formal user research, we fell back to looking at analytics and qualitative data from our existing site to look for pain points and areas of improvement as we considered mobile use cases for our existing journey map and personas. We also leaned heavily on best practices in the mobile commerce space with some anecdotal feedback from our business partners in target countries. 
+## Design with incomplete research and evolving standards
 
-From a branding and visual design perspective, Sigma-Aldrich was going through an aquisition integration, and while a [global identity re-branding](https://www.underconsideration.com/brandnew/archives/new_logo_and_identity_for_merck_kgaa_darmstadt_germany_by_futurebrand.php) had been rolled out, a digital style guide or design system was not yet available. To that end, we worked to incorporate the new branding elements into the mobile design while trying to use discretion and provide some flexibility for future adaptation.   
+The schedule did not include dedicated research with APAC mobile users. We drew on existing desktop research, analytics, qualitative feedback, journey maps, and personas, supplemented by feedback from business partners in the target countries. These sources informed decisions but left gaps in our understanding of regional mobile use.
 
-### Development
-Our small front-end development team  worked in tandem with various backend service teams, our UX group, QA, operations, and functional analysts on development of the site. Backend teams had varying levels of maturity in restful API design, so we worked closely with them on the APIs to ensure they followed restful design conventions, met the functional requirements, and tried to help guide their architecture from UI-specific endpoints to UI agnostic API resources.   
+At the same time, an acquisition had introduced a new brand identity without an established digital design system. We translated the available branding into mobile patterns with room for later adaptation.
 
-We used a modern stack including React with server-side rendering, Redux for state management, and GraphQL as a sort of proxy layer to java-based API endpoints. We also utilized React Intl for localization / and internationalization, and Jest + Enzyme for testing. 
+<figure>
+  <img src="/img/featured-work-mobile-headers.png" alt="A selection of header and navigation designs for the mobile commerce application" loading="lazy" />
+  <figcaption>The mobile interface incorporated the new brand while digital standards were still taking shape.</figcaption>
+</figure>
 
-### Performance
-One of the biggest pain points for APAC users was site performance. In the legacy platform, APAC traffic made a round trip back to North America in most cases, and this latency often caused unacceptable load times and a terrible end user experience. In the new platform, most data is distributed to local data centers, with only a few transactional requests that need to go back to an ERP sitting in North America or Europe. Our target load time for this project was ≤ 1 second (broadband connection) which we were able to achieve in many circumstances. 
+## Treat performance as part of the experience
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-4 has-text-centered">
-    <h6 class="">Screencast 2x</h6>
-    <video width="320px" src="/img/mobile-ecom-2x.mov" controls=""></video>
-  </div>
-  <div class="column is-8 has-text-centered">
-    <h6 class="">Lighthouse Audit <small>(Simulated Slow 4G, 4x CPU Slowdown)</small></h6>
-    <img class="img" srcset="/img/card-work-lighthouse-ecom-2.png" alt="lighthouse audit score" />
-  </div>
-</div>
+APAC requests to the legacy platform often traveled back to North America. In the new architecture, most data was served from local data centers; some transactional requests still depended on ERP systems in North America or Europe.
 
-Beyond the performance of the APIs we consumed, we were able to improve our front end performance by chunking our js files, preloading requests, using service workers to cache static assets, and enable brotli compression for significantly smaller files over gzip.   
+Our target was a load time of one second or less on broadband, which we achieved in many circumstances. Front-end improvements included JavaScript splitting, request preloading, service-worker caching, and Brotli compression.
 
-Google Lighthouse has been a great tool to gauge performance by easily allowing developers and designers to simulate a mobile experience and offering performance improvement suggestions. As we started to benchmark our performance against other popular mobile commerce sites, I was surprised to see how [poorly most of those sites performed](/blog/lighthouse-mobile-performance-scores). I am happy with the performance scores we were able to achieve given the time and resource constraints for this project.   
+<figure>
+  <img src="/img/card-work-lighthouse-ecom-2.png" alt="Historical Lighthouse audit for the mobile ecommerce application" loading="lazy" />
+  <figcaption>A development-era audit using simulated slow 4G and CPU slowdown. These conditions differ from the broadband load-time target.</figcaption>
+</figure>
 
-Some other notes from the lighthouse audit: 
-  - Accessibility has easy fixes that were not implemented but should have been. 
-  - Site indexing was intentionally blocked by request of digital marketing team
-  - Performance numbers are based on simulated network and CPU conditions. 
+The audit also exposed unfinished accessibility fixes. Search indexing was intentionally blocked at the digital marketing team's request. The scores are a record of that release, rather than a current benchmark.
 
+## Coordinate the interface and its services
 
+Our front-end team worked with UX, QA, operations, functional analysts, and several back-end teams. I helped define scope, manage the backlog, and advocate for APIs that supported the experience while remaining reusable across interfaces.
+
+The application used React with server-side rendering, Redux, and a GraphQL layer over Java services. React Intl supported localization, with Jest and Enzyme used for testing.
+
+<figure>
+  <video src="/img/mobile-ecom-2x.mov" controls preload="metadata" aria-label="Demonstration of the mobile ecommerce application at twice normal speed" width="320"></video>
+  <figcaption>A demonstration of the mobile application, played at twice normal speed.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/featured-work-ecom-mobile-2.png" alt="Screens from the mobile ecommerce application" loading="lazy" />
+  <figcaption>Selected screens from the released mobile experience.</figcaption>
+</figure>

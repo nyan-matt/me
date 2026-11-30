@@ -1,0 +1,62 @@
+---
+import { imageMetadata } from 'astro/assets/utils'
+import { readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import MofloEmbed from './MofloEmbed.astro'
+import type { WorkHero } from '../lib/work-hero'
+
+interface Props {
+  hero?: WorkHero
+  image: string
+  alt?: string
+  backgroundColor?: string
+}
+
+const { hero, image, alt = '', backgroundColor } = Astro.props
+// Only the static hero needs intrinsic image dimensions. The animation reserves
+// its space using its configured aspect ratio.
+const localImage = image.startsWith('/') && !image.startsWith('//')
+const imageDimensions = !hero && localImage
+  ? await imageMetadata(
+      await readFile(resolve('static', decodeURIComponent(new URL(image, 'https://local.invalid').pathname).slice(1))),
+      image,
+    )
+  : undefined
+---
+
+<div id="case-study-hero" class="case-study__hero" data-hero-type={hero?.type || 'image'}>
+  {hero?.type === 'moflo' ? (
+    <MofloEmbed
+      src={hero.src}
+      darkSrc={hero.darkSrc}
+      title={hero.title}
+      caption={hero.caption}
+      aspectRatio={hero.aspectRatio}
+      autoplay={hero.autoplay}
+      loop={hero.loop}
+      controls={hero.controls}
+      loading="eager"
+    />
+  ) : (
+    <img
+      class="case-study__featured-image"
+      src={image}
+      alt={alt}
+      width={imageDimensions?.width}
+      height={imageDimensions?.height}
+      decoding="async"
+      style={{ backgroundColor }}
+    />
+  )}
+</div>
+
+<style>
+  .case-study__hero { width: 100%; min-width: 0; scroll-margin-top: 96px; }
+  .case-study__hero :global(.media-figure) { margin: 0; }
+  .case-study__featured-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+</style>

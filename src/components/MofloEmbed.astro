@@ -1,0 +1,75 @@
+---
+import MediaFigure from './MediaFigure.astro'
+
+interface Props {
+  src: string
+  darkSrc?: string
+  title: string
+  caption?: string
+  aspectRatio?: string
+  autoplay?: boolean
+  loop?: boolean
+  controls?: boolean
+  loading?: 'lazy' | 'eager'
+}
+
+const {
+  src,
+  darkSrc,
+  title,
+  caption,
+  aspectRatio = '16 / 9',
+  autoplay = false,
+  loop = false,
+  controls = true,
+  loading = 'lazy',
+} = Astro.props
+
+// Development uses a local viewer so newly exported JSON needs no deployment.
+// Production always uses the hosted viewer, including Netlify deploy previews.
+const viewerUrl = import.meta.env.DEV
+  ? import.meta.env.PUBLIC_MOFLO_DEV_VIEWER_URL || 'http://localhost:5187/viewer/'
+  : 'https://moflo.design/viewer/'
+---
+
+<MediaFigure caption={caption}>
+  <iframe
+    title={title}
+    data-moflo-embed
+    data-project-src={src}
+    data-project-dark-src={darkSrc}
+    data-viewer-url={viewerUrl}
+    data-autoplay={autoplay ? '1' : '0'}
+    data-loop={loop ? '1' : '0'}
+    data-controls={controls ? '1' : '0'}
+    allow="autoplay"
+    loading={loading}
+    style={{ aspectRatio }}
+  ></iframe>
+  <noscript>Enable JavaScript to play this animation.</noscript>
+</MediaFigure>
+
+<script>
+  const frames = document.querySelectorAll<HTMLIFrameElement>('[data-moflo-embed]')
+
+  function updateSources() {
+    const dark = document.documentElement.dataset.theme === 'dark'
+    frames.forEach((frame) => {
+      const source = (dark && frame.dataset.projectDarkSrc) || frame.dataset.projectSrc!
+      const viewer = new URL(frame.dataset.viewerUrl!)
+      // Resolve at runtime: production and deploy previews each serve their own JSON.
+      viewer.searchParams.set('src', new URL(source, window.location.origin).href)
+      viewer.searchParams.set('autoplay', frame.dataset.autoplay!)
+      viewer.searchParams.set('loop', frame.dataset.loop!)
+      viewer.searchParams.set('controls', frame.dataset.controls!)
+      // An unchanged source must not reload the iframe or interrupt playback.
+      if (frame.src !== viewer.href) frame.src = viewer.href
+    })
+  }
+
+  updateSources()
+  new MutationObserver(updateSources).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
+</script>

@@ -20,6 +20,7 @@
   "main": "n/a",
   "scripts": {
     "dev": "astro dev --force",
+    "dev:moflo": "node scripts/dev-moflo.mjs",
     "start": "astro dev --force",
     "dev:stop": "astro dev stop",
     "dev:status": "astro dev status",
@@ -27,7 +28,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "format": "prettier --trailing-comma es5 --no-semi --single-quote --write \"{astro.config.mjs,src/**/*.{astro,js,ts,tsx}}\"",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:media": "node --test tests/media-theme.test.mjs",
+    "test:hero": "node --experimental-strip-types --test tests/work-hero.test.mjs"
   },
   "devDependencies": {
     "prettier": "^2.0.5"

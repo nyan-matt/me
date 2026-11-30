@@ -1,0 +1,297 @@
+---
+interface Step {
+  label: string
+  title: string
+  description?: string
+  caption?: string
+  placeholder?: string
+  image?: {
+    src: string
+    alt: string
+    darkSrc?: string
+    width?: number
+    height?: number
+  }
+}
+
+interface Props {
+  /** Unique on the page; used to connect tabs and panels. */
+  id: string
+  label: string
+  steps: Step[]
+  aspectRatio?: string
+  numbered?: boolean
+}
+
+const { id, label, steps, aspectRatio = '3 / 2', numbered = true } = Astro.props
+if (!id || steps.length === 0) throw new Error('ImageSequence needs an id and at least one step.')
+---
+
+<div id={id} class="image-sequence" data-image-sequence style={{ '--sequence-ratio': aspectRatio }}>
+  <div class="image-sequence__tabs" data-sequence-tabs role="tablist" aria-label={label} hidden>
+    {steps.map((step, index) => (
+      <button
+        id={`${id}-tab-${index + 1}`}
+        class="image-sequence__tab"
+        type="button"
+        role="tab"
+        aria-controls={`${id}-panel-${index + 1}`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? 0 : -1}
+        data-sequence-tab
+      >
+        {numbered && <span class="image-sequence__number" aria-hidden="true">{index + 1}</span>}
+        <span>{step.label}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="image-sequence__panels">
+    {steps.map((step, index) => (
+      <section
+        id={`${id}-panel-${index + 1}`}
+        class="image-sequence__panel"
+        aria-labelledby={`${id}-title-${index + 1}`}
+        data-sequence-panel
+      >
+        <figure class="image-sequence__figure">
+          <div class="image-sequence__media">
+            {step.image ? (
+              <picture>
+                {step.image.darkSrc && <source srcset={step.image.darkSrc} media="(prefers-color-scheme: dark)" data-sequence-dark-image />}
+                <img
+                  class="image-sequence__image"
+                  src={step.image.src}
+                  alt={step.image.alt}
+                  width={step.image.width}
+                  height={step.image.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            ) : (
+              <div class="image-sequence__placeholder">
+                <span class="image-sequence__placeholder-label">Image to add</span>
+                <strong>{step.label}</strong>
+                {step.placeholder && <p>{step.placeholder}</p>}
+              </div>
+            )}
+          </div>
+          {step.caption && <figcaption class="image-sequence__caption">{step.caption}</figcaption>}
+        </figure>
+        <div class:list={['image-sequence__copy', { 'image-sequence__copy--with-description': step.description }]}>
+          <div class="image-sequence__heading">
+            {numbered && <span class="image-sequence__counter">Step {index + 1} / {steps.length}</span>}
+            <h3 id={`${id}-title-${index + 1}`} class="image-sequence__title">{step.title}</h3>
+          </div>
+          {step.description && <p class="image-sequence__description">{step.description}</p>}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  const sequences = document.querySelectorAll<HTMLElement>('[data-image-sequence]')
+
+  sequences.forEach((sequence) => {
+    if (sequence.hasAttribute('data-enhanced')) return
+    const tablist = sequence.querySelector<HTMLElement>('[data-sequence-tabs]')!
+    const tabs = [...sequence.querySelectorAll<HTMLButtonElement>('[data-sequence-tab]')]
+    const panels = [...sequence.querySelectorAll<HTMLElement>('[data-sequence-panel]')]
+
+    function select(index: number) {
+      tabs.forEach((tab, i) => {
+        const selected = i === index
+        tab.setAttribute('aria-selected', String(selected))
+        tab.tabIndex = selected ? 0 : -1
+        panels[i].toggleAttribute('data-inactive', !selected)
+        panels[i].setAttribute('aria-hidden', String(!selected))
+        panels[i].inert = !selected
+        panels[i].tabIndex = selected ? 0 : -1
+      })
+    }
+
+    panels.forEach((panel, index) => {
+      panel.setAttribute('role', 'tabpanel')
+      panel.setAttribute('aria-labelledby', tabs[index].id)
+    })
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index))
+      tab.addEventListener('keydown', (event) => {
+        let next: number
+        switch (event.key) {
+          case 'ArrowRight':
+          case 'ArrowDown': next = (index + 1) % tabs.length; break
+          case 'ArrowLeft':
+          case 'ArrowUp': next = (index + tabs.length - 1) % tabs.length; break
+          case 'Home': next = 0; break
+          case 'End': next = tabs.length - 1; break
+          default: return
+        }
+        event.preventDefault()
+        select(next)
+        tabs[next].focus({ preventScroll: true })
+      })
+    })
+
+    select(0)
+    sequence.setAttribute('data-enhanced', '')
+    tablist.hidden = false
+  })
+
+  function updateSequenceThemes() {
+    const dark = document.documentElement.dataset.theme === 'dark'
+    sequences.forEach((sequence) => {
+      sequence.querySelectorAll<HTMLSourceElement>('[data-sequence-dark-image]').forEach((source) => {
+        source.media = dark ? 'all' : 'not all'
+      })
+    })
+  }
+  updateSequenceThemes()
+  new MutationObserver(updateSequenceThemes).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
+</script>
+
+<style>
+  .image-sequence {
+    width: 100%;
+    min-width: 0;
+    margin-block: 32px;
+    scroll-margin-top: 96px;
+  }
+  .image-sequence__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .image-sequence__tabs[hidden] { display: none; }
+  .image-sequence__tab {
+    display: flex;
+    flex: 1 1 180px;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .image-sequence__tab:hover { background: var(--color-surface); }
+  .image-sequence__tab[aria-selected='true'] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+  }
+  .image-sequence__number {
+    display: grid;
+    place-items: center;
+    flex: 0 0 24px;
+    height: 24px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.8rem;
+  }
+  .image-sequence__panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-bottom: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg);
+  }
+  /* Overlaid panels reserve the largest step's height, including its copy. */
+  .image-sequence[data-enhanced] .image-sequence__panels { display: grid; }
+  .image-sequence[data-enhanced] .image-sequence__panel { grid-area: 1 / 1; margin: 0; }
+  .image-sequence__panel[data-inactive] { visibility: hidden; pointer-events: none; }
+  .image-sequence .image-sequence__figure { margin: 0; }
+  .image-sequence__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--sequence-ratio);
+    overflow: hidden;
+    border-radius: 5px 5px 0 0;
+    background: var(--color-surface);
+  }
+  .image-sequence__media picture,
+  .image-sequence__placeholder { position: absolute; inset: 0; }
+  .image-sequence__media picture { display: block; }
+  .image-sequence .image-sequence__image { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .image-sequence__placeholder {
+    display: grid;
+    align-content: safe center;
+    justify-items: center;
+    gap: 12px;
+    padding: 24px;
+    text-align: center;
+    overflow: auto;
+  }
+  .image-sequence__placeholder-label { font-size: 0.85rem; color: var(--color-muted); }
+  .image-sequence__placeholder strong { color: var(--color-heading); }
+  .image-sequence .image-sequence__placeholder p { max-width: 46ch; margin: 0; color: var(--color-muted); }
+  .image-sequence .image-sequence__caption {
+    max-width: none;
+    margin: 0;
+    padding: 12px 24px;
+    color: var(--color-muted);
+    background: var(--color-surface);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .image-sequence__copy {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: 16px 32px;
+    padding: 24px;
+    border-top: 1px solid var(--color-border);
+    border-radius: 0 0 5px 5px;
+    background: var(--color-surface);
+  }
+  .image-sequence__copy--with-description { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  .image-sequence__counter {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .image-sequence .image-sequence__title {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .image-sequence .image-sequence__description {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .image-sequence :is(button, [role='tabpanel']):focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 4px;
+  }
+  @media (max-width: 600px) {
+    .image-sequence__placeholder { gap: 8px; padding: 12px; }
+    .image-sequence .image-sequence__placeholder p { font-size: 0.875rem; line-height: 1.4; }
+  }
+  @media (max-width: 760px) {
+    .image-sequence__copy { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px; }
+    .image-sequence .image-sequence__caption { padding-inline: 20px; }
+  }
+</style>

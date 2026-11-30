@@ -2,60 +2,62 @@
 templateKey: work-post
 title: Mobile Education Technology Concepts
 date: 2007-01-01T00:00:00.001Z
-description: Work studies on mobile app concepts 
-workdate: '2007-2012'
-featuredpost: true
-order: 1
+description: Reimagining calculator-based math and science tools as focused touch applications.
+workdate: '2007–2012'
+categories:
+  - product-design
+indexOrder: 100
+projectType: concept
+featuredHome: false
+featuredIndex: true
+featuredOrder: 50
 featuredimage: /img/work-banner-edtech-1.png
 cardimage: /img/card-work-edtech-sketch.png
 cardcolor: '#E2504D'
+overview:
+  problem: General-purpose graphing calculators served many subjects through constrained screens and physical keypads, while touch devices offered new interaction possibilities.
+  role: As a Senior UX Designer in Product Strategy at Texas Instruments, I developed concepts for future software products and services.
+  outcome: Sketches and interface concepts explored focused math, science, and assessment applications for phones and tablets.
 summary: >
-  This project includes various work I produced while a in a Product Strategy Role at Texas Instruments in the mid-late 2000s. While TI Education Technology was a staple in a majority of Math & Science classrooms for much of the past 20 years, low-cost disruptors (iPod Touch, iPhones, Tablets) were becoming an attractive platform for our customers. This work represents product concept ideation around mobile app offerings to diversify outside of hardware products. 
-roles: >
-  Senior UX Designer, Product Strategy
+  This selection of early product strategy work explored how TI's education tools could extend beyond dedicated hardware. The concepts considered new touch interactions and smaller applications organized around specific learning tasks.
+learning: |
+  ## Reflection
 
-
-  In this role, part of my responsibilities included producing concepts for future products and services. These designs are likely from 2007-2010 when touch devices were gaining popularity in consumer electronics, and this exploration was used to help visualize what a touch offering or "app" might look like in a product portfolio.
-
-
-learning: | 
-  #### Retro
-  During 10+ years at Texas Instruments, much of my early career focused on designing embedded software that ran on monochromatic, low-resolution screens controlled by a physical keypad without the luxury of a pointing device. When mobile touch devices like the iPod touch and iPhone were released, it was delightful to reimagine design & interactions without legacy constraints. This exercise also demonstrated how we might take a monolithic, general purpose math & science product such as a graphing calculator to be used across multiple subjects, and split those feature sets into single-purpose, streamlined experiences that could stand alone and provide more intuitive interfaces.
-
-  
+  Much of my earlier work involved embedded software on low-resolution screens with physical keypads. Touch devices made it possible to revisit those interaction assumptions. Breaking a broad graphing-calculator feature set into focused experiences was an opportunity to rethink the product as well as its interface.
 tags:
-  - sketching
+  - product strategy
   - edtech
-  - mobile 
-  - ideation
+  - interaction design
+  - sketching
   - concepts
+  - mobile
+  - ideation
 ---
-### Background
-Traditional hardware-based products (such as graphing calculators) can have long development and manufacturing cycle times. While specialized toward secondary Math & Science education, they tend to require training in order for users (teachers and students) to accomplish various tasks needed by different subjects and curriculum. Designing an embedded interface (at 320x240) to quickly and easily accommodate those needs is challenging.
+## Explore a different product model
 
-With the introduction of touch-based devices and app architecture into the EdTech space, specialized applications provided more streamlined, focused experiences that required little to no training and represented a real disruption to traditional business models.
+Dedicated education hardware has long development and manufacturing cycles. A single calculator also needs to support many subjects, often through controls and menus that require training.
 
-### Sketches & Ideation
-Low & hi-fidelity designs for a touch application version of TI-Nspire graphing software. 
+Touch devices created an opportunity to explore focused applications with interactions shaped around individual tasks. My work ranged from early sketches to more detailed interface concepts.
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12">
-    <img class="img" srcset="/img/card-work-edtech-sketches-mobile.png" alt="Mobile app sketches" />
-  </div>
-</div>
+## Translate graphing tools to touch
 
-Portfolio of specialized Math & Science tablet apps covering Biology, Physics, & Algebra.
+These sketches explored a touch application based on TI-Nspire graphing software.
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12">
-    <img class="img" srcset="/img/card-work-edtech-tablet-apps.png" alt="Tablet app concepts" />
-  </div>
-</div>
+<figure>
+  <img src="/img/card-work-edtech-sketches-mobile.png" alt="Sketches and interface concepts for mobile graphing tools" loading="lazy" />
+  <figcaption>Exploring how graphing interactions could move from a keypad to a touch interface.</figcaption>
+</figure>
 
-Tablet based polling and formative assessment application with custom keyboard.
+## Focus applications around subjects and activities
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12">
-    <img class="img" srcset="/img/card-work-edtech-tablet-poll.png" alt="Formative assessment tablet app" />
-  </div>
-</div>
+The tablet concepts considered specialized applications for biology, physics, and algebra, alongside classroom polling and formative assessment.
+
+<figure>
+  <img src="/img/card-work-edtech-tablet-apps.png" alt="A set of tablet application concepts for biology, physics, and algebra" loading="lazy" />
+  <figcaption>A possible portfolio of focused math and science applications.</figcaption>
+</figure>
+
+<figure>
+  <img src="/img/card-work-edtech-tablet-poll.png" alt="Tablet polling and assessment concept with a custom keyboard" loading="lazy" />
+  <figcaption>A custom keyboard supports input within a polling and assessment activity.</figcaption>
+</figure>

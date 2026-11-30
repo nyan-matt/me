@@ -1,0 +1,78 @@
+{
+  "version": 3,
+  "name": "Portfolio media example",
+  "background": "#252832",
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "id": "portfolio-media-example",
+      "name": "Portfolio preview",
+      "type": "text",
+      "src": "",
+      "text": "Design in motion.",
+      "textColor": "#fafafa",
+      "typography": {
+        "family": "dm-sans",
+        "size": 110,
+        "weight": 600,
+        "autoFit": true
+      },
+      "duration": 4,
+      "easing": "ease-in",
+      "transition": "slide",
+      "entrance": {
+        "duration": 0.2,
+        "direction": "top",
+        "distance": 86
+      },
+      "textReveal": {
+        "type": "word",
+        "duration": 0.8
+      },
+      "frames": [
+        {
+          "id": "7a3c546c-278f-4322-bdcb-beef52778883",
+          "time": 0,
+          "camera": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "blur": 0,
+            "focusX": 0.5,
+            "focusY": 0.5,
+            "perspective": 45
+          }
+        },
+        {
+          "id": "7e61b30c-5264-4236-9983-5704e2b813e9",
+          "time": 4,
+          "camera": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "blur": 0,
+            "focusX": 0.5,
+            "focusY": 0.5,
+            "perspective": 45
+          }
+        }
+      ],
+      "radius": 18,
+      "shadow": 0.5,
+      "border": true,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    }
+  ],
+  "assets": {}
+}
