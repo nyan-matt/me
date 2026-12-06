@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import ScrollAppear from '../../components/ScrollAppear.astro'
 import { site } from '../../lib/content'
 ---
 
@@ -16,6 +17,7 @@ import { site } from '../../lib/content'
         action="/contact/thanks/"
         data-netlify="true"
         data-netlify-honeypot="bot-field"
+        data-appear-children
       >
         <input type="hidden" name="form-name" value="contact" />
         <div hidden>
@@ -37,7 +39,7 @@ import { site } from '../../lib/content'
           <button class="button button--primary" type="submit">Send</button>
         </div>
       </form>
-      <aside>
+      <aside data-appear>
         <p class="eyebrow">Connect</p>
         <ul class="contact-links">
           <li><a href="https://www.figma.com/@mattrea">Follow on Figma</a></li>
@@ -48,4 +50,5 @@ import { site } from '../../lib/content'
       </aside>
     </div>
   </section>
+  <ScrollAppear />
 </BaseLayout>

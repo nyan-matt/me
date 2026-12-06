@@ -26,6 +26,19 @@ learning: |
   Making search more useful required changes to product data as well as the interface. Giving product managers a way to configure and maintain category-specific attributes made the approach extendable to additional product lines.
 
   Stakeholder feedback was positive, but I no longer have the specific metrics needed to quantify the effect on filter usage or navigation between results and product pages.
+continueExploring:
+  - entry:
+      collection: work
+      id: mobile-ecommerce
+    reason: "Related scientific commerce work spanning search, mobile design, performance, and platform delivery."
+  - entry:
+      collection: blog
+      id: supporting-high-density-enterprise-uis
+    reason: "Why comparison-heavy workflows need deliberate choices about information density."
+  - entry:
+      collection: work
+      id: enterprise-design-system
+    reason: "How a shared component library can accommodate specialized scientific application needs."
 tags:
   - ecommerce
   - search

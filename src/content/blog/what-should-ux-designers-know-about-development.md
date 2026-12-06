@@ -8,41 +8,79 @@ featuredIndex: true
 archived: false
 featuredOrder: null
 category: process
-description: >-
-  The case for understanding and building mental models of development process and basic technical architectures  
-  (Photo by Oskar Yildiz on Unsplash)
+description: How understanding development helps designers ask better questions, collaborate, and make more informed decisions.
+continueExploring:
+  - entry:
+      collection: work
+      id: pharma-sample-testing-extranet
+    reason: "A project where leading both UX and front-end development helped connect workflow decisions to implementation."
+  - entry:
+      collection: work
+      id: tokenlink
+    reason: "A personal application that brought product definition, interaction design, and engineering into one practice."
+  - entry:
+      collection: work
+      id: moflo
+    reason: "Another example of working through a design problem by building and using the resulting tool."
 tags:
   - development
   - UX
   - user research
   - process
+featuredimageCredit: Photo by Oskar Yildiz on Unsplash
+updatedDate: 2026-12-01
 ---
 
-### Should Designers Code?
-There are countless articles and blog posts debating the skill sets required for UX Designers, UI Designers, "Full-Stack" Designers, and so on. Many of these come with strong opinions on the right amount (if any) of coding knowledge necessary for designers to possess and unfortunately, these often dogmatic views leave little room for nuance. Personally, I think it's the wrong question to ask - it's not a matter of "designers coding", but rather **how much should designers know about a process and discipline that is so primary to realizing their efforts?**
+## Should designers code?
 
-### Expanding Considerations
-While no one would argue that we shouldn't understand users' motivations, systems, and constraints, it would seem as a profession we are largely neglecting to understand those same considerations for our developer counterparts. It's quite easy and somewhat common to live in a UX world that is focused on journey maps, personas, and wireframes which are handed off to a development team for implementation. Hopefully processes are in place to facilitate a feedback loop among the development team, design team, and product owner to deal with the inevitable back-and-forth that will occur in the course of delivering a feature. The time between design delivery and development implementation is often troubled with assumptions of vague requirements or undocumented behaviors which fall to the developer to resolve. Mature teams can spot these alignment problems in story grooming, and good designers may anticipate some of the blind spots early, although these are regularly encountered mid-sprint and can easily snowball into bigger issues. It helps when designers are embedded within an agile team, and are available to collaborate, test, and provide feedback, however, **the world of development is still largely considered a black box for many designers**. 
+There are plenty of strong opinions about whether UX designers should learn to code. Personally, I find a different question more useful: **how much should we understand about the process that turns our designs into working products?**
 
-Good designers and researchers have a deep understanding of users - their goals, motivations, environment, and pain points. We gain this knowledge through various methods such as contextual inquiry and interviews, then we document and understand it by creating artifacts like personas, journey, and empathy maps. When we dig in to these workflows and pain points, interactions with systems (tools, software, & processes) and their underlying constraints or shortcomings is generally the focus of our work. Understanding how these systems work, how users interact with them, and how they may be improved is foundational to the work we do.  Why wouldn't we apply those same considerations when thinking about the systems and people building the solution for our users?
+Knowing how software is built helps us recognize constraints, ask better questions, and understand the consequences of a design decision. Writing code is one way to develop that understanding, but it isn't the only place to start.
 
-### Developer Empathy
-Although users are the primary consideration in most projects, we can also turn our attention inward to view our team interactions, systems, and pain points through the same lens and using the same tools and methodologies that we utilize for our end-users. This meta-view of team interactions and dynamics is implicitly captured and loosely guided by design, development or organizational processes, but we can provide value when we explicitly and purposefully examine it outside of these frameworks. Getting to know the tools, behaviors, and dialect of your developer teammates can help facilitate better team communication and provide a more holistic view of the product life cycle. 
+<div id="expanding-considerations" class="anchor-alias" aria-hidden="true"></div>
 
-Before we start to think about "learning to code", we should probably get a better idea of what developers are doing, how they work, and what they care about. 
+## Understand the work behind the interface
 
-#### Get to Know Your Team
-It probably sounds like a no-brainer, and since we aren't robots, this is probably already happening to some degree. This is a building block for everything else. This is not to say you have to be best friends with everyone, but you need to build some sort of rapport and establish a baseline level of trust. Find some commonalities outside of work - don't pry, but casual conversation about sports, hobbies, family life, and pop-culture can help get the ball rolling. Some people are more guarded than others - no need to interrogate them, but sometimes offering information about yourself can provide the catalyst needed for others to open up.  
+Between a design file and a working feature, someone has to resolve missing behaviors, ambiguous requirements, and technical constraints. Teams can catch some of these issues during planning. Others surface mid-sprint, when a seemingly small decision can have a much larger effect.
 
-#### Listen
-If you have established a rapport with developers on your team, you might strike up a conversation about the project, what it's like to be a developer on this project, and try to understand some of the pain points they encounter. If you feel awkward initiating the conversation, it may help to frame the interaction by explaining that you would like to know more about how they work so that you can better support them on the design side of things. Asking questions like, "is there anything I should be doing / or stop doing to make your job easier?" could be an opportunity to get valuable feedback.  
+As designers, we spend time understanding users' goals, tools, and environments. We build mental models through observation, questions, and research. Why wouldn't we apply some of those same skills to the people and systems implementing the experience?
 
-#### Learn
-When you create a journey map to understand the workflow and areas of friction faced by an end-user of a system you are researching, you are also forming a mental model of the system(s) and process(es) in play. We usually have little domain knowledge going in, but over time we can learn enough to understand how it works. Similarly, as designers, we don't necessarily need to know how code is written, but if we can form a mental model of how modern software is built, we can make the start to make the "black box" of development a little more transparent. We can start by listening to the conversations that we might normally tune out, such as the developer exchanges happening during story grooming or retros. Asking devs how something works or the meaning of an unfamiliar term can be a more direct way of filling in the gaps of our understanding. You can start off very broadly and build your understanding over time - much of what you learn can be applied generically across different projects.   
+That doesn't mean treating every technical constraint as fixed. It gives us a better starting point for discussing what can change, what it would cost, and whether the benefit is worth it.
 
-#### Involve
-Designers sometimes have a tendency to be protective or even territorial of their processes and work. While expertise is important, collaboration is also necessary. Inviting your developers to user interviews, contextual inquiry sessions, or design reviews is the best way to build teamwide empathy and avoid designing solutions that are not feasible to implement. Developers can be powerful sources of creativity and if they understand the problem space, can be good partners in finding practical design solutions. In an agile world of development where it can be easy to keep your head down on the current sprint, whenever there is a chance to zoom-out and get a more birds-eye perspective, you should encourage your team to take the opportunity.
+## Developer empathy
 
+Before signing up for a coding course, get a better idea of how your teammates work and what makes their jobs difficult. Those conversations can reveal practical ways to improve the design process right away.
 
-### Summary
-Understanding and building your own mental model of development processes and basic technical architectures is often an ignored and sometimes discouraged activity for UX designers. By categorizing the technical side of design implementation as unimportant or immaterial to our roles, we are unwittingly ignoring opportunities to make more informed decisions in our designs. Instead of burying our heads in the sand, we should make an attempt to grow outside our comfort zones and apply the skills we already utilize to understanding systems and workflows  to a different domain. Over time, we can improve our knowledge to more accurately recognize constraints, the impact of our design decisions, and ultimately produce better products.  
+### Get to know your team
+
+This probably sounds obvious, and some of it is already happening. A little rapport makes it easier to ask an unfamiliar question or hear that something in your design is causing trouble.
+
+You don't need to be best friends. Find opportunities for ordinary conversation, respect people's boundaries, and build enough trust to talk openly about the work.
+
+### Listen
+
+Ask developers about the project from their side. What takes longer than expected? Which details are often missing? Where do they have to make assumptions?
+
+One question I like is: "Is there anything I should start or stop doing to make your job easier?" It gives the conversation a practical purpose and makes room for feedback you might not hear in a design review.
+
+### Learn
+
+Pay attention to the technical conversations you might normally tune out during planning or retrospectives. Ask what an unfamiliar term means, or have someone walk you through what happens after a person clicks a button.
+
+Start broadly and build the model over time. You don't need to understand every line of code to learn where information comes from, which systems depend on one another, or why a change affects more than the screen you're designing.
+
+Much of that knowledge carries across projects. It also helps you recognize when a question needs engineering input before the design becomes too detailed.
+
+### Involve
+
+Invite developers into interviews, contextual inquiry, and design discussions. Seeing the problem firsthand gives them more context than a finished layout can provide.
+
+Developers can be creative partners in finding a solution, particularly when they understand what users are trying to accomplish. Those conversations can also expose implementation concerns while there is still room to explore alternatives.
+
+<div id="summary" class="anchor-alias" aria-hidden="true"></div>
+
+## Put that understanding to work
+
+You can start small: follow a feature from design through implementation, ask where the difficult decisions happened, and bring that understanding into the next design conversation.
+
+The aim is to make more informed choices together. Over time, the technical side of the product becomes less of a black box, and the relationship between a design decision and its implementation becomes much easier to discuss.

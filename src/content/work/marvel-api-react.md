@@ -26,6 +26,19 @@ learning: |
   ## What I learned
 
   Building with the same framework as our development team gave me practical experience with data fetching, state, and component boundaries. The result was intentionally limited: it used a mostly standard visual foundation and had no automated tests.
+continueExploring:
+  - entry:
+      collection: work
+      id: next-bookshelf
+    reason: "Another React prototype, extending the exploration to data entry, authentication, and themes."
+  - entry:
+      collection: work
+      id: tokenlink
+    reason: "A later application bringing product design and front-end development together in a dedicated token-management workspace."
+  - entry:
+      collection: blog
+      id: what-should-ux-designers-know-about-development
+    reason: "Why understanding development can help designers ask better questions and collaborate more effectively."
 tags:
   - React
   - API

@@ -28,6 +28,19 @@ learning: |
   Working across interface design, data, authentication, and deployment exposed problems that isolated component exercises would not. Theme contrast and session behavior were particularly useful reminders that a functioning prototype still needs careful refinement.
 
   The original version left editing and deletion, shared bookshelves, search, testing, and accessibility improvements on the backlog.
+continueExploring:
+  - entry:
+      collection: work
+      id: tokenlink
+    reason: "A later application tackling more complex editing, relationships, and data structures."
+  - entry:
+      collection: blog
+      id: site-redesign-moving-to-jamstack-using-gatsby-netlify-and-netlify-cms
+    reason: "An earlier portfolio rebuild exploring another React framework, content workflows, and deployment."
+  - entry:
+      collection: blog
+      id: what-should-ux-designers-know-about-development
+    reason: "How understanding development can improve the questions and decisions designers bring to a project."
 tags:
   - Next.js
   - React

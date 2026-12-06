@@ -16,8 +16,8 @@ title: About
 </header>
 
 <section class="about-section" aria-labelledby="how-i-work">
-  <h2 id="how-i-work">How I work</h2>
-  <div class="about-approach">
+  <h2 id="how-i-work" data-appear>How I work</h2>
+  <div class="about-approach" data-appear-children>
     <div>
       <h3>Follow the whole workflow</h3>
       <p>I look beyond an individual screen to understand the people, processes, and systems around it. Research helps reveal where an interface change will help and where the problem crosses application boundaries.</p>
@@ -37,9 +37,9 @@ title: About
 </section>
 
 <section class="about-section" aria-labelledby="selected-experience">
-  <h2 id="selected-experience">Selected experience</h2>
+  <h2 id="selected-experience" data-appear>Selected experience</h2>
   <!-- Dates and role titles are based on the supplied LinkedIn profile, November 2026. -->
-  <ol class="career-timeline" role="list">
+  <ol class="career-timeline" role="list" data-appear-children>
     <li class="career-entry">
       <p class="career-entry__date"><time datetime="2021-09">Sep 2021</time> – Present</p>
       <div class="career-entry__body">
@@ -97,10 +97,10 @@ title: About
       </div>
     </li>
   </ol>
-  <p class="about-education"><strong>Education</strong> BFA in Design &amp; Fine Arts, Miami University.</p>
+  <p class="about-education" data-appear><strong>Education</strong> BFA in Design &amp; Fine Arts, Miami University.</p>
 </section>
 
-<section class="about-section about-personal" aria-labelledby="away-from-the-screen">
+<section class="about-section about-personal" aria-labelledby="away-from-the-screen" data-appear>
   <div>
     <h2 id="away-from-the-screen">Away from the screen</h2>
     <p>Outside work, I’m usually doing dad and husband stuff, walking the dog with an audiobook, or finding time for golf or fishing. The dog walk is still one of the best parts of the day.</p>

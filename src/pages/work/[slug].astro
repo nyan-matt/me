@@ -1,8 +1,9 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import CardGrid from "../../components/CardGrid.astro";
+import ContinueExploring from "../../components/ContinueExploring.astro";
 import CaseStudyHero from "../../components/CaseStudyHero.astro";
+import ScrollAppear from "../../components/ScrollAppear.astro";
 import TagLinks from "../../components/TagLinks.astro";
 import arrowLeft from "../../icons/arrow-left.svg?raw";
 import {
@@ -35,18 +36,6 @@ const indexedTagPaths = new Set(
   indexedEntries.flatMap((entry) => entry.data.tags.map(kebabTag)),
 );
 const tags = post.data.tags.filter((tag) => indexedTagPaths.has(kebabTag(tag)));
-const related = (
-  await Promise.all(
-    post.data.relatedPosts.map(async (reference) => {
-      const entry = await getEntry(reference);
-      if (!entry)
-        throw new Error(
-          `Missing related blog post "${reference.id}" in work/${post.id}`,
-        );
-      return entry;
-    }),
-  )
-).filter(isFeaturedIndex);
 const overview = post.data.overview;
 const facts = overview
   ? [
@@ -113,13 +102,14 @@ const facts = overview
           <section
             class="content case-study__context"
             aria-label="Project context"
+            data-appear-children
             set:html={renderMarkdown(post.data.summary)}
           />
         )
       }
       {
         post.data.roles && (
-          <section class="content">
+          <section class="content" data-appear-children>
             <h2>My contribution</h2>
             <div set:html={renderMarkdown(post.data.roles)} />
           </section>
@@ -136,6 +126,7 @@ const facts = overview
               },
             ]}
             aria-hidden="true"
+            data-appear
             style={{
               backgroundImage: `url(${post.data.showcase1.backgroundimage})`,
               "--showcase-height": `${post.data.showcase1.height || 400}px`,
@@ -143,7 +134,7 @@ const facts = overview
           />
         )
       }
-      <div class="content case-study__narrative"><Content /></div>
+      <div class="content case-study__narrative" data-appear-children><Content /></div>
       {
         post.data.showcase2?.backgroundimage && (
           <div
@@ -155,6 +146,7 @@ const facts = overview
               },
             ]}
             aria-hidden="true"
+            data-appear
             style={{
               backgroundImage: `url(${post.data.showcase2.backgroundimage})`,
               "--showcase-height": `${post.data.showcase2.height || 400}px`,
@@ -166,24 +158,16 @@ const facts = overview
         post.data.learning && (
           <section
             class="content case-study__reflection"
+            data-appear-children
             set:html={renderMarkdown(post.data.learning)}
           />
         )
       }
+      <ContinueExploring post={post} appear />
       <TagLinks tags={tags} />
-      {
-        related.length > 0 && (
-          <section
-            class="related-posts"
-            aria-labelledby="related-writing-title"
-          >
-            <h2 id="related-writing-title">Related writing</h2>
-            <CardGrid entries={related} />
-          </section>
-        )
-      }
     </div>
   </article>
+  <ScrollAppear />
 </BaseLayout>
 
 <style>
@@ -333,14 +317,6 @@ const facts = overview
     padding-block: 4px 16px;
     margin-top: 32px;
     border-top: 1px solid var(--color-border);
-  }
-  .related-posts {
-    margin-top: 48px;
-    padding-top: 32px;
-    border-top: 1px solid var(--color-border);
-  }
-  .related-posts h2 {
-    margin-bottom: 24px;
   }
   @media (max-width: 760px) {
     .case-overview {

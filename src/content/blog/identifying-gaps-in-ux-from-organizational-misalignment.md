@@ -1,6 +1,6 @@
 ---
 templateKey: blog-post
-title: Identifying gaps in user experiences
+title: When organizational boundaries become UX problems
 featuredimage: /img/blog-product-iceberg.jpeg
 date: 2023-02-23
 featuredpost: true
@@ -9,41 +9,77 @@ featuredIndex: true
 archived: false
 featuredOrder: 3
 category: process
-description: >-
-  Overcoming organizational misalignment and blind spots 
-  (Photo by Dylan Shaw on Unsplash)
-  
+description: Finding and addressing the gaps customers encounter between products and teams.
+continueExploring:
+  - entry:
+      collection: work
+      id: user-research-private
+    reason: "Research that revealed how care managers had to gather member information across disconnected systems."
+  - entry:
+      collection: work
+      id: pharma-sample-testing-extranet
+    reason: "How understanding customer and project-manager workflows helped reshape a testing-service portal."
+  - entry:
+      collection: work
+      id: enterprise-design-system
+    reason: "How component ownership and shared foundations supported collaboration across product teams."
 tags:
   - strategy
   - user experience
   - process
   - product
-  
+
+featuredimageCredit: Photo by Dylan Shaw on Unsplash
+updatedDate: 2026-12-01
 ---
 
-When I first started my career after college, I imagined product strategy decisions were methodically planned, backed by data, and meticulously aligned across organizational boundaries. While I'm sure some organizations operate this way, the reality in many large companies is strikingly different. In my experience, product vision rarely comes from a centralized source or group thinking holistically about customer experience. In the absence of this function, product releases reflect the output of structures resembling semi-autonomous fiefdoms reporting up through internal business units that rarely align with customers' perceptions of the company's product offerings. These fiefdoms compete for budget and resources, possess distinct incentive structures, and frequently generate product roadmaps that overlap or conflict with others.
+A customer's workflow can cross several products, even when each belongs to a different team. When those teams plan independently, customers inherit the gaps: repeated sign-ins, inconsistent terminology, and information they have to piece together themselves.
 
-High-level leaders who have visibility across these initiatives are typically too detached from day-to-day operations to predict or identify potential problems.
+In large organizations, I've found that these problems can persist even when individual teams are doing good work. Business units have their own budgets, priorities, and measures of success. Each roadmap may make sense on its own, while the experience across those roadmaps gets much less attention.
 
-### The iceberg effect
-When product efforts are reduced to a few powerpoint slides or excel spreadsheets, we only see the proverbial tip of the iceberg. Dependencies and conflicts among product initiatives unexpectedly emerge as red stoplights in program dashboards from PMO teams. In theory, the Program Management function should be capable of detecting and forecasting these conflicts. However, in practice, they are seldom empowered or staffed to go beyond program and resource scheduling.
+## The iceberg effect
 
-### End-user obstacles 
-The consequences of this misalignment are often felt by end-users who have no concept of internal business units or reporting lines. They can experience these obstacles when using software or tools developed by different teams to accomplish a task or solve a routine problem. Although end-users are not (and should not need to be) aware of technology or design decisions made by different teams they are commonly asked to workaround them. For example, obstacles may come in the form of design or informational inconsistency (e.g., different button styles, element labels, navigational hierarchy) or data silos (e.g., requiring multiple account logins, incomplete data) or overlapping functionality.
+When product plans are reduced to a few PowerPoint slides or a spreadsheet, we see the proverbial tip of the iceberg. A release can look healthy on a program dashboard while dependencies and conflicting assumptions remain hidden below the surface.
 
-### Managing product experience blind spots
-Depending on the organizational structure, managing and anticipating product experience blind spots can be a challenging never-ending task. Due to different reporting structures and incentives, identifying the pain points can prove difficult, let alone "fixing" them. When team success is tied to feature releases and output alone, a disjointed experience (even when it's recognized) is regularly deprioritized or swept under the rug in favor of new feature development. Over time, tech and ux debt accumulate eventually slowing development.
+Leaders with visibility across teams may not see the day-to-day details. Program managers may see scheduling conflicts without having the remit or resources to examine the customer experience. The problem falls between roles, with no clear owner.
 
-Savvy product and design leaders, even when embedded in cross-matrixed orgs, can raise awareness and advocate for cohesive end-user experiences. Starting with issue identification quantifying their impact can be a good tactic to grab attention. Customer quotes, survey results, or usability test clips can also help connect dots in meaningful ways when they are presented to leadership or decision makers who, in many cases are sympathetic to ux-related issues, but often don't have a consistent view or access to a feedback loop informing planning and priotitization. 
+## End-user obstacles
 
-While this approach may help identify existing issues in the field, the goal is to prevent them from happening through more holistic planning and mitigation earlier in the product life cycle. This can be at odds with normal processes which can stress feature lists and sprint velocity, especially if the design function is seen as part of a feature factory rather than a strategic activity. More sustainable impacts can be had through changes to processes and incentive structures, although these are really difficult to change in large orgs, so it's likely that changes will need to start small and can expand where flexibility exists.  A few ideas that might work in these cases:
+Customers shouldn't need to understand our reporting lines to complete a routine task. Yet we often ask them to work around decisions made by separate teams:
 
-- Showcase the blind spots through listening labs, journey maps, or usability testing that expose those pain points to internal stakeholders
-- Map out customer journeys or service blueprints to across product or team or functional boudaries to highlight opportunities for improvement
-- Build a cross-team backlog that addresses gaps in experience
-- Dedicate time in sprint or release planning for debt reduction activities
-- If your organization has a process improvement methodology or program, see if piloting new processes could work; especially if you are able to quantify to revenue or cost savings
-- Seek out executive sponsors who have the authority to affect organizational change
- 
-### Summary
-Addressing product strategy challenges in large organizations requires increased communication and collaboration among teams, as well as empowering key roles to bridge gaps and anticipate conflicts. By focusing on these aspects, companies can work towards creating a more cohesive and seamless user experience, ultimately fostering customer satisfaction and loyalty.
+- The same concept has different names or behaves differently across products.
+- Information entered in one tool has to be found or entered again in another.
+- Separate accounts and incomplete data interrupt an otherwise continuous workflow.
+- Overlapping features leave people unsure which tool to use.
+
+These problems are easy to miss when research, testing, and success measures stop at the boundary of a single product.
+
+## Managing product experience blind spots
+
+When success is measured mainly by feature delivery, fixing a gap between products can be difficult to prioritize. The work may span several teams, while the benefit belongs to the customer rather than one team's roadmap.
+
+I've found it useful to start with something concrete enough for people to recognize and small enough for them to act on.
+
+### Make the whole workflow visible
+
+Follow a customer task across product and team boundaries. Journey maps, service blueprints, or short usability clips can show where people have to stop, switch tools, or repeat work. Customer quotes help connect a dashboard issue to an experience someone actually has.
+
+Where possible, describe the cost: extra steps, repeated support requests, time spent finding information, or a task that cannot be completed. A specific example gives teams something to discuss beyond a general request to improve consistency.
+
+### Agree who owns the gaps
+
+Bring the teams involved together around that workflow. A shared backlog can make the work visible, but it also needs people with the authority to prioritize it. Executive sponsorship can help when the decisions cross reporting lines or budgets.
+
+The goal is to give a problem that sits between teams an explicit owner and a place in planning.
+
+### Make room for prevention
+
+Reserve time for experience debt in sprint or release planning. Review upcoming work for effects on neighboring products, rather than waiting for those effects to appear in the field.
+
+Changing incentives and planning processes takes time. If a wider change isn't practical, try a small pilot around one workflow. An existing process-improvement program may offer a useful way to test the approach and make its benefits visible.
+
+<div id="summary" class="anchor-alias" aria-hidden="true"></div>
+
+## Start with one workflow
+
+You don't have to reorganize the company to make progress. Pick a task that crosses product boundaries, show where customers get stuck, and agree who can address the first gap. That gives the next planning conversation something concrete to work with.

@@ -24,6 +24,15 @@ learning: |
   ## Reflection
 
   The most interesting opportunity was connecting instruction and feedback within the same experience. The concepts explored that possibility, though their distance from TI's core business left questions about commercial viability.
+continueExploring:
+  - entry:
+      collection: work
+      id: mobile-edtech-concepts
+    reason: "Related concepts exploring how math and science tools could move from dedicated hardware to touch applications."
+  - entry:
+      collection: work
+      id: user-research-private
+    reason: "A later discovery project examining how people work across roles, tools, and disconnected systems."
 tags:
   - product strategy
   - edtech

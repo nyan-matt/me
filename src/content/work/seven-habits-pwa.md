@@ -25,6 +25,15 @@ learning: |
   ## What I learned
 
   At the time of the original write-up, I used the app regularly. The contribution features saw less use, but building them taught me how a static site could support a publishing workflow. The experience with Gatsby and Netlify subsequently informed my portfolio rebuild.
+continueExploring:
+  - entry:
+      collection: blog
+      id: site-redesign-moving-to-jamstack-using-gatsby-netlify-and-netlify-cms
+    reason: "How I applied what I explored with Gatsby and Netlify to an earlier portfolio rebuild."
+  - entry:
+      collection: work
+      id: next-bookshelf
+    reason: "Another small prototype using innovation time to explore application development."
 tags:
   - Gatsby
   - Netlify

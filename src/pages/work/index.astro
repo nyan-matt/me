@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import CardGrid from '../../components/CardGrid.astro'
+import ScrollAppear from '../../components/ScrollAppear.astro'
 import { byEditorialOrder, isFeaturedIndex, site } from '../../lib/content'
 import { workCategories, workCategoryIds } from '../../lib/work'
 
@@ -27,9 +28,10 @@ const filters = workCategoryIds.map((id) => ({
     </div>
     <p class="work-filter-status" role="status" aria-live="polite" aria-atomic="true" data-work-status></p>
     <div id="work-results">
-      <CardGrid entries={posts} headingLevel="h2" />
+      <CardGrid entries={posts} headingLevel="h2" appear />
     </div>
   </section>
+  <ScrollAppear />
 </BaseLayout>
 
 <script>
@@ -82,13 +84,12 @@ const filters = workCategoryIds.map((id) => ({
   .work-filter {
     background: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: 999px;
+    border-radius: 4px;
     color: var(--color-text);
     cursor: pointer;
     font: inherit;
-    font-weight: 600;
-    min-height: 44px;
-    padding: 9px 18px;
+    font-weight: 400;
+    padding: 4px 12px;
   }
   .work-filter:hover { background: var(--color-surface-strong); border-color: var(--color-muted); }
   .work-filter[aria-pressed='true'] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }

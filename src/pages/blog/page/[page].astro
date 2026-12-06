@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content'
 import BaseLayout from '../../../layouts/BaseLayout.astro'
 import CardGrid from '../../../components/CardGrid.astro'
 import Pagination from '../../../components/Pagination.astro'
+import ScrollAppear from '../../../components/ScrollAppear.astro'
 import { blogPageSize, byDateDesc, isFeaturedIndex, site } from '../../../lib/content'
 
 export async function getStaticPaths() {
@@ -34,7 +35,8 @@ const posts = allPosts.slice((currentPage - 1) * blogPageSize, currentPage * blo
       <h1>Blog</h1>
       <p>Writings on design and technology</p>
     </header>
-    <CardGrid entries={posts} />
+    <CardGrid entries={posts} appear />
     <Pagination basePath="/blog/" currentPage={currentPage} totalPages={totalPages} />
   </section>
+  <ScrollAppear />
 </BaseLayout>

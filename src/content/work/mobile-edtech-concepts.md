@@ -24,6 +24,15 @@ learning: |
   ## Reflection
 
   Much of my earlier work involved embedded software on low-resolution screens with physical keypads. Touch devices made it possible to revisit those interaction assumptions. Breaking a broad graphing-calculator feature set into focused experiences was an opportunity to rethink the product as well as its interface.
+continueExploring:
+  - entry:
+      collection: work
+      id: classroom-network-digital-textbooks
+    reason: "The broader classroom concept connecting student activities, teacher oversight, and digital lessons."
+  - entry:
+      collection: blog
+      id: social-wishlist-sharing-concept
+    reason: "Another early concept exploration, prompted by the everyday task of collecting and sharing gift ideas."
 tags:
   - product strategy
   - edtech

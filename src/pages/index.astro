@@ -3,6 +3,7 @@ import { getCollection, getEntry } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import CardGrid from '../components/CardGrid.astro'
 import ExpertiseIcon from '../components/ExpertiseIcon.astro'
+import ScrollAppear from '../components/ScrollAppear.astro'
 import { byEditorialOrder, isFeaturedHome, site } from '../lib/content'
 
 const home = await getEntry('pages', 'index')
@@ -49,7 +50,7 @@ const structuredData = {
   structuredData={structuredData}
 >
   <section class="hero-section" data-home-hero>
-    <div>
+    <div class="hero-copy">
       <h1>{home?.data.title}</h1>
       <p>{home?.data.subheading}</p>
       {home?.data.currentRole && (
@@ -62,19 +63,19 @@ const structuredData = {
   </section>
 
   <section class="section">
-    <h2>Featured Work</h2>
-    <CardGrid entries={work} />
-    <p class="work-link"><a href="/work/">Explore all work &rarr;</a></p>
+    <h2 data-appear>Featured Work</h2>
+    <CardGrid entries={work} appear />
+    <p class="work-link" data-appear><a href="/work/">Explore all work &rarr;</a></p>
   </section>
 
  
 
-  <section class="section image-divider" aria-hidden="true"></section>
+  <section class="section image-divider" aria-hidden="true" data-appear></section>
  
   
    <section class="section">
-    <h2>Expertise &amp; Skills</h2>
-    <div class="card-grid expertise-grid">
+    <h2 data-appear>Expertise &amp; Skills</h2>
+    <div class="card-grid expertise-grid" data-appear-children>
       <div class="expertise-item"><ExpertiseIcon name="strategy" /> Strategy</div>
       <div class="expertise-item"><ExpertiseIcon name="interview" /> User Research</div>
       <div class="expertise-item"><ExpertiseIcon name="wireframe" /> Design</div>
@@ -84,10 +85,36 @@ const structuredData = {
   </section>
   
   <section class="section">
-    <h2>Latest Posts</h2>
-    <CardGrid entries={blog} />
+    <h2 data-appear>Latest Posts</h2>
+    <CardGrid entries={blog} appear />
   </section>
+  <ScrollAppear />
 </BaseLayout>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero-copy')
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  if (hero && !preference.matches && 'animate' in Element.prototype) {
+    const animations = Array.from(hero.children).map((element, index) => element.animate(
+      [
+        { opacity: 0, translate: '0 8px' },
+        { opacity: 1, translate: '0 0' },
+      ],
+      {
+        delay: 180 + index * 120,
+        duration: 600,
+        easing: 'cubic-bezier(0.2, 0.65, 0.3, 1)',
+        fill: 'backwards',
+      },
+    ))
+    const stop = () => animations.forEach((animation) => animation.cancel())
+    preference.addEventListener('change', () => {
+      if (preference.matches) stop()
+    })
+    window.addEventListener('beforeprint', stop)
+  }
+</script>
 
 <style>
   .hero-section .hero-current-role {
