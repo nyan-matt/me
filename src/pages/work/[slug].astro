@@ -3,6 +3,7 @@ import { getCollection, getEntry, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ContinueExploring from "../../components/ContinueExploring.astro";
 import CaseStudyHero from "../../components/CaseStudyHero.astro";
+import ScrollAppear from "../../components/ScrollAppear.astro";
 import TagLinks from "../../components/TagLinks.astro";
 import arrowLeft from "../../icons/arrow-left.svg?raw";
 import {
@@ -101,13 +102,14 @@ const facts = overview
           <section
             class="content case-study__context"
             aria-label="Project context"
+            data-appear-children
             set:html={renderMarkdown(post.data.summary)}
           />
         )
       }
       {
         post.data.roles && (
-          <section class="content">
+          <section class="content" data-appear-children>
             <h2>My contribution</h2>
             <div set:html={renderMarkdown(post.data.roles)} />
           </section>
@@ -124,6 +126,7 @@ const facts = overview
               },
             ]}
             aria-hidden="true"
+            data-appear
             style={{
               backgroundImage: `url(${post.data.showcase1.backgroundimage})`,
               "--showcase-height": `${post.data.showcase1.height || 400}px`,
@@ -131,7 +134,7 @@ const facts = overview
           />
         )
       }
-      <div class="content case-study__narrative"><Content /></div>
+      <div class="content case-study__narrative" data-appear-children><Content /></div>
       {
         post.data.showcase2?.backgroundimage && (
           <div
@@ -143,6 +146,7 @@ const facts = overview
               },
             ]}
             aria-hidden="true"
+            data-appear
             style={{
               backgroundImage: `url(${post.data.showcase2.backgroundimage})`,
               "--showcase-height": `${post.data.showcase2.height || 400}px`,
@@ -154,14 +158,16 @@ const facts = overview
         post.data.learning && (
           <section
             class="content case-study__reflection"
+            data-appear-children
             set:html={renderMarkdown(post.data.learning)}
           />
         )
       }
-      <ContinueExploring post={post} />
+      <ContinueExploring post={post} appear />
       <TagLinks tags={tags} />
     </div>
   </article>
+  <ScrollAppear />
 </BaseLayout>
 
 <style>

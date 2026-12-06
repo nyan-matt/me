@@ -2,6 +2,7 @@
 import { getCollection, getEntry, render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import ContinueExploring from '../../components/ContinueExploring.astro'
+import ScrollAppear from '../../components/ScrollAppear.astro'
 import TagLinks from '../../components/TagLinks.astro'
 import arrowLeft from '../../icons/arrow-left.svg?raw'
 import { site } from '../../lib/content'
@@ -65,13 +66,14 @@ const formatDate = (date: Date) => date.toLocaleDateString('en-US', {
       </div>
     </header>
     <div class="article-body">
-      <div class="content">
+      <div class="content" data-appear-children>
         <Content />
       </div>
-      <ContinueExploring post={post} />
+      <ContinueExploring post={post} appear />
       <TagLinks tags={post.data.tags} />
     </div>
   </article>
+  <ScrollAppear />
 </BaseLayout>
 
 <style>

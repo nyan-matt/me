@@ -6,9 +6,10 @@ import { projectTypes } from '../lib/work'
 
 interface Props {
   post: ContentEntry
+  appear?: boolean
 }
 
-const { post } = Astro.props
+const { post, appear = false } = Astro.props
 const legacyPosts = post.collection === 'work' ? post.data.relatedPosts : []
 const configured = post.data.continueExploring ?? legacyPosts.map((entry) => ({
   entry,
@@ -33,7 +34,7 @@ const recommendations = resolved.filter(({ entry }) => {
 ---
 
 {recommendations.length > 0 && (
-  <section class="continue-exploring" id="continue-exploring" aria-labelledby="continue-exploring-title">
+  <section class="continue-exploring" id="continue-exploring" aria-labelledby="continue-exploring-title" data-appear={appear || undefined}>
     {legacyPosts.length > 0 && <span id="related-writing-title" aria-hidden="true"></span>}
     <h2 id="continue-exploring-title">Continue exploring</h2>
     <div class="card-grid">

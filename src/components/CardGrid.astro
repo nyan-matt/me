@@ -6,12 +6,13 @@ import { projectTypes } from '../lib/work'
 interface Props {
   entries: ContentEntry[]
   headingLevel?: 'h2' | 'h3'
+  appear?: boolean
 }
 
-const { entries, headingLevel: Heading = 'h3' } = Astro.props
+const { entries, headingLevel: Heading = 'h3', appear = false } = Astro.props
 ---
 
-<div class="card-grid">
+<div class="card-grid" data-appear-children={appear || undefined}>
   {
     entries.map((entry) => (
       <article class="entry-card" data-work-categories={entry.collection === 'work' ? entry.data.categories.join(' ') : undefined}>

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import CardGrid from '../../components/CardGrid.astro'
 import Pagination from '../../components/Pagination.astro'
+import ScrollAppear from '../../components/ScrollAppear.astro'
 import { blogPageSize, byDateDesc, isFeaturedIndex, site } from '../../lib/content'
 
 const allPosts = byDateDesc((await getCollection('blog')).filter(isFeaturedIndex))
@@ -16,7 +17,8 @@ const totalPages = Math.ceil(allPosts.length / blogPageSize)
       <h1>Blog</h1>
       <p>Writings on design and technology</p>
     </header>
-    <CardGrid entries={posts} />
+    <CardGrid entries={posts} appear />
     <Pagination basePath="/blog/" currentPage={1} totalPages={totalPages} />
   </section>
+  <ScrollAppear />
 </BaseLayout>

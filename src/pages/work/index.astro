@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import CardGrid from '../../components/CardGrid.astro'
+import ScrollAppear from '../../components/ScrollAppear.astro'
 import { byEditorialOrder, isFeaturedIndex, site } from '../../lib/content'
 import { workCategories, workCategoryIds } from '../../lib/work'
 
@@ -27,9 +28,10 @@ const filters = workCategoryIds.map((id) => ({
     </div>
     <p class="work-filter-status" role="status" aria-live="polite" aria-atomic="true" data-work-status></p>
     <div id="work-results">
-      <CardGrid entries={posts} headingLevel="h2" />
+      <CardGrid entries={posts} headingLevel="h2" appear />
     </div>
   </section>
+  <ScrollAppear />
 </BaseLayout>
 
 <script>
