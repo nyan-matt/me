@@ -1,0 +1,256 @@
+---
+import { getCombinedGitHubContributions, getGitHubAccounts } from '../lib/github-contributions'
+import { calendarMonths, contributionDayLabel, formatCalendarDate } from '../lib/github-calendar-view'
+
+const result = await getCombinedGitHubContributions({
+  accounts: getGitHubAccounts({
+    GITHUB_LOGIN: import.meta.env.GITHUB_LOGIN,
+    GITHUB_TOKEN: import.meta.env.GITHUB_TOKEN,
+    GITHUB_SECONDARY_LOGIN: import.meta.env.GITHUB_SECONDARY_LOGIN,
+    GITHUB_SECONDARY_TOKEN: import.meta.env.GITHUB_SECONDARY_TOKEN,
+  }),
+  cacheSeconds: Number(import.meta.env.GITHUB_CONTRIBUTIONS_CACHE_SECONDS ?? 86400),
+  refresh: import.meta.env.GITHUB_CONTRIBUTIONS_REFRESH === '1',
+})
+const { calendar, accounts, fetchedAt, status } = result
+const levels = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE']
+const days = calendar?.weeks.flatMap((week) => week.contributionDays) ?? []
+const lastDate = days.at(-1)?.date
+const months = calendar ? calendarMonths(calendar) : []
+const defaultDetail = 'Explore a day to see contributions.'
+---
+
+<section class="about-section github-calendar" aria-labelledby="github-contributions-title" data-github-calendar>
+  <h2 id="github-contributions-title" data-appear>Always building</h2>
+  <p class="github-calendar__intro">
+    From work projects to personal experiments, I keep exploring ideas through design and code.
+    Here’s my combined GitHub activity across both accounts, including private contributions.
+  </p>
+
+  <div class="github-calendar__card" data-status={status} data-fetched-at={fetchedAt}>
+    <div class="github-calendar__header">
+      <div>
+        <strong data-contribution-total>{calendar ? `${calendar.totalContributions.toLocaleString('en-US')} contributions` : 'Find me on GitHub'}</strong>
+        <span class="github-calendar__period" hidden={!calendar}>in the last year</span>
+      </div>
+      <div class="github-calendar__accounts">
+        {accounts.map((account) => <a href={`https://github.com/${encodeURIComponent(account.login)}`}>@{account.login} <span aria-hidden="true">↗</span></a>)}
+      </div>
+    </div>
+
+    <div data-calendar-content hidden={!calendar}>
+        <div class="github-calendar__scroll" role="group" aria-label={`Combined GitHub contributions for ${accounts.map((account) => account.login).join(' and ')}`} aria-describedby="github-calendar-help">
+          <div class="github-calendar__chart" style={`--weeks: ${calendar?.weeks.length ?? 53}`}>
+            {['Mon', 'Wed', 'Fri'].map((weekday, index) => (
+              <span class="github-calendar__weekday" style={`grid-row: ${index * 2 + 3}`} aria-hidden="true">{weekday}</span>
+            ))}
+            {months.map((month) => (
+              <span class="github-calendar__month" style={`grid-column: ${month.weekIndex + 2} / span ${month.span}`} aria-hidden="true">{month.label}</span>
+            ))}
+            {calendar?.weeks.map((week, weekIndex) => (
+              week.contributionDays.map((day) => (
+                  <button
+                    type="button"
+                    class="github-calendar__day"
+                    data-level={day.contributionLevel}
+                    data-date={day.date}
+                    style={`grid-column: ${weekIndex + 2}; grid-row: ${day.weekday + 2}`}
+                    tabindex={day.date === lastDate ? 0 : -1}
+                    aria-label={contributionDayLabel(day)}
+                    title={contributionDayLabel(day)}
+                  />
+              ))
+            ))}
+          </div>
+        </div>
+        <div class="github-calendar__footer">
+          <span class="github-calendar__detail" data-day-detail>{defaultDetail}</span>
+          <div class="github-calendar__legend" aria-label="Color scale from fewer to more contributions">
+            <span>Less</span>
+            {levels.map((level) => <i data-level={level} aria-hidden="true" />)}
+            <span>More</span>
+          </div>
+        </div>
+        <p id="github-calendar-help" class="github-calendar__help">Hover or tap a day for details. Use arrow keys to explore the calendar.</p>
+        <p class="github-calendar__updated"><span data-update-label>{status === 'stale' ? 'Last available activity · ' : 'Updated '}</span><time datetime={fetchedAt ?? undefined}>{fetchedAt && formatCalendarDate(fetchedAt)}</time></p>
+    </div>
+    <p class="github-calendar__empty" hidden={!!calendar}>Combined contribution activity is currently unavailable. You can still explore my projects using the GitHub links above.</p>
+  </div>
+</section>
+
+<script>
+  import type { CombinedContributionResult } from '../lib/github-contributions'
+  import { calendarMonths, contributionDayLabel, formatCalendarDate } from '../lib/github-calendar-view'
+
+  document.querySelectorAll<HTMLElement>('[data-github-calendar]').forEach((calendar) => {
+    let days = Array.from(calendar.querySelectorAll<HTMLButtonElement>('[data-date]'))
+    const detail = calendar.querySelector<HTMLElement>('[data-day-detail]')
+    const scroll = calendar.querySelector<HTMLElement>('.github-calendar__scroll')
+    if (!detail || !scroll) return
+
+    const defaultDetail = detail.textContent
+    const showDay = (day: HTMLButtonElement) => { detail.textContent = day.getAttribute('aria-label') }
+    const dayFromTarget = (target: EventTarget | null) =>
+      target instanceof Element ? target.closest<HTMLButtonElement>('[data-date]') : null
+
+    scroll.addEventListener('pointerover', (event) => {
+      const day = dayFromTarget(event.target)
+      if (day) showDay(day)
+    })
+    scroll.addEventListener('pointerleave', () => {
+      const focused = dayFromTarget(document.activeElement)
+      if (focused) showDay(focused)
+      else detail.textContent = defaultDetail
+    })
+    scroll.addEventListener('focusin', (event) => {
+      const day = dayFromTarget(event.target)
+      if (!day) return
+      days.forEach((item) => { item.tabIndex = item === day ? 0 : -1 })
+      showDay(day)
+    })
+    scroll.addEventListener('click', (event) => {
+      const day = dayFromTarget(event.target)
+      if (day) { day.focus({ preventScroll: true }); showDay(day) }
+    })
+    scroll.addEventListener('keydown', (event) => {
+      const day = dayFromTarget(event.target)
+      if (!day) return
+      const index = days.indexOf(day)
+      const offsets: Record<string, number> = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 }
+      let next = index
+      if (event.key in offsets) next += offsets[event.key]
+      else if (event.key === 'Home') next = 0
+      else if (event.key === 'End') next = days.length - 1
+      else return
+      event.preventDefault()
+      days[Math.max(0, Math.min(days.length - 1, next))].focus({ preventScroll: true })
+      days[Math.max(0, Math.min(days.length - 1, next))].scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    })
+    // Start mobile visitors at the most recent activity.
+    scroll.scrollLeft = scroll.scrollWidth
+
+    async function refresh() {
+      const card = calendar.querySelector<HTMLElement>('.github-calendar__card')!
+      try {
+        const response = await fetch('/.netlify/functions/github-contributions', { signal: AbortSignal.timeout(15_000) })
+        if (!response.ok) throw new Error('Activity unavailable')
+        const result: CombinedContributionResult = await response.json()
+        if (result.status !== 'ready' || !result.calendar || !result.fetchedAt) throw new Error('Activity unavailable')
+        if (card.dataset.fetchedAt && result.fetchedAt < card.dataset.fetchedAt) return
+
+        // Prepare the entire chart before changing the visible build-time fallback.
+        const fragment = document.createDocumentFragment()
+        for (const [index, weekday] of ['Mon', 'Wed', 'Fri'].entries()) {
+          const label = document.createElement('span')
+          label.className = 'github-calendar__weekday'
+          label.style.gridRow = String(index * 2 + 3)
+          label.setAttribute('aria-hidden', 'true')
+          label.textContent = weekday
+          fragment.append(label)
+        }
+        for (const month of calendarMonths(result.calendar)) {
+          const label = document.createElement('span')
+          label.className = 'github-calendar__month'
+          label.style.gridColumn = `${month.weekIndex + 2} / span ${month.span}`
+          label.setAttribute('aria-hidden', 'true')
+          label.textContent = month.label
+          fragment.append(label)
+        }
+        const selectedDate = calendar.querySelector<HTMLElement>('[data-date][tabindex="0"]')?.dataset.date
+        const hadFocus = scroll.contains(document.activeElement)
+        const newDays: HTMLButtonElement[] = []
+        result.calendar.weeks.forEach((week, weekIndex) => {
+          for (const day of week.contributionDays) {
+            const button = document.createElement('button')
+            button.type = 'button'
+            button.className = 'github-calendar__day'
+            button.dataset.level = day.contributionLevel
+            button.dataset.date = day.date
+            button.style.gridColumn = String(weekIndex + 2)
+            button.style.gridRow = String(day.weekday + 2)
+            button.tabIndex = -1
+            const label = contributionDayLabel(day)
+            button.setAttribute('aria-label', label)
+            button.title = label
+            newDays.push(button)
+            fragment.append(button)
+          }
+        })
+        if (!newDays.length) throw new Error('Activity unavailable')
+        const selected = newDays.find((day) => day.dataset.date === selectedDate) ?? newDays[newDays.length - 1]
+        selected.tabIndex = 0
+        const chart = calendar.querySelector<HTMLElement>('.github-calendar__chart')!
+        chart.style.setProperty('--weeks', String(result.calendar.weeks.length))
+        chart.replaceChildren(fragment)
+        days = newDays
+        calendar.querySelector('[data-contribution-total]')!.textContent = `${result.calendar.totalContributions.toLocaleString('en-US')} contributions`
+        calendar.querySelector<HTMLElement>('.github-calendar__period')!.hidden = false
+        calendar.querySelector<HTMLElement>('[data-calendar-content]')!.hidden = false
+        calendar.querySelector<HTMLElement>('.github-calendar__empty')!.hidden = true
+        const updated = calendar.querySelector<HTMLTimeElement>('.github-calendar__updated time')!
+        updated.dateTime = result.fetchedAt
+        updated.textContent = formatCalendarDate(result.fetchedAt)
+        calendar.querySelector('[data-update-label]')!.textContent = 'Updated '
+        card.dataset.fetchedAt = result.fetchedAt
+        card.dataset.status = 'ready'
+        card.dataset.refresh = 'updated'
+        if (hadFocus) { selected.focus({ preventScroll: true }); showDay(selected) }
+        else detail.textContent = defaultDetail
+        if (!selectedDate) scroll.scrollLeft = scroll.scrollWidth
+      } catch {
+        // The rendered calendar and profile links remain usable if refresh fails.
+        card.dataset.refresh = 'fallback'
+      }
+    }
+    void refresh()
+  })
+</script>
+
+<style is:global>
+  .github-calendar {
+    --contribution-empty: var(--color-surface-strong);
+    --contribution-1: color-mix(in srgb, #c2dfe5 80%, var(--contribution-4));
+    --contribution-2: color-mix(in srgb, #7fb6c4 80%, var(--contribution-4));
+    --contribution-3: color-mix(in srgb, #3e8da5 80%, var(--contribution-4));
+    --contribution-4: var(--color-link);
+  }
+  :root[data-theme='dark'] .github-calendar {
+    --contribution-1: color-mix(in srgb, #284751 80%, var(--contribution-4));
+    --contribution-2: color-mix(in srgb, #356c7c 80%, var(--contribution-4));
+    --contribution-3: color-mix(in srgb, #4798af 80%, var(--contribution-4));
+  }
+  .github-calendar__intro { margin-bottom: 24px; }
+  .github-calendar__card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; padding: clamp(16px, 3vw, 28px); }
+  .github-calendar__header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 24px; }
+  .github-calendar__header strong { color: var(--color-heading); font-size: 1rem; }
+  .github-calendar__header a { font-size: 0.875rem; }
+  .github-calendar__accounts { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .github-calendar [hidden] { display: none !important; }
+  .github-calendar__period { color: var(--color-muted); font-size: 0.875rem; margin-left: 8px; }
+  .github-calendar__scroll { overflow-x: auto; padding: 4px; margin: -4px; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+  .github-calendar__chart { display: grid; grid-template-columns: 30px repeat(var(--weeks), minmax(10px, 1fr)); grid-template-rows: 20px repeat(7, 1fr); gap: 4px; min-width: 760px; }
+  .github-calendar__month, .github-calendar__weekday { color: var(--color-muted); font-size: 0.7rem; line-height: 1; align-self: center; }
+  .github-calendar__month { grid-row: 1; align-self: start; }
+  .github-calendar__weekday { grid-column: 1; }
+  .github-calendar [data-level='NONE'] { --day-color: var(--contribution-empty); }
+  .github-calendar [data-level='FIRST_QUARTILE'] { --day-color: var(--contribution-1); }
+  .github-calendar [data-level='SECOND_QUARTILE'] { --day-color: var(--contribution-2); }
+  .github-calendar [data-level='THIRD_QUARTILE'] { --day-color: var(--contribution-3); }
+  .github-calendar [data-level='FOURTH_QUARTILE'] { --day-color: var(--contribution-4); }
+  .github-calendar__day { appearance: none; display: block; min-width: 0; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 2px; background: var(--day-color); cursor: pointer; }
+  .github-calendar__day:hover, .github-calendar__day:focus-visible { outline: 2px solid var(--color-heading); outline-offset: 1px; }
+  .github-calendar__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 20px; color: var(--color-muted); font-size: 0.75rem; }
+  .github-calendar__detail { font-variant-numeric: tabular-nums; }
+  .github-calendar__legend { display: flex; align-items: center; gap: 4px; }
+  .github-calendar__legend i { display: block; width: 12px; height: 12px; border-radius: 2px; background: var(--day-color); }
+  .github-calendar__legend span:first-child { margin-right: 4px; }
+  .github-calendar__legend span:last-child { margin-left: 4px; }
+  .github-calendar p.github-calendar__help, .github-calendar p.github-calendar__updated { color: var(--color-muted); font-size: 0.75rem; line-height: 1.5; margin: 12px 0 0; }
+  .github-calendar p.github-calendar__updated { margin-top: 4px; }
+  .github-calendar__empty { color: var(--color-muted); margin-bottom: 0; }
+  @media (max-width: 600px) {
+    .github-calendar__header { align-items: flex-start; }
+    .github-calendar__period { display: block; margin: 2px 0 0; }
+    .github-calendar__detail { flex-basis: 100%; }
+  }
+</style>

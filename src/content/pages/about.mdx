@@ -3,6 +3,8 @@ templateKey: 'about-page'
 title: About
 ---
 
+import GitHubContributionCalendar from '../../components/GitHubContributionCalendar.astro'
+
 <header class="about-intro">
   <div class="about-intro__copy">
     <p class="about-eyebrow">About Matthew Rea</p>
@@ -38,7 +40,7 @@ title: About
 
 <section class="about-section" aria-labelledby="selected-experience">
   <h2 id="selected-experience" data-appear>Selected experience</h2>
-  <!-- Dates and role titles are based on the supplied LinkedIn profile, November 2026. -->
+  {/* Dates and role titles are based on the supplied LinkedIn profile, November 2026. */}
   <ol class="career-timeline" role="list" data-appear-children>
     <li class="career-entry">
       <p class="career-entry__date"><time datetime="2021-09">Sep 2021</time> – Present</p>
@@ -99,6 +101,8 @@ title: About
   </ol>
   <p class="about-education" data-appear><strong>Education</strong> BFA in Design &amp; Fine Arts, Miami University.</p>
 </section>
+
+<GitHubContributionCalendar />
 
 <section class="about-section about-personal" aria-labelledby="away-from-the-screen" data-appear>
   <div>

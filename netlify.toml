@@ -5,6 +5,10 @@
 [build.environment]
   NODE_VERSION = "24.18.0"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [[headers]]
   for = "/_astro/*"
   [headers.values]
