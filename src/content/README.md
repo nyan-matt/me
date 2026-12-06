@@ -4,6 +4,37 @@ Blog and work pages are built for every file in their collection, even when an
 entry is hidden from indexes. Use these optional fields to control where content
 appears without changing its URL.
 
+## About-page GitHub calendar
+
+The About page combines `nyan-matt` and `matthew-rea-tfs` by date, including
+private contribution counts exposed by GitHub. Only dates and aggregate counts
+are requested; repository names and commit details are not fetched. Both accounts
+currently work with the existing token, so no additional token is required.
+
+Set `GITHUB_TOKEN` in your local `.env` and in Netlify's environment variables.
+Make it available to **both Builds and Functions** (or all scopes). Account names
+default to the two above; override them with `GITHUB_LOGIN` and
+`GITHUB_SECONDARY_LOGIN`. `GITHUB_SECONDARY_TOKEN` is optional if the second
+account later needs separate access. Never use a `PUBLIC_` prefix for tokens.
+
+Deploy the site once to install `netlify/functions/github-contributions.mts`.
+The About page then requests `/.netlify/functions/github-contributions` on load.
+Successful combined responses are cached by Netlify's CDN for **86,400 seconds
+(24 hours)**. The first request after expiration refreshes the data; there is no
+scheduled rebuild or background polling when nobody visits. New deploys can also
+invalidate the CDN cache. Failed or incomplete responses are not cached, and the
+browser keeps the calendar rendered during the build if refreshing fails.
+
+`npm run dev` serves the same endpoint locally through an Astro integration.
+`astro preview` serves only the static build, so the calendar uses its build-time
+fallback there. `GITHUB_CONTRIBUTIONS_CACHE_SECONDS` controls only the local/build
+file cache (default 86400); `GITHUB_CONTRIBUTIONS_REFRESH=1` bypasses that cache
+for builds. Production runtime caching is fixed at 24 hours in the response
+handler. Restart the dev server after changing `.env`.
+
+Run `npm run test:github` to check aggregation, error handling, credentials,
+date alignment, and response cache headers.
+
 ## Shared Editorial Fields
 
 ```yaml
