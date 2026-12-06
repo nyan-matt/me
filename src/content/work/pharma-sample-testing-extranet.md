@@ -30,6 +30,19 @@ learning: |
   Customer feedback gave us concrete evidence that the submission changes addressed frustrating parts of the previous experience. Internal stakeholders also reported a positive reception; one sales representative questioned whether a planned customer training visit was still necessary after using the new portal.
 
   The project established a platform foundation the organization continued to use. It also reinforced the importance of designing workflows and service boundaries together: our prototypes exposed relationships that were missing from the legacy system's documentation.
+continueExploring:
+  - entry:
+      collection: work
+      id: user-research-private
+    reason: "Another modernization effort that began by understanding the work surrounding an aging application."
+  - entry:
+      collection: blog
+      id: identifying-gaps-in-ux-from-organizational-misalignment
+    reason: "Why problems that cross systems and teams need a broader view of the customer journey."
+  - entry:
+      collection: blog
+      id: what-should-ux-designers-know-about-development
+    reason: "How understanding implementation helps designers work through constraints with development teams."
 tags:
   - product design
   - user research

@@ -1,0 +1,156 @@
+---
+templateKey: blog-post
+title: Supporting high-density enterprise UIs
+featuredimage: /img/blog/density/density-folded-paper.jpg
+description: Don't ignore density when it comes to your design system
+date: 2026-08-02
+featuredHome: false
+featuredIndex: true
+archived: false
+category: design-systems
+continueExploring:
+  - entry:
+      collection: work
+      id: enterprise-design-system
+    reason: "How scientific application requirements shaped a division's component library."
+  - entry:
+      collection: work
+      id: tokenlink
+    reason: "The design and development of the token workspace used in this article's density example."
+  - entry:
+      collection: blog
+      id: design-token-automation-from-figma-to-storybook
+    reason: "An earlier experiment connecting token changes to working components and documentation."
+tags:
+  - design
+  - design systems
+  - enterprise
+  - density
+---
+
+import ImageSequence from '../../components/ImageSequence.astro';
+import ImageFigure from '../../components/ImageFigure.astro';
+
+## So you have a design system?
+
+Your organization has a design system. It's documented, widely used, and probably has a catchy codename. Teams share components, and products look more consistent.
+
+That saves teams time. But a consistent interface can still make everyday work harder.
+
+## Users care about accomplishing their task
+
+Users don't care whether your button came from a centralized component library or whether your spacing follows an 8-point grid. They care whether they can complete their work efficiently.
+
+Imagine modernizing a 20-year-old Windows desktop application. It looks dated, but its compact tables and dense toolbars help experienced users work quickly.
+
+Now replace it with a web application built from your shiny new design system.
+
+Rows get taller. Form fields get more padding. Comfortable spacing is applied everywhere because that's what the system prescribes. The interface looks cleaner, but fewer rows fit on screen. Users scroll more, switch pages more often, and lose context. Simple comparison tasks become harder.
+
+From the design team's perspective, the migration was a success. The application is modern, consistent, and aligned with the company standard.
+
+From the user's perspective, it got slower.
+
+These illustrative wireframes show the same fictional work queue, columns, and selected request at the same viewport size. Switch between the views to compare how much of the queue remains visible.
+
+<ImageSequence
+  id="density-comparison"
+  label="Compare interface density in the same work queue"
+  aspectRatio="32 / 21"
+  numbered={false}
+  steps={[
+    {
+      label: 'Legacy desktop',
+      title: 'A familiar, information-dense workspace',
+      image: {
+        src: '/img/blog/density/legacy-desktop.png',
+        alt: 'Illustrative Windows-style service-request queue with square controls, a compact toolbar, and 17 visible rows. Request RQ-1043 is selected.',
+        width: 1280,
+        height: 840,
+      },
+      caption: 'Legacy desktop: 17 visible rows.',
+      description: 'Compact controls and close-set rows keep much of the queue in view. The interface looks dated, but users can scan requests, compare their status, and access common actions within one workspace.',
+    },
+    {
+      label: 'Modern, comfortable',
+      title: 'More breathing room, less of the queue',
+      image: {
+        src: '/img/blog/density/modern-comfortable.png',
+        alt: 'Illustrative modern service-request queue showing the same columns and selected request, with generous spacing and nine visible rows.',
+        width: 1280,
+        height: 840,
+      },
+      caption: 'Comfortable density: 9 visible rows.',
+      description: 'Larger controls, taller rows, and more space between sections create a comfortable layout. Fewer rows fit on screen, so reviewing the same queue requires more navigation.',
+    },
+    {
+      label: 'Modern, compact',
+      title: 'The same system, with density support',
+      image: {
+        src: '/img/blog/density/modern-compact.png',
+        alt: 'The same modern service-request queue with compact controls and reduced spacing, showing 17 rows while retaining the same text sizes, columns, and selected request.',
+        width: 1280,
+        height: 840,
+      },
+      caption: 'Compact density: 17 visible rows.',
+      description: 'The modern components, type sizes, and column widths stay the same. Smaller control heights, tighter row padding, and reduced section spacing bring more of the queue into view.',
+    },
+  ]}
+/>
+
+This is where many design systems fall short: density is treated as an implementation detail or ignored entirely.
+
+A marketing site and a laboratory information management system shouldn't have the same density simply because they share a design system. The right level depends on the task, how often people use the product, and how much information they need to compare.
+
+A design system that can't adapt to those differences forces product teams into an uncomfortable choice: violate the design system or ship a less effective experience.
+
+Density deserves support in the system itself.
+
+## Density as a theme axis
+
+If your system already supports light and dark themes, you have a useful starting point: semantic color tokens resolve to different values depending on the active theme.
+
+Density can follow the same pattern, switching spacing and sizing values:
+
+- Component padding
+- Control heights
+- Table row heights
+- Gaps between related elements
+- Font and icon sizes, where appropriate
+
+Density becomes another axis in your token architecture, independent of the color theme.
+
+Components consume semantic spacing and sizing tokens, which resolve according to the density mode. A button can use the same implementation in both layouts.
+
+### A working example in TokenLink
+
+I included this approach in [TokenLink](/work/tokenlink/), the design-token manager I'm building. Its **Design System Starter (multi-axis)** preset has independent color and density axes, with light and dark themes alongside default and compact density settings.
+
+In the preset's multi-file version, a button's horizontal padding references `control.paddingX`. That resolves to `8px` at default density and `4px` in compact mode. The component token keeps the same reference; the selected density context determines its value. Color remains a separate choice.
+
+<ImageFigure
+  src="/img/tokenlink/density-padding-lt.png"
+  darkSrc="/img/tokenlink/density-padding-dk.png"
+  title="Default and compact padding in TokenLink"
+  alt="TokenLink's token editor showing control.paddingX in two modes: light-default references spacing.sm and resolves to 8px; light-compact references spacing.xs and resolves to 4px."
+  width={674}
+  height={911}
+  maxWidth={480}
+  crop={4}
+  borderRadius={8}
+  caption="The same values in the single-file preset: control.paddingX resolves to 8px in light-default and 4px in light-compact."
+/>
+
+To explore it, open [TokenLink](https://app.tokenlink.app/), find **Design System Starter (multi-axis)** under **Presets**, and choose **Use Multi-File**. In **Preview**, switch the density context to inspect how the resolved values change.
+
+### You don’t have to retrofit everything
+
+Start with the tokens that have the biggest impact on your busiest screens, such as table row height, control height, and field padding.
+
+Most of the system can keep today's defaults while data-heavy components opt into the new density tokens. Expand support as other components are updated.
+
+This gives teams a path to comfortable and compact experiences without forcing a redesign across every product.
+
+## More reading
+
+For a deeper look at the topic, see Matt Ström-Awn's article excellent article, [UI Density](https://mattstromawn.com/writing/ui-density/).

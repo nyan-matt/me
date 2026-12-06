@@ -9,42 +9,52 @@ featuredIndex: true
 archived: false
 featuredOrder: null
 category: performance
-description: >-
-  UX designers need to care more about performance
-  (Photo by Veri Ivanova on Unsplash)
+description: Practical ways designers can make performance part of product decisions and everyday testing.
+continueExploring:
+  - entry:
+      collection: work
+      id: mobile-ecommerce
+    reason: "How performance requirements shaped a mobile commerce application and its underlying services."
+  - entry:
+      collection: blog
+      id: lighthouse-mobile-performance-scores
+    reason: "A historical look at mobile commerce audit results and what those scores can tell us."
 tags:
   - performance
   - mobile
   - UX
+featuredimageCredit: Photo by Veri Ivanova on Unsplash
+updatedDate: 2026-12-01
 ---
 
-### Performance 
-Performance (speed) is one of the most overlooked part of the user experience even though we know it plays an outsized role in how people interact with and perceive our website, app, or service. In many organizations, this metric is often orphaned without an accountable owner and only commands attention when problems arise. Unfortunately, if performance is only considered when it becomes a problem, (especially in a later stage of the product development lifecycle) it can be very difficult to remedy and leaves teams scrambling to find a solution.   
+## Performance
 
-Teams don't purposefully decide to build a slow performing product, instead it's often a confluence of several factors which could include:
-- Leadership doesn't prioritize or communicate its importance
-- Users may not vocalize performance as an explicit requirement
-- Designers may view performance as a technical issue which falls outside their purview
-- Agile teams first priority is a working feature or software - it takes discipline to prioritize optimization or refactoring ahead of new feature development
-- There is a conflation between premature optimization and designing for performance
-- The system is only as fast as it's slowest dependency - that is, if a primary feature or service is dependent on a slow performing system, that bottleneck is magnified and overshadows other more performant systems
+A slow product changes how people experience it, regardless of how carefully we've designed the interface. Yet performance often has no clear owner until something goes wrong. By then, the team may be trying to fix a problem built into several layers of the product.
 
-In modern software development and architecture, system performance can be dependent on several independent micro-services which are often developed separately. While each service's performance can be measured by itself, the system performance (as experienced by an end user) is usually only apparent when systems are integrated and practical factors such as network latency are introduced.  
+Teams don't usually set out to build something slow. More often, several pressures add up:
 
-### Squeaky Wheels
-The challenge is elevating this important metric to be top-of-mind for everyone, not just an hastliy added line item in a non-functional requirements document. Although UX design practices may not have direct control over architectural decisions, development choices, or backend systems, we can help by choosing to make performance a primary part of our rubrics, scorecards, and measurements. If we design with performance in mind, we help advocate for an important part of the end user experience.
+- Performance isn't an explicit priority or part of the team's success measures.
+- Designers treat it as an implementation detail.
+- Feature delivery takes precedence over optimization and maintenance.
+- A slow dependency holds up an otherwise responsive workflow.
+- Teams confuse avoiding premature optimization with postponing performance decisions altogether.
 
+Measuring individual services helps, but users experience the whole interaction. Network conditions, devices, and the connections between systems all contribute to the wait.
 
-- Talk with your teams about adopting a [performance budget](https://timkadlec.com/2013/01/setting-a-performance-budget/)
-- Be mindful of the performance impact of your design choices - get into the habit of talking through these with your dev and product owners so that you can make informed decisions
-- Get off your desktop, and test your designs early with different devices and slower network speeds. Tools like [Google's Lighthouse](https://developers.google.com/web/tools/lighthouse) can provide a good simulation of throttled CPU and network speeds.
+## Squeaky wheels
 
-Globally, the average mobile connection speed is around 25Mbps; while this has substantially improved in the last 3 years, average page weights have also increased. Designing for low bandwidth can provide a competitive advantage in a better UX, but it's also a good inclusive design practice to respect users' battery and data usage.
+Designers may not control the architecture or backend, but we can make performance part of the conversation before it becomes a late addition to the requirements.
 
-If your product relies on organic search results, you may find allies in your digital marketing organization. Google uses site speed as one of the factors its algorithm uses to rank pages. 
+- **Agree on a performance budget.** Talk with the team about what people should experience and what you'll measure. Tim Kadlec's [introduction to performance budgets](https://timkadlec.com/2013/01/setting-a-performance-budget/) is a useful starting point.
+- **Discuss the cost of design choices.** Images, third-party content, and data-heavy interactions all deserve a conversation about how they'll load and behave.
+- **Get off your desktop.** Try the experience on different devices and slower connections. Simulated tests can help identify issues, alongside testing on actual devices.
+- **Test the complete workflow.** A fast initial page doesn't tell you how long someone waits for the next action or dependent service.
 
-### Reading
+Designing for slower connections also respects people's data usage, battery life, and circumstances. A fast connection at the office can hide problems that are obvious elsewhere.
 
-- [Setting a web performance budget](https://www.invisionapp.com/inside-design/setting-a-web-performance-budget/)
-- [Good performance is good design](https://uxplanet.org/good-performance-is-good-design-the-5-principles-of-performant-design-54ca44c7c4e0)
-- [Why performance matters](https://developers.google.com/web/fundamentals/performance/why-performance-matters)
+If performance keeps losing out to other priorities, bring a concrete example to the discussion. Showing the wait during a routine task can make the cost easier to understand than another score on a dashboard.
+
+## Reading
+
+- [Why performance matters](https://web.dev/articles/why-speed-matters)
+- [Setting a performance budget](https://timkadlec.com/2013/01/setting-a-performance-budget/)

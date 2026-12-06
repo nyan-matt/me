@@ -1,0 +1,80 @@
+---
+import { getEntry } from 'astro:content'
+import type { ContentEntry } from '../lib/content'
+import { cardImage, entryPath, isFeaturedIndex } from '../lib/content'
+import { projectTypes } from '../lib/work'
+
+interface Props {
+  post: ContentEntry
+}
+
+const { post } = Astro.props
+const legacyPosts = post.collection === 'work' ? post.data.relatedPosts : []
+const configured = post.data.continueExploring ?? legacyPosts.map((entry) => ({
+  entry,
+  reason: undefined,
+}))
+const resolved = await Promise.all(configured.map(async ({ entry: reference, reason }) => {
+  const entry = await getEntry(reference)
+  if (!entry) {
+    throw new Error(
+      `Missing Continue exploring entry "${reference.collection}/${reference.id}" in ${post.collection}/${post.id}`,
+    )
+  }
+  return { entry, reason: reason ?? entry.data.description }
+}))
+const seen = new Set([entryPath(post)])
+const recommendations = resolved.filter(({ entry }) => {
+  const path = entryPath(entry)
+  if (!isFeaturedIndex(entry) || seen.has(path)) return false
+  seen.add(path)
+  return true
+})
+---
+
+{recommendations.length > 0 && (
+  <section class="continue-exploring" id="continue-exploring" aria-labelledby="continue-exploring-title">
+    {legacyPosts.length > 0 && <span id="related-writing-title" aria-hidden="true"></span>}
+    <h2 id="continue-exploring-title">Continue exploring</h2>
+    <div class="card-grid">
+      {recommendations.map(({ entry, reason }) => (
+        <article class="entry-card">
+          <a class="entry-card__image-link" href={entryPath(entry)} aria-label={entry.data.title}>
+            <span
+              class="entry-card__image"
+              style={{
+                backgroundImage: `url(${cardImage(entry)})`,
+                backgroundColor: entry.collection === 'work' ? entry.data.cardcolor || undefined : undefined,
+              }}
+            />
+          </a>
+          <p class="continue-exploring__type">
+            {entry.collection === 'blog' ? 'Article' : projectTypes[entry.data.projectType]}
+          </p>
+          <h3 class="continue-exploring__heading">
+            <a class="entry-card__title" href={entryPath(entry)}>{entry.data.title}</a>
+          </h3>
+          {reason && <p>{reason}</p>}
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .continue-exploring {
+    max-width: 1088px;
+    margin: 48px auto 0;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: 96px;
+  }
+  .continue-exploring > h2 { margin-bottom: 24px; }
+  .continue-exploring__heading { margin: 0; }
+  .continue-exploring__heading .entry-card__title { margin-top: 0; }
+  .entry-card .continue-exploring__type {
+    font-size: 0.8rem;
+    margin: 16px 0 8px;
+  }
+  .entry-card > p:last-child { margin-bottom: 0; }
+</style>

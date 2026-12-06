@@ -30,6 +30,19 @@ learning: |
   The release exposed gaps in our architecture and ways of working before the organization took on larger migrations. It also delivered a more capable mobile experience.
 
   The important limitation was how the project began: it was primarily an internal platform exercise, without dedicated research into APAC mobile users. Delivering the agreed scope did not establish that we had chosen the most valuable problems for those customers. That distinction matters when assessing the result.
+continueExploring:
+  - entry:
+      collection: work
+      id: pharma-sample-testing-extranet
+    reason: "Another project where I led UX and front-end development through a complex platform modernization."
+  - entry:
+      collection: blog
+      id: performance-is-part-of-ux
+    reason: "Why loading speed belongs in design decisions and release priorities."
+  - entry:
+      collection: blog
+      id: lighthouse-mobile-performance-scores
+    reason: "A historical comparison of mobile commerce performance, with context for interpreting audit scores."
 tags:
   - product design
   - mobile

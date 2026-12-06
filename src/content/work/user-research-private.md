@@ -33,6 +33,15 @@ learning: |
   Following care teams through their daily work showed how much of the experience depended on information outside the application being replaced. That understanding shaped our recommendations around the member and the task, giving stakeholders a basis for deciding what the new platform should make easier.
 
   We also left the client with tools and practices to continue the work. Involving internal teams in research and co-design made the engagement useful beyond the final deliverables.
+continueExploring:
+  - entry:
+      collection: work
+      id: pharma-sample-testing-extranet
+    reason: "A workflow modernization project that carried discovery findings into design, implementation, and release."
+  - entry:
+      collection: blog
+      id: identifying-gaps-in-ux-from-organizational-misalignment
+    reason: "Why fragmented experiences often require coordination across teams as well as improvements to the interface."
 tags:
   - user research
   - healthcare

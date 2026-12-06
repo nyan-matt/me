@@ -1,6 +1,6 @@
 ---
 templateKey: blog-post
-title: Extending Figma's Auto Layout Beyond Components to Page Templating
+title: Building adaptable page templates with Figma Auto Layout
 featuredimage: /img/blog-figma-auto-layout.jpg
 date: 2022-09-18
 featuredpost: true
@@ -9,203 +9,186 @@ featuredIndex: true
 archived: false
 featuredOrder: 2
 category: figma
-description: >-
-  Using auto layout for whole page template design
-  (Photo by Mariia Shalabaieva on Unsplash)
-  
+description: Using nested layouts to make page designs easier to resize, vary, and maintain.
+continueExploring:
+  - entry:
+      collection: work
+      id: enterprise-design-system
+    reason: "How reusable components and patterns fit into a library supporting multiple product teams."
+  - entry:
+      collection: blog
+      id: figma-auto-layout-with-independent-border-styles
+    reason: "An earlier experiment exploring Auto Layout structure and its maintenance tradeoffs at the component level."
+  - entry:
+      collection: blog
+      id: supporting-high-density-enterprise-uis
+    reason: "How spacing and density choices affect the usefulness of enterprise page layouts."
 tags:
   - figma
   - ui
   - auto-layout
   - process
+featuredimageCredit: Photo by Mariia Shalabaieva on Unsplash
+updatedDate: 2026-12-01
 ---
 
-### Summary
-If you're like me, you can't imagine designing in Figma without auto layout. And while auto layout has become an indispensable feature, many designers still aren't utilizing its full potential... 
+<div id="summary" class="anchor-alias" aria-hidden="true"></div>
 
-<ul>
-<li>Common implementations of auto layout include “inside out” use cases - designing components to adapt to their content. (e.g., buttons)</li>
-<li>Popular but less common, designers may use auto layout to arrange peer components in relation to one another or other UI elements. (e.g., buttons appearing on a modal footer)</li>
-<li>However, as we go “up” on the atomic design scale, the usage of auto layout tends to diminish, but the value of the feature remains constant. (and arguably increases...)</li>
-  <ul>
-  <li>Using auto layout as scaffolding for page templates has real advantages and maintenance efficiencies once designs start converging and reusable layouts and patterns emerge.</li>
-  <li>Using auto layout for page templating can make our designs less fragile and reduce the amount of repositioning needed when we make changes that affect child or sibling elements</li> 
-  </ul>
-</ul>
+While working on a desktop application, I needed to resize a prototype for usability-test participants using smaller displays. The application shipped with its own computer and monitor, so our designs targeted a known resolution. The test setup was different.
 
-In this post and **[companion Figma file](https://www.figma.com/community/file/1153449469932166395)**, I'll briefly cover common auto layout use cases and a proposal for extending usage from components and component groupings to include auto layout for templating entire page designs. 
+Because the screens used nested Auto Layout frames, I could change the parent dimensions and let the contents adjust. That saved days of manually repositioning elements across dozens of screens. It was a pretty immediate return on the time spent setting up the layouts.
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <video width="100%" muted autoplay loop controls poster="/img/blog-step-3-output.png">
-      <source src="/img/page-auto-layout-0.mp4" type="video/mp4" />
-      <source src="/img/page-auto-layout-0.ogv" type="video/ogg" />
-      <source src="/img/page-auto-layout-0.mov" type="video/quicktime" />
-    </video>
-    <figcaption>Above: Example of using auto layout for page templating</figcaption>
-  </div>
-</div>
+This post walks through that approach: using Auto Layout to connect the parts of a page so changes in one area don't leave you nudging everything else back into place.
 
+<figure>
+  <video width="100%" muted loop controls playsinline preload="metadata" poster="/img/blog-step-3-output.png" aria-label="Demonstration of a page template adapting with Auto Layout">
+    <source src="/img/page-auto-layout-0.mp4" type="video/mp4" />
+    <p><a href="/img/page-auto-layout-0.mp4">Watch the page-template demonstration.</a></p>
+  </video>
+  <figcaption>The page structure adjusts as its dimensions and component states change.</figcaption>
+</figure>
 
-<!-- <div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <video width="" autoplay loop muted src="/img/page-auto-layout-0.mov" poster="/img/blog-step-3-output.png" controls=""></video>
-    <figcaption>Above: Example of using auto layout for page templating</figcaption>
-  </div>
-</div> -->
+<aside class="blog-note" aria-label="Article update">
+  <p><strong>About this example:</strong> The screenshots and companion file come from the original 2022 article. Figma now supports <a href="https://help.figma.com/hc/en-us/articles/31289464393751-Use-the-horizontal-and-vertical-flows-in-auto-layout">wrapping</a> and a <a href="https://help.figma.com/hc/en-us/articles/31289469907863-Use-the-grid-auto-layout-flow">grid flow</a> in Auto Layout. This example uses nested horizontal and vertical frames to explain the layout relationships.</p>
+</aside>
 
-The example above shows how we might use auto layout to scaffold a page template to allow for easier maintenance and less fragile designs. To see how it was created skip to [Extending auto layout usage beyond atoms, molecules, and simple organisms](#extending-auto-layout-usage-beyond-atoms-molecules-and-simple-organisms) section. Before we get there, let's first take a look at more common auto layout use cases:
+You can duplicate the [companion Figma file](https://www.figma.com/community/file/1153449469932166395) and follow along, or jump to [building the page template](#building-the-page-template).
 
+<div id="inside-out---components---atoms-and-molecules" class="anchor-alias" aria-hidden="true"></div>
 
-### Inside out - components - atoms and molecules
-At this level, auto layout is all about adapting a component to its content. Wrap a text object in an auto layout frame, give it some padding, and voilà, you have a rudimentary component that grows to fit the button’s label. Next, add options for leading and trailing icons, wire up the component properties, instance swaps, and you’re on your way to a design system! This is important, and many times our first implementation or exposure to auto layout is in the context of a component. 
+## Start with components
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/blog-inside-out.png" alt="image figma layers and auto layout settings for a button component" style="border:1px solid #efefef"/>
-    <figcaption>Above: Example of a peer component auto layout settings</figcaption>
-  </div>
-</div>
+If you're like me, your first use of Auto Layout was probably a button. Wrap a label in a frame, add padding, and the component grows with its content. Add leading and trailing icons, and those elements need to behave together too.
 
+<figure>
+  <img src="/img/blog-inside-out.png" alt="Figma layers and Auto Layout settings for a button with a label and icons." loading="lazy" />
+  <figcaption>The button's layout keeps its label, icons, and padding aligned as the content changes.</figcaption>
+</figure>
 
-### Peer components - molecules and simple organisms
-The next layer up is not so much about adapting UI elements to their content, rather, more about arranging sibling elements in relation to one another or parents. e.g., Instead of dealing with how icons and button labels behave in the context of the button itself, here we are concerned with how groups of buttons are displayed in something like a dialog footer to ensure consistency of primary, secondary, and tertiary actions.
+<div id="peer-components---molecules-and-simple-organisms" class="anchor-alias" aria-hidden="true"></div>
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/blog-peer-component.png" alt="image figma layers and auto layout settings for a component containing several buttons" style="border:1px solid #efefef"/>
-    <figcaption>Above: Example of a auto layout frame with peer components (buttons)</figcaption>
-  </div>
-</div>
+## Arrange component groups
 
- In the *Button Container* frame above, our design supports common uses where our primary and secondary action buttons are aligned to the right of the container. An optional tertiary button is also available in this grouping, but hidden. In some cases, we may also need a button aligned left to accommodate less frequent or distinct actions (e.g, a destructive action). 
- 
- This is likely a repeated pattern within our app for which we can componentize - using auto layout to consistently apply alignment and padding values / tokens that support individual use cases (e.g., only primary and secondary buttons, primary, secondary, and tertiary buttons, etc.)  
- 
- Peer components can contain different/nested components that all behave in concert as "one" organism. Other examples of peer / sibling components would be elements like a page header or navigation component which may contain text, navigation elements, and search a search box.
+The next level is about relationships between components. A dialog footer, for example, might align primary and secondary buttons to the right, with a separate action on the left.
 
+<figure>
+  <img src="/img/blog-peer-component.png" alt="Auto Layout settings for a button container with primary, secondary, and optional actions." loading="lazy" />
+  <figcaption>A shared button container keeps spacing and alignment consistent as actions are shown or hidden.</figcaption>
+</figure>
 
-### Extending auto layout usage beyond atoms, molecules, and simple organisms
-As designers, we often stop using auto layout once we have a mature (enough) component set that includes a minimal set of atoms, molecules, and simple organisms. After placing components on the screen, we rely on grids, guides, rulers, and measuring tools to nudge elements around the page in order to maintain consistent spacing and alignment. It's easy to overlook the invisible layout rules we've established in any given design because they're not bound or defined by anything other than x,y position on the screen. If you change the position of one element, you're obliged to manually change the size and/or position of its neighboring elements to maintain uniformity. 
+These groups often become reusable patterns. Page headers, navigation, and search controls can follow the same idea: each part manages its own contents, while a parent frame manages how the parts fit together.
 
-This cycle of manual adjustments can feel a bit like playing whack-a-mole; it's tedious and error prone. Quite conveniently, we have a tool that can help in this regard, and it's been sitting under our noses... 
+<div id="extending-auto-layout-usage-beyond-atoms-molecules-and-simple-organisms" class="anchor-alias" aria-hidden="true"></div>
 
-Before we go any farther, I want to add a few important caveats to using auto layout in context of page layouts / templates: 
+## Decide when to add page structure
 
-<div class="columns is-centered has-margin-top-32 has-background-light">
-  <div class="column is-12 content">
-    <p>
-     🚨 Premature use of auto layout can lead to headaches 
-     <ul>
-      <li>In early design stages, when designs are still diverging and the UI is volatile, it's better ignore auto layout and focus on getting the design right</li>
-      <li>Loosely following a grid system or guides at this stage can help keep things consistent without requiring too much rework of auto layout settings when things inevitably change </li>
-      <li>As designs mature and solidify, consider adding auto layout to overall page structure as part of your design workflow </ul>
-     </ul>
-    </p>
-  </div>
-</div>
+Once we've placed components on a page, it's tempting to rely on guides and a little nudging to keep everything aligned. But those relationships exist only in the positions we've chosen. Change one component's size and you may need to adjust its neighbors by hand.
 
-Building an auto layout structure “all the way down” the layer tree takes some up-front planning, but pays dividends down the road. When properly configured, changes to things such as width, component states, or different content will automatically adjust other elements on the page - removing the need for manual repositioning. I believe the key is to find the right time in your workflow - this will vary based on your team's process and structure. Generally, a good time to introduce this is when you're ready to "scale" designs. 
+That can feel like whack-a-mole. A page layout makes those relationships explicit, but setting it up also takes effort.
 
-#### Building our page scaffoling
-What does auto layout look like for page scaffolding? In the atomic design metaphor, we have complex organisms like pages and templates. As an example, let’s imagine a typical web application that consists of expandable/collapsible side navigation, page header, tabs, buttons, table, and pagination...
-- We can use a component’s auto layout to make sure that our sidenav will remain consistent when used at different heights, or that our page header can expand to accommodate different page widths
-- However, when those components are nested in an auto layout page structure, we can let the page layout do much of the work that we might ordinarily have to do manually by setting widths, nudging components, or making separate designs for the sidenav in a collapsed and expanded state
-- Similarly, when we use auto layout structure for the page itself, we can easily handle things like pagination location relative to different table content (e.g., 5 rows vs 25 rows) without any manual adjustment of the pagination location
-- We can also do things like designate what columns of our table should remain a fixed width versus what columns should grow or shrink depending on the width available to the table container   
+I prefer to keep early exploration flexible. When the structure is still changing, I avoid spending too much time maintaining a detailed page template. Once patterns settle and I need to produce variations, the investment becomes easier to justify. The right moment depends on your workflow and how much reuse you expect.
 
-<div class="columns is-centered has-margin-top-32 has-background-light">
-  <div class="column is-12 content">
-    <p>
-     👉 Reminder that you can duplicate the <a href="https://www.figma.com/community/file/1153449469932166395">Figma Community file</a> to explore on your own. 
-    </p>
-  </div>
-</div>
+<div id="building-our-page-scaffoling" class="anchor-alias" aria-hidden="true"></div>
 
-##### Step 1
-In the first step, we'll split the parent frame into two zones - one for our *SideNav* and another *Main Content* for our remaining UI elements. It's important that the parent frame is set to a horizontal auto layout orientation, and height and width are set to fixed. This allows us to resize the parent frame and the child contents will adjust as configured. (Usually child frames are set to fill container or fixed width depending on your layout needs)
+## Building the page template
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/blog-step-1-inputs.png" alt="image figma layers and auto layout settings for parent and two child zones" style="border:1px solid #efefef"/>  
-  </div>
-</div>
+Our example has a collapsible side navigation, page header, tabs, table actions, a table, and pagination. We'll use fixed dimensions where the content is predictable and let the remaining areas fill the available space.
 
-Notice that our first child (SideNav) is a component. Within the component, we have a collapsed and expanded state. Each of these variants are a fixed width, and the Main Content frame is set to Fill container. This ensures that the elements we add to main content will adjust based on the remaining width available regardless of whether the sidenav is expanded or collapsed. 
+<div id="step-1" class="anchor-alias" aria-hidden="true"></div>
 
-##### Step 2
-Now that we have our two main zones setup, we can start adding elements to the *Main Content* frame. In our previous step, we configured the Main Content auto layout direction to vertical. As we add children, they will stack vertically. In this step, we'll be adding a *Page Header* component that has already been configured. 
+### Step 1: Divide navigation and content
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/blog-step-2-inputs.png" alt="image figma layers and auto layout settings for a page header component" style="border:1px solid #efefef"/>  
-  </div>
-</div>
+Set the parent frame to horizontal Auto Layout, with a fixed width and height. Add two children: the **SideNav** component and a **Main Content** frame.
 
-You can see that the Page Header width is set to fill container to accommodate different widths of the Main Content frame. I've also listed the auto layout properties of the component which, although defined in the component, are also exposed here.
+<figure>
+  <img src="/img/blog-step-1-inputs.png" alt="A horizontal parent frame containing SideNav and Main Content, with their resizing settings." loading="lazy" />
+  <figcaption>SideNav keeps its configured width; Main Content fills the space beside it.</figcaption>
+</figure>
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/blog-step-2-output.png" alt="image figma frame showing output of step 2" style="border:1px solid #efefef"/>
-    <figcaption>Above: Parent frame split into SideNav and Main Content with Page Header component</figcaption>  
-  </div>
-</div>
+SideNav has collapsed and expanded variants, each with a fixed width. Set Main Content's width to **Fill container** and its layout direction to vertical. Switching the navigation variant then changes the width available to the content without requiring a separate page layout.
 
-##### Step 3 +
-I'm combining a few steps here as they are very similar to our last step. Essentially, we'll keep adding children to the Main Content container to flesh out the rest of the template UI. I'll circle back to our table in step 4.
+<div id="step-2" class="anchor-alias" aria-hidden="true"></div>
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/blog-step-3-inputs.png" alt="image figma layers and auto layout settings for various child elements" style="border:1px solid #efefef"/>  
-  </div>
-</div>
+### Step 2: Add the page header
 
-Below the Page Header component, we've added a *Tab Bar*, row of *Table Actions*, a *Table Container*, and finally a *Pagination Container*. You can see what the page looks like with all of them added below:
+Add the **Page Header** component to Main Content and set its width to **Fill container**. Its internal Auto Layout settings manage the title and other header elements.
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/blog-step-3-output.png" alt="image of figma frame showing the output of our auto layout configuration" style="border:1px solid #efefef"/>  
-  </div>
-</div>
+<figure>
+  <img src="/img/blog-step-2-inputs.png" alt="Page Header component settings with its width set to Fill container." loading="lazy" />
+  <figcaption>The header follows the width of Main Content while managing its own internal layout.</figcaption>
+</figure>
 
-##### Step 4
-Let's take a closer look at the *Table Container* structure in this example. Similar to other children of the Main Content container, its width is set to fill the container and its height to hug contents. The auto layout direction is set to horizontal, so that the children of the Table Container (the table columns) will stack up side-by-side. 
+<figure>
+  <img src="/img/blog-step-2-output.png" alt="The resulting page with side navigation and a header in the main content area." loading="lazy" />
+  <figcaption>The first two page regions are connected through their resizing rules.</figcaption>
+</figure>
 
-Within each column, the table cell children stack vertically. Each column can be configured with different settings for width which impacts how the overall table is displayed. To illustrate how this works, let's look at the *Checkbox Column* and *Description Column*. 
+<div id="step-3-" class="anchor-alias" aria-hidden="true"></div>
 
-The Checkbox column allows users to select one or more table rows, and since it will always be a consistent width, we can set that width with a numeric value (60px in this example). Applying fixed width to columns is a good strategy for predictable content such as dates, timestamps, etc.
+### Step 3: Stack the content sections
 
-In addition to fixed width columns, we can also choose to set column width to fill the container. In this case, the Description column will fill the available space minus what was apportioned to the fixed width columns. This is a useful strategy if one or more columns in your table are less important. Combining with text overflow:ellipsis provides a good way to deal with variable content / string length as well.
+Below the header, add a **Tab Bar**, **Table Actions**, **Table Container**, and **Pagination Container**. Main Content's vertical layout keeps them in order and applies consistent spacing.
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/blog-step-4-inputs.png" alt="image of figma layer settings for table columns auto layout settings" style="border:1px solid #efefef"/>  
-  </div>
-</div>
+<figure>
+  <img src="/img/blog-step-3-inputs.png" alt="Nested Auto Layout settings for the tabs, table actions, table, and pagination." loading="lazy" />
+  <figcaption>Each section manages its contents; the parent frame manages the spacing between sections.</figcaption>
+</figure>
 
-Working with nested components and their auto layout settings can be tricky. A few caveats and notes around working with fixed and fill width columns like above: 
-<ul>
-  <li>You may notice unexpected results if your column width setting is not in sync with all of the child table cell width settings. (e.g., if your column is set to fill container, but your individual table cells are set to fixed width, you might see some weird blank spots in your table) If you encounter this, check that the columns and cell widths are compatible.</li>
-  <li>When columns (and their children) are set to fill container, the column widths will be equally split among the available space.</li>
-  <li>If your table container is wider than the sum of your fixed width columns, you will have an empty area on the left or right of your table container depending on your alignment settings.</li>
-  <li>If many of your columns are fixed width, you might want to designate at least one column set to fill container to accommodate varying parent container widths.</li>
-</ul>
+<figure>
+  <img src="/img/blog-step-3-output.png" alt="The assembled page template with navigation, header, tabs, table controls, rows, and pagination." loading="lazy" />
+  <figcaption>Pagination follows the table as its content changes, without manual repositioning.</figcaption>
+</figure>
 
+<div id="step-4" class="anchor-alias" aria-hidden="true"></div>
 
-### Why are we doing this again?
-I realize this may seem like a lot of extra boilerplate steps that could be seen as superfluous, so let's take a step back and address a few common questions around this approach. 
+### Step 4: Configure table columns
 
-#### What is the advantage to this approach if most of my screen designs are static? Can I use this for responsive design?
-This depends on your circumstances - if you're designing a responsive app, it's common to implement screen designs at different breakpoints (desktop, tablet, mobile). While Figma's auto layout feature is useful, it's still not robust enough to handle a full-fledged responsive design as it doesn't support layout wrapping, conditional media queries, etc. For this reason, I don't think of this approach as a solution for responsive design. Instead, I would frame this as a way to make scaling designs and maintenance easier. 
+Set the Table Container to horizontal Auto Layout, with its width filling the container and its height hugging its contents. The columns sit side by side, with cells stacked vertically inside each column.
 
-As an example, I was recently working on a project for a desktop-only application that ships with its own computer and monitor. The minimum requirements specify a resolution which we target in our designs. While we have a good idea of the end-users environment, during usability testing, it was apparent that some participants would be using a lower resolution monitor or laptop. Because of this, we needed to produce a prototype in a lower resolution than we target in our designs. Rather than manually adjusting dozens of screens and playing whack-a-mole with positioning, I just changed the parent frame dimensions and the contents of the design adjusted accordingly. This saved days of extra work and was an immediate return on investment. 
+Some columns need predictable widths. In this example, the **Checkbox Column** is fixed at 60px. The **Description Column** fills the remaining space, allowing the table to adapt to the page width.
 
-#### Can't I achieve similar results using grids and constraints?
-Yes, there are existing patterns that allow you to set up grids within frames and then apply constraints with similar outcomes. Like the pattern outlined in this post, it can involve nested frames all with their own grids and constraint settings. Grids really shine when you want to distribute things evenly within a frame, but (in my opinion) don't offer the flexibility afforded by auto layout.   
+<figure>
+  <img src="/img/blog-step-4-inputs.png" alt="Table column settings comparing a fixed-width checkbox column with a description column that fills available space." loading="lazy" />
+  <figcaption>Fixed and flexible columns divide the available table width according to their content needs.</figcaption>
+</figure>
 
-#### Can you 'componentize' page templates?
-Yes, although you may want to first try this without componentizing (just use auto layout frames) to see if it fits your needs. When you choose to make something a component, you essentially surrender any structural updates to the child elements (unless they are all components themselves and you can update via component properties or visibility settings).
+A few things to watch for:
 
+- Keep the resizing rules of columns and their cells compatible. A flexible column with fixed-width cells can leave unexpected gaps.
+- In this example, columns set to Fill container share the remaining width equally.
+- If every column has a fixed width, a wider table container can leave unused space. Giving at least one column a flexible width helps.
+- Decide how long text should behave. Truncation can keep rows compact, but the layout still needs a way to accommodate important content.
 
-### Wrap up
-Auto layout is an essential feature and commonly used to create components and simple organisms. Using auto layout for complex organisms such as templates and page design is often overlooked by designers, but can provide many advantages such as consistency, flexibility, and reduced manual repositioning when introduced into your workflow. Consider exploring the companion <a href="https://www.figma.com/community/file/1153449469932166395">Figma Community file</a> to see how this approach could benefit your process. 
+<div id="why-are-we-doing-this-again" class="anchor-alias" aria-hidden="true"></div>
+
+## A few practical questions
+
+<div id="what-is-the-advantage-to-this-approach-if-most-of-my-screen-designs-are-static-can-i-use-this-for-responsive-design" class="anchor-alias" aria-hidden="true"></div>
+
+### Does this replace responsive design?
+
+It helps a layout adapt, but you still need to decide what should happen at different sizes. Navigation may change form, table columns may need different priorities, and actions may move.
+
+Figma's newer wrapping and grid options give us more ways to represent those behaviors. The point of this example is to make resizing and content changes easier to maintain, while leaving those design decisions explicit.
+
+<div id="cant-i-achieve-similar-results-using-grids-and-constraints" class="anchor-alias" aria-hidden="true"></div>
+
+### What about grids and constraints?
+
+Layout guides and constraints can also help position and resize content. In the original example, I preferred Auto Layout because it made the relationships between neighboring components easier to manage.
+
+Figma's newer Auto Layout grid is another option for two-dimensional layouts. It's distinct from the layout guides discussed in the original article, so it's worth considering when choosing how to build a template today.
+
+<div id="can-you-componentize-page-templates" class="anchor-alias" aria-hidden="true"></div>
+
+### Should the whole page be a component?
+
+It can be, but I'd first try the structure as ordinary Auto Layout frames. Page components are useful when the structure is stable and the variations are predictable. They become harder to work with when every instance needs a different arrangement of children.
+
+Start with the amount of structure you need, then make a reusable component when the repeated pattern is clear.
+
+## Wrap up
+
+For me, the payoff comes when a change stops being a series of manual fixes. A different navigation state, more table rows, or a smaller test viewport should be something the layout can handle.
+
+Try changing those conditions in the [companion file](https://www.figma.com/community/file/1153449469932166395). It's a useful way to see which relationships are already defined and which still depend on a designer nudging things back into place.

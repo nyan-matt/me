@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import ContinueExploring from '../../components/ContinueExploring.astro'
 import TagLinks from '../../components/TagLinks.astro'
 import arrowLeft from '../../icons/arrow-left.svg?raw'
 import { site } from '../../lib/content'
@@ -22,7 +23,9 @@ if (!post) {
 const { Content } = await render(post)
 const image = post.data.featuredimage || '/img/og-image.jpg'
 const publishDate = post.data.date
-const formattedPublishDate = publishDate?.toLocaleDateString('en-US', {
+const updatedDate = post.data.updatedDate
+const showUpdatedDate = updatedDate && updatedDate > publishDate
+const formatDate = (date: Date) => date.toLocaleDateString('en-US', {
   month: 'long',
   day: 'numeric',
   timeZone: 'UTC',
@@ -42,22 +45,71 @@ const formattedPublishDate = publishDate?.toLocaleDateString('en-US', {
         <span class="back-link__icon" aria-hidden="true" set:html={arrowLeft}></span>
         Back
       </a>
-      <div class="featured-image" style={{ backgroundImage: `url(${image})` }}></div>
+      {post.data.featuredimage && (
+        <figure class="article-cover">
+          <div class="featured-image" style={{ backgroundImage: `url(${image})` }}></div>
+          {post.data.featuredimageCredit && <figcaption>{post.data.featuredimageCredit}</figcaption>}
+        </figure>
+      )}
       <h1 class="article-title">{post.data.title}</h1>
       {post.data.description && <p class="article-description">{post.data.description}</p>}
-      {
-        publishDate && (
+      <div class="article-dates">
+        <span class="meta-pill">
+          <time datetime={publishDate.toISOString()}>Published {formatDate(publishDate)}</time>
+        </span>
+        {showUpdatedDate && (
           <span class="meta-pill">
-            <time datetime={publishDate.toISOString()}>{formattedPublishDate}</time>
+            <time datetime={updatedDate.toISOString()}>Updated {formatDate(updatedDate)}</time>
           </span>
-        )
-      }
+        )}
+      </div>
     </header>
     <div class="article-body">
       <div class="content">
         <Content />
       </div>
+      <ContinueExploring post={post} />
       <TagLinks tags={post.data.tags} />
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  .article-cover { margin: 0; }
+  .article-cover figcaption {
+    margin-top: 8px;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  .article-dates { display: flex; flex-wrap: wrap; gap: 8px; }
+  .content > :global(:is(p, h2, h3, h4, ul, ol, blockquote, aside, pre, table)),
+  .article-body :global(.tags-block) {
+    max-width: 736px;
+    margin-inline: auto;
+  }
+  .content :global(p),
+  .content :global(li) { line-height: 1.75; }
+  .content :global(:is(h2, h3, h4)) { scroll-margin-top: 96px; }
+  .content :global(td code) { white-space: nowrap; }
+  .content :global(figure) { margin: 32px 0; }
+  .content :global(figure img),
+  .content :global(figure video) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+  .content :global(figcaption) { max-width: 736px; margin-inline: auto; }
+  .content :global(.blog-note) {
+    margin-block: 24px;
+    padding: 16px 20px;
+    border-left: 3px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+    font-size: 0.95rem;
+  }
+  .content :global(.blog-note > :first-child) { margin-top: 0; }
+  .content :global(.blog-note > :last-child) { margin-bottom: 0; }
+  .content :global(.anchor-alias) { display: block; scroll-margin-top: 96px; }
+</style>

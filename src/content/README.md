@@ -25,7 +25,18 @@ legacy `featuredpost` value.
 ## Dates
 
 For blog posts, `date` is the publish date. Use optional `updatedDate` when a
-post is materially refreshed.
+post is materially refreshed. Both dates appear on the article; the original
+publish date continues to control chronological listings. Use `featuredimageCredit`
+for a plain-text photo attribution beneath the lead image, keeping `description`
+focused on the article's subject.
+
+Blog posts can omit `featuredimage` until artwork is available. The article then
+opens with its title; cards and social previews use the site's default image.
+
+Keep blog filenames unchanged when editing titles to preserve incoming links.
+When changing a heading, preserve its old fragment with an empty
+`<div id="previous-heading-id" class="anchor-alias" aria-hidden="true"></div>`
+before the replacement section. Main sections use `##`, with `###` for subsections.
 
 For work, `workdate` is the audience-facing project timeframe. Use
 `indexOrder` for the Work index and `featuredOrder` for the homepage instead of
@@ -84,8 +95,11 @@ overview:
   outcome: Describe what changed and the evidence available to support it.
 summary: >
   A short context paragraph connecting the opening to the case-study narrative.
-relatedPosts:
-  - design-token-automation-from-figma-to-storybook
+continueExploring:
+  - entry:
+      collection: blog
+      id: design-token-automation-from-figma-to-storybook
+    reason: A separate experiment connecting shared tokens to working components.
 ```
 
 The dates and prose above are examples, not a new case study. Do not add an
@@ -278,13 +292,41 @@ on narrow screens. `fixed: true` enables a fixed background on larger screens
 with a fine pointer and hover support. Mobile and reduced-motion preferences
 use a normally scrolling background. Both options default to off.
 
-## Related writing
+## Continue exploring
 
-`relatedPosts` is an optional ordered list of blog IDs (filenames without `.md`).
-References are resolved during the build; a missing entry produces an error.
-Only blog entries visible on the blog index are displayed. The section is omitted
-when there is no visible related writing. These links replace the generic latest
-stories section on work pages; blog and tag pages retain their existing behavior.
+Both work and blog entries support `continueExploring`, an optional ordered list
+of up to three recommendations. Choose the next useful read explicitly; tags do
+not generate recommendations. Mix work and blog entries in the same list:
+
+```yaml
+continueExploring:
+  - entry:
+      collection: work
+      id: tokenlink
+    reason: How I designed and built a workspace for managing design tokens.
+  - entry:
+      collection: blog
+      id: supporting-high-density-enterprise-uis
+    reason: A closer look at supporting density in enterprise applications.
+```
+
+Use the filename without `.md` or `.mdx` for `id`. `reason` is optional, plain
+text that explains the connection from this page. When omitted, the card uses
+the destination's description. Titles, images, and content-type labels come
+from the destination automatically.
+
+The section appears before tags and preserves the configured order. References
+are resolved during the build; a missing entry produces an error. Only entries
+visible on their collection index are displayed. Self-links and duplicate
+destinations are omitted, as is the section when there are no visible results.
+Recommendations are directional; a link does not automatically add a reciprocal
+recommendation on the destination page.
+
+Existing work entries can keep their `relatedPosts` lists. When
+`continueExploring` is absent, those blog references appear in the new section
+using their existing descriptions and order. An explicit `continueExploring`
+list takes precedence; use `continueExploring: []` to hide recommendations,
+including the legacy selections.
 
 ## Moflo and video embeds
 

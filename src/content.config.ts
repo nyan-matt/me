@@ -6,6 +6,13 @@ import { workHeroSchema } from './lib/work-hero'
 
 const imagePath = z.string().optional()
 const tags = z.array(z.string()).optional().default([])
+const continueExploring = z.array(z.object({
+  entry: z.object({
+    collection: z.enum(['work', 'blog']),
+    id: z.string().trim().min(1),
+  }).pipe(z.union([reference('work'), reference('blog')])),
+  reason: z.string().trim().min(1).optional(),
+}).strict()).max(3).optional()
 const editorialFields = {
   archived: z.boolean().optional().default(false),
   category: z.string().optional(),
@@ -25,8 +32,10 @@ const blog = defineCollection({
     date: z.coerce.date(),
     featuredpost: z.boolean().optional().default(false),
     featuredimage: imagePath,
+    featuredimageCredit: z.string().optional(),
     updatedDate: z.coerce.date().optional(),
     ...editorialFields,
+    continueExploring,
     tags,
   }),
 })
@@ -55,6 +64,7 @@ const work = defineCollection({
       outcome: z.string().min(1),
     }).optional(),
     relatedPosts: z.array(reference('blog')).default([]),
+    continueExploring,
     summary: z.string().optional().default(''),
     roles: z.string().optional().default(''),
     learning: z.string().optional().default(''),

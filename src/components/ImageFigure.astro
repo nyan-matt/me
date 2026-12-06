@@ -8,12 +8,30 @@ interface Props {
   width: number
   height: number
   maxWidth?: number
+  /** Pixels to visually crop from each edge at the image's original size. */
+  crop?: number
+  borderRadius?: number
 }
 
-const { src, darkSrc, alt, title, caption, width, height, maxWidth = 736 } = Astro.props
+const { src, darkSrc, alt, title, caption, width, height, maxWidth = 736, crop = 0, borderRadius = 4 } = Astro.props
+const croppedWidth = width - crop * 2
+const croppedHeight = height - crop * 2
 ---
 
-<div class="image-figure" data-image-figure data-src={src} data-dark-src={darkSrc} style={{ maxWidth: `${maxWidth}px` }}>
+<div
+  class:list={['image-figure', { 'image-figure--cropped': crop > 0 }]}
+  data-image-figure
+  data-src={src}
+  data-dark-src={darkSrc}
+  style={{
+    maxWidth: `${maxWidth}px`,
+    '--image-radius': `${borderRadius}px`,
+    '--image-cropped-width': `${croppedWidth}px`,
+    '--image-cropped-ratio': croppedWidth / croppedHeight,
+    '--image-scaled-width': `${width / croppedWidth * 100}%`,
+    '--image-crop-margin': `${-crop / croppedWidth * 100}%`,
+  }}
+>
   <figure>
     <a class="image-figure__open" href={src} data-image-open aria-label={`View larger: ${title}`}>
       <picture>
@@ -121,7 +139,7 @@ const { src, darkSrc, alt, title, caption, width, height, maxWidth = 736 } = Ast
   .image-figure__open {
     display: block;
     border-bottom: 0;
-    border-radius: 4px;
+    border-radius: var(--image-radius);
     cursor: zoom-in;
   }
 
@@ -130,7 +148,7 @@ const { src, darkSrc, alt, title, caption, width, height, maxWidth = 736 } = Ast
     width: 100%;
     height: auto;
     border: 1px solid var(--color-border);
-    border-radius: 4px;
+    border-radius: var(--image-radius);
   }
 
   .image-figure__hint {
@@ -223,6 +241,28 @@ const { src, darkSrc, alt, title, caption, width, height, maxWidth = 736 } = Ast
     max-height: calc(100dvh - 192px);
     margin-inline: auto;
     object-fit: contain;
+  }
+
+  /* Crop in proportion to the original image; the frame supplies the new edge. */
+  .image-figure--cropped picture {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--image-radius);
+  }
+
+  .image-figure--cropped .image-figure__open img,
+  .image-figure--cropped .image-viewer__viewport img {
+    width: var(--image-scaled-width);
+    max-width: none;
+    max-height: none;
+    margin: var(--image-crop-margin);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .image-figure--cropped .image-viewer__viewport picture {
+    width: min(100%, var(--image-cropped-width), calc((100dvh - 192px) * var(--image-cropped-ratio)));
+    margin-inline: auto;
   }
 
 </style>

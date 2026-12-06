@@ -9,85 +9,90 @@ featuredIndex: true
 archived: false
 featuredOrder: null
 category: figma
-description: >-
-  A workaround / hack for achieving independent border styling in an auto-layout component
-  (Photo by Salvatore Andrea Santacroce on Unsplash)
-  
+description: A 2022 experiment using nested layouts and inner shadows to create a beveled button, with notes on native stroke controls.
+continueExploring:
+  - entry:
+      collection: blog
+      id: extending-figma-auto-layout-beyond-components-page-template-design
+    reason: "A related exploration of nested Auto Layout, extended from individual components to full page templates."
+  - entry:
+      collection: work
+      id: enterprise-design-system
+    reason: "The wider decisions involved in creating and maintaining a shared component library."
 tags:
   - Figma
   - auto-layout
   - design
+featuredimageCredit: Photo by Salvatore Andrea Santacroce on Unsplash
+updatedDate: 2026-12-01
 ---
 
+<aside class="blog-note" aria-label="Article update">
+  <p><strong>Update:</strong> Figma now supports choosing which sides have a stroke and setting their weights independently. Start with the <a href="https://help.figma.com/hc/en-us/articles/360049283914-Apply-and-adjust-stroke-properties">native stroke controls</a> for those cases. I've kept this 2022 experiment as a reference for the layered and inner-shadow techniques used to create the multicolored border treatment below.</p>
+</aside>
 
-<div class="columns is-centered has-margin-top-32 has-background-light">
-  <div class="column is-12 content">
-   <h3> 🎉 Update 🎉 </h3><p> Since this article was published, Figma has introduced independent border styles as a new feature! The update provides a way to achieve independing border styling without the use of hacks! </p>
-    <p>For more information, check out the feature <a href="https://help.figma.com/hc/en-us/articles/360049283914">release article</a> on Figma's website. <br/><br/></p><p>While you likely no longer need the workarounds below, I'll keep them posted here for reference. If you need to have border styles with different colors, you may still need to use option 2 below. (Inner Shadow effect)</p>
-        
-  </div>
-</div>
+<div id="basic-figma-auto-layout" class="anchor-alias" aria-hidden="true"></div>
 
-### Basic Figma Auto-Layout 
-Figma's auto-layout feature has been a real differentiator in its rise to defacto design tool. While basic auto-layout features are *really* nice to have, there are some scenarios in which an auto-layout solution isn't readily apparent. 
+## The problem
 
-In this post, I'll expand on some of the basic auto-layout features and demonstrate a couple of workarounds for a few somewhat common use cases including an auto-layout button with independently styled borders.
+Auto Layout makes it straightforward to create a button that grows with its label. In 2022, I ran into a less straightforward detail: a beveled button with different colors along its edges.
 
-### The Problem
-In my experience, using auto-layout becomes problematic when the design of your component requires different stroke/border properties. For instance, if the borders on your button design are different colors or an active tab state that has a different treatment for the bottom border.
+The button needed to resize with its content and support optional icons, while keeping that old-school border treatment. I tried two approaches: rectangles arranged with nested Auto Layout frames, and inner shadows that looked like borders.
 
-If Figma supported independent border styles (similar to how border radius is implemented), then there would be no need for a workaround. The support community is full of posts asking about independent border styles to solve this issue, and as of yet, the ability to independently style borders is still on the to-do list.
+### Button example
 
-### The Workaround(s)
-Without the ability to independently style borders, we'll need to use a one of two workarounds. One approach adds complextity to our component with multiple layers of nested auto-layouts utilizing rectangles instead of borders. The other approach uses inner shadow effects to acheive a pseudo-border.
+The example comes from my [Nyan UI Kit](https://www.figma.com/community/file/1091184208187937528). It needed:
 
-#### Button Example
-Consider we have an old-school button design like in the [Nyan UI Kit](https://www.figma.com/community/file/1091184208187937528). A few characteristics we need to build into this component:
+- Different colors along the top/left and bottom/right edges.
+- A width that grows or shrinks with the label.
+- Optional leading and trailing icons.
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/button-nested-auto-layout.png" alt="image of a button similar to those used in early web design" />
-  </div>
-</div>
+<figure>
+  <img src="/img/button-nested-auto-layout.png" alt="A beveled button with contrasting edge colors and optional icons." loading="lazy" />
+  <figcaption>The target treatment combines a flexible button layout with a multicolored bevel.</figcaption>
+</figure>
 
-- The button design has a beveled style that includes different colors for the top, left, bottom, and right borders.
-- The component should automatically grow or shrink based on the button label text
-- The component should support a leading and trailing icon
+<div id="the-workarounds" class="anchor-alias" aria-hidden="true"></div>
 
-##### Option 1 (Nested Auto-Layout)
-Since we can't independently style the borders, we'll need to slice the button into auto-layout areas. 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/outline-button-layers.png" alt="image of layers panel showing component structure" />
-  </div>
-</div>
+## Option 1: Nested Auto Layout
 
-Essentially, we have an outer wrapper that nests auto-layout frames with rectangles as "borders" where the middle frame expands to hug the contents of the button label. Left and right borders have fixed widths and heights that fill the container. Top and bottom borders have fixed heights and the widths fill the container. We need to nest in both directions (vertically and horizonally) to acheive the desired effect.
+The first approach uses rectangles in place of borders. An outer frame arranges the top and bottom edges vertically, while an inner frame arranges the left edge, label area, and right edge horizontally.
 
-Within the frame containing our label (Label Wrapper in this example) we have a horizontal auto-layout that contains options for leading and trailing icons as well as our text label. (FWIW, I like to label override layers with all cap snake case so it's easier to see at a glance what is editable in your component instances.)
+The left and right rectangles have fixed widths and fill the available height. The top and bottom rectangles have fixed heights and fill the available width. The label area hugs its contents.
 
-In any case, you may be thinking that this option involves too much overhead/complexity for what seems to be such a trivial change. I 💯 &#8202; agree. It also makes developer handoff a little insane since it doesn't even remotely resemble how you would code this button. 
+<figure>
+  <img src="/img/outline-button-layers.png" alt="Nested horizontal and vertical Auto Layout frames containing rectangles for the button edges." loading="lazy" />
+  <figcaption>Nested frames keep the rectangular edges attached as the label area changes size.</figcaption>
+</figure>
 
-There is another approach that is a bit simpler to create, however it also suffers from some of the same dev handoff issues and doesn't work with Figma native color styles...
+Inside the label wrapper, another horizontal layout handles the text and optional icons. For what it's worth, I like using uppercase layer names for overrides so they're easy to spot in an instance.
 
-##### Option 2 (Figma Inner Shadow Effects)
-In this option, we remove some of the nested auto-layout issues and acheive the different border styles by applying Figma effects. Specifically, we use inner shadow effects with attributes that mimick border styles.
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/layers-inner-shadow-effects.png" alt="image of layers panel showing component structure" />
-  </div>
-</div>
+If this feels like a lot of structure for a border, I agree. It works visually, but the layer tree doesn't resemble how I'd build the button in code. That's a cost to consider when documenting it for developers.
 
-The component structure if much simpler here, and we only use the horizonal auto-layout to deal with the button label and optional icons. To apply a pseudo "border", be can apply a Figma inner shadow effect. 
+<div id="option-2-figma-inner-shadow-effects" class="anchor-alias" aria-hidden="true"></div>
 
-<div class="columns is-centered has-margin-top-32">
-  <div class="column is-12 has-text-centered">
-    <img class="img" srcset="/img/inner-shadow-properties.png" alt="image of inner shadow effect properties" />
-  </div>
-</div>
+## Option 2: Inner shadow effects
 
-Because our left/top and right/bottom borders share the same color, we can apply two effects to the button to match our auto-layout version. We just need to position them accordingly. One note about effects in Figma: since you can't access your color styles from effects, you'll need to enter the color values manually.    
+The second approach keeps the button structure simpler. A horizontal Auto Layout frame handles the label and icons, while inner shadow effects create the appearance of the edges.
 
-### Conclusion
-While none of the above workarounds are ideal, it's probably the best we have until we can independently style borders natively in Figma. Beyond buttons, you could also use the workaround above for tabs, inputs, and other elements as needed. To view examples, visit the [community file](https://www.figma.com/community/file/1100205232137671296) to duplicate and experiment on your own.
+<figure>
+  <img src="/img/layers-inner-shadow-effects.png" alt="A simpler button layer tree with inner shadow effects replacing the edge rectangles." loading="lazy" />
+  <figcaption>Effects provide the bevel without the additional frames and rectangles.</figcaption>
+</figure>
 
+Because the top and left edges share one color, and the bottom and right edges share another, two effects are enough. Their offsets and other settings create the appearance of a border on each pair of sides.
+
+<figure>
+  <img src="/img/inner-shadow-properties.png" alt="Inner shadow settings used to create the two contrasting sides of the button bevel." loading="lazy" />
+  <figcaption>Two positioned inner shadows create the light and dark edges.</figcaption>
+</figure>
+
+In the original setup, I entered those effect colors manually rather than linking them to color styles. The simpler layer structure still needed an explanation at handoff: these effects represented a border treatment, not a requirement to reproduce the same construction in code.
+
+<div id="conclusion" class="anchor-alias" aria-hidden="true"></div>
+
+## What I'd keep from this experiment
+
+Use the native stroke controls where they fit the design. For an unusual treatment, these techniques are still useful to understand, along with their maintenance and handoff costs.
+
+The [companion file](https://www.figma.com/community/file/1100205232137671296) includes both versions if you'd like to compare their structure and resizing behavior.
