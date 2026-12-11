@@ -838,6 +838,10 @@ main {
   color: var(--color-footer-fg);
 }
 
+.padding-x-sm {
+    padding-inline: 8px;
+  }
+
 /* Legacy content helpers retained for Markdown bodies copied from the Gatsby site. */
 .columns {
   display: flex;

@@ -1,9 +1,9 @@
 ---
 templateKey: work-post
 title: User Research for Care Management
-date: 2019-08-17T00:00:00.000Z
+date: 2020-08-17T00:00:00.000Z
 description: Discovering opportunities beyond a technical migration, from fragmented care-team workflows to a unified member view.
-workdate: '2019'
+workdate: '2020'
 categories:
   - product-design
 indexOrder: 20
