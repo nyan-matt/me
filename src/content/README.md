@@ -47,8 +47,14 @@ featuredOrder: 10
 - `archived`: builds the page, but removes it from normal listing surfaces.
 - `featuredHome`: controls homepage visibility.
 - `featuredIndex`: controls collection index and tag listing visibility.
-- `featuredOrder`: lower numbers appear first on curated surfaces; the Work index
-  uses its own `indexOrder` when supplied.
+- `featuredOrder`: lower numbers appear first in the homepage’s “Featured Work.”
+  The Work index uses it after `indexOrder`. Blog listings, including the
+  homepage’s “Latest Posts,” ignore this field.
+
+The homepage’s “Latest Posts” shows the three newest eligible blog posts by
+publication `date`, newest first (with title as a tie-breaker). Set
+`featuredHome: true` to include a post or `featuredHome: false` to exclude it.
+Archived posts are excluded. `updatedDate` does not change the order.
 
 If `featuredHome` or `featuredIndex` is omitted, the site falls back to the
 legacy `featuredpost` value.

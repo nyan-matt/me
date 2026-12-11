@@ -4,7 +4,7 @@ title: When organizational boundaries become UX problems
 featuredimage: /img/blog-product-iceberg.jpeg
 date: 2023-02-23
 featuredpost: true
-featuredHome: true
+featuredHome: false
 featuredIndex: true
 archived: false
 featuredOrder: 3

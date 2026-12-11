@@ -4,11 +4,11 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import CardGrid from '../components/CardGrid.astro'
 import ExpertiseIcon from '../components/ExpertiseIcon.astro'
 import ScrollAppear from '../components/ScrollAppear.astro'
-import { byEditorialOrder, isFeaturedHome, site } from '../lib/content'
+import { byDateDesc, byEditorialOrder, isFeaturedHome, site } from '../lib/content'
 
 const home = await getEntry('pages', 'index')
 const work = byEditorialOrder((await getCollection('work')).filter(isFeaturedHome)).slice(0, 3)
-const blog = byEditorialOrder((await getCollection('blog')).filter(isFeaturedHome)).slice(0, 6)
+const blog = byDateDesc((await getCollection('blog')).filter(isFeaturedHome)).slice(0, 3)
 
 const structuredData = {
   '@context': 'https://schema.org',
