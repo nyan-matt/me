@@ -1,0 +1,99 @@
+---
+templateKey: work-post
+title: 'Letter Rush: A Multiplayer Word Game'
+description: A browser-based take on Acrophobia, built for game nights with family and friends.
+categories:
+  - product-design
+  - design-engineering
+indexOrder: 55
+projectType: experiment
+featuredHome: false
+featuredIndex: true
+workdate: '2026'
+featuredimage: /img/letter-rush/hero-1.png
+featuredimageAlt: The Letter Rush title alongside a phone showing “Bedtime means stalling” for the letters B, M and S with nine seconds left.
+cardimage: /img/letter-rush/card.png
+cardcolor: '#570f69'
+overview:
+  problem: How could I bring back a game I played in college and make it easy for everyone to join in from their phones?
+  role: I designed and built the mobile and desktop interfaces, animated the game screens and developed the multiplayer server.
+  outcome: A playable, browser-based proof of concept for 3–12 players, with optional computer players for smaller groups.
+summary: |
+  When I was in college, some friends and I used to play an online game called [Acrophobia](https://en.wikipedia.org/wiki/Acrophobia_(game)). We'd all get the same set of letters and have a limited amount of time to come up with a phrase. Each word had to start with one of the letters, in order.
+
+  A bit of nostalgia got me thinking about playing Acrophobia again, this time with my family and friends. I decided to build my own version. For now, I'm calling it Letter Rush.
+continueExploring:
+  - entry:
+      collection: work
+      id: moflo
+    reason: Another side project where I explored motion, this time by building a tool for animating design work.
+  - entry:
+      collection: blog
+      id: what-should-ux-designers-know-about-development
+    reason: How working in code informs the decisions I make as a designer.
+tags:
+  - interaction design
+  - motion design
+  - prototyping
+  - JavaScript
+---
+
+import VideoEmbed from '../../components/VideoEmbed.astro';
+
+## How it works
+
+One person hosts a game and shares a link, a QR code or a five-character room code. Everyone plays in their own browser. The host can choose a topic, set the number of rounds and decide how much time everyone gets to write.
+
+For example, let's say the topic is **Family life** and the letters are **B M S**. My first thought might be “Bring more snacks.” Given a few more seconds, I might go with “Blame my sister.”
+
+Once everyone has locked in a phrase or time runs out, the answers appear without names. You vote for someone else's phrase. The game then reveals who wrote what and awards 100 points per vote.
+
+<div style="max-width: 864px; margin-inline: auto">
+  <VideoEmbed
+    src="/assets/letter-rush/round.mp4"
+    poster="/img/letter-rush/countdown.webp"
+    title="A round of Letter Rush from the countdown through the vote and reveal"
+    aspectRatio="4 / 3"
+    preload="none"
+    caption="A sample round on desktop. “Blame my sister” picks up three votes and 300 points."
+  />
+</div>
+
+## Playing against the clock
+
+I wanted the game to feel a little frantic. I also didn't want someone to spend the last few seconds of a round trying to figure out why they couldn't submit their answer.
+
+As you type, each matching letter gets a check mark and the next letter is highlighted. If you skip a letter, the game tells you which word needs attention. On a phone, the layout tightens up when the keyboard opens to keep the letters, phrase and submit button in view.
+
+<div class="figure-pair" style="max-width: 736px; margin-inline: auto">
+  <figure>
+    <img src="/img/letter-rush/writing.webp" width="780" height="1140" alt="The B and M tiles are checked for “Bedtime means” and the S is highlighted in pink." loading="lazy" />
+    <figcaption>One word to go. What starts with S?</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/letter-rush/locked-in.webp" width="780" height="1140" alt="The player has submitted “Bedtime means stalling.” Three of the four player symbols have check marks." loading="lazy" />
+    <figcaption>Three answers in. One player still writing.</figcaption>
+  </figure>
+</div>
+
+I had some fun with the animations. I offset red and cyan copies of the lettering to give the title screen a retro feel and carried that effect over to the three-second countdown before the letters appear.
+
+With ten seconds left, the edges of the screen start to glow pink. I wanted that change to be visible even if you were looking down at the keyboard. Winning a round gets you a brief shower of confetti.
+
+## Waiting on one more player
+
+If I'm halfway through typing a phrase and you submit yours, I want to know that you've finished. I also want my cursor to stay exactly where it is.
+
+I used Socket.IO to send updates to everyone in the room. What I do with an update depends on who's receiving it. You get a confirmation screen showing your phrase and a check mark for each player who's finished. On my screen, only the count changes. The game leaves my text field alone.
+
+Once the last person submits, everyone moves on to voting. There's no reason to sit through the rest of the timer if we're all done.
+
+## Who gets to decide?
+
+“Bedtime means sleep” and “Bedtime means stalling” both work. It's pretty easy to write code to check the number of words and their initials. Which of those phrases best describes bedtime at your house? I'll leave that up to you.
+
+To fill out a smaller game, I added the option to play with up to five computer players. I staggered their check marks so they appear to finish at different times, just like the rest of us. Once everyone is done writing, the game picks their answers from a library of phrases that match the topic and initials, avoiding duplicates when it can.
+
+As long as there are at least two people playing, only those people get a vote.
+
+[Play Letter Rush](https://letter-rush-a4x6.onrender.com/). To try it on your own, choose **Host a game** and add two **CPU players**. In solo play, the computer players vote at random.
